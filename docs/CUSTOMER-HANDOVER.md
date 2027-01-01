@@ -14,9 +14,10 @@ A complete WordPress website for **Al Nawawi Centre**, including:
 - Programs: Weekly Lessons, Quran College, Junior Halaqa
 - News & Updates (blog), Donate, Contact and Privacy Policy pages
 - A custom green-and-gold design made specifically for Al Nawawi Centre
+- A **Programs manager** so you can add, edit, reorder or remove programs without touching page layouts
 - A contact form that saves every message in WordPress and emails you a notification
 - Automatic nightly backups (on the VPS hosting used during the project)
-- The ability to move the whole site to almost any WordPress hosting company — see Section 10
+- The ability to move the whole site to almost any WordPress hosting company — see Section 11
 
 The website does **not** rely on any page-builder plugin. All pages are made with standard WordPress blocks, so they will keep working on any WordPress host and are easy to edit.
 
@@ -41,7 +42,7 @@ The website does **not** rely on any page-builder plugin. All pages are made wit
 - Check **Settings → General** — site title, tagline, and the **Administration Email Address** (use an email you check regularly).
 - Check **Al Nawawi Centre** in the left-hand menu (see Section 5) — confirm the address, email and optional prayer times.
 - Check the **Donate** page — confirm the bank details and reference are still correct.
-- Ask your developer to switch the site to your real domain and turn on search-engine visibility (see Section 10).
+- Ask your developer to switch the site to your real domain and turn on search-engine visibility (see Section 11).
 
 ---
 
@@ -55,7 +56,7 @@ On the left-hand side you will see the main menu:
 | **Posts** | News articles and updates (shown on the home page and News & Updates page). |
 | **Media** | Images and files you upload (logo, photos, flyers, PDFs). |
 | **Pages** | All pages of the website: Home, About, Programs, Donate, Contact, etc. |
-| **Al Nawawi Centre** | Centre settings (address, phone, email, prayer times) and **Messages** from the contact form. |
+| **Al Nawawi Centre** | Centre settings (address, phone, email, prayer times), **Programs** manager, and **Messages** from the contact form. |
 | **Appearance** | Theme settings — normally you do **not** need to change anything here. |
 | **Plugins** | Installed add-ons. Do **not** delete or deactivate **Alnawawi Core** or **All-in-One WP Migration** — the site uses them. |
 | **Users** | Your login accounts. |
@@ -103,7 +104,46 @@ In the left menu click **Al Nawawi Centre**.
 
 ---
 
-## 6. Reading messages from the contact form
+## 6. Managing programs (add, edit, reorder, remove)
+
+The program cards shown on the **home page** and the **Programs page** are managed in one place. You do **not** need to edit the pages themselves.
+
+### Add a new program
+
+1. In the left-hand menu go to **Al Nawawi Centre → Programs**.
+2. Click **Add New Program**.
+3. Enter the **title** (for example "Sisters' Halaqa").
+4. In the main editor, write the full program details (this is used if someone opens the program's own page).
+5. In the **Program card & link** box below the editor:
+   - **Short description** — one or two sentences shown on the home page and Programs page card.
+   - **Link URL** — where the card button should go:
+     - For a page on this website, enter a path starting with `/`, for example `/programs/sisters-halaqa/`.
+     - For an external form or website, enter the full address starting with `https://`.
+     - Leave it blank to link to the program's own page automatically.
+   - **Link text** — the button label, for example `View lessons`. Leave blank for "View program".
+   - **Display order** — lower numbers appear first (1, 2, 3...). Cards are numbered 01, 02, 03 automatically in this order.
+6. Optional: set a **Featured Image** for the program's own page.
+7. Click **Publish**. The new card appears on the home page and Programs page straight away.
+
+### Edit a program
+
+Go to **Al Nawawi Centre → Programs**, click the program title, make your changes and click **Update**.
+
+### Change the order
+
+Edit the **Display order** number in the **Program card & link** box: smaller numbers appear first. The admin list is sorted by this order too.
+
+### Remove a program
+
+Go to **Al Nawawi Centre → Programs**, hover over the program and click **Move to Bin**. You can restore it from the Bin if needed. If you remove all programs, the website shows a friendly "Programs will be announced soon" message until you publish another one.
+
+### Program detail pages
+
+Each program can have its own detail page. The three starter programs link to **Programs → Weekly Lessons / Quran College / Junior Halaqa** pages, which you can edit normally under **Pages**. If you change a registration or WhatsApp link, edit the relevant button on that page.
+
+---
+
+## 7. Reading messages from the contact form
 
 When someone uses the Contact page form:
 
@@ -116,7 +156,7 @@ Click **Al Nawawi Centre → Messages** to see every enquiry with the sender's n
 
 ---
 
-## 7. Adding news / blog posts
+## 8. Adding news / blog posts
 
 1. Go to **Posts → Add New**.
 2. Enter a **Title** and write the article.
@@ -128,14 +168,15 @@ The site already includes four posts from the old website (Al Nawawi Centre Ente
 
 ---
 
-## 8. The Donate page and programs
+## 9. The Donate page
 
 - The **Donate** page lists bank details for **Salsabeel Care Limited**, BSB **082-356**, account **337 889 781**, reference **Al Nawawi Centre**. Please confirm these with the Centre's treasurer before going live, and update them in **Pages → Donate** if anything changes.
-- Program pages (**Programs → Weekly Lessons / Quran College / Junior Halaqa**) contain registration links (Google Forms and WhatsApp groups). If a link changes, edit the relevant button on that page.
+- Program detail pages (**Programs → Weekly Lessons / Quran College / Junior Halaqa**) contain registration links (Google Forms and WhatsApp groups). If a link changes, edit the relevant button on that page.
+- To add, remove or reorder the program cards themselves, use **Al Nawawi Centre → Programs** (see Section 6).
 
 ---
 
-## 9. Backups — your safety net
+## 10. Backups — your safety net
 
 If your site is hosted on the VPS setup by your developer, a full backup is created **automatically every night** and the last 14 days are kept. Your developer can also make a backup on demand with one command.
 
@@ -149,13 +190,13 @@ That `.wpress` file contains your entire site (content, media, theme, plugins, s
 
 ---
 
-## 10. Moving to another hosting company
+## 11. Moving to another hosting company
 
 Your website is **portable**. You can move it to any hosting company that supports WordPress (shared hosting, cPanel, another VPS, etc.) with the **All-in-One WP Migration** plugin that is already installed.
 
 ### The simple method (works on most shared hosts / cPanel)
 
-1. **On your current site:** make an export as described in Section 9 (`All-in-One WP Migration → Export → File`).
+1. **On your current site:** make an export as described in Section 10 (`All-in-One WP Migration → Export → File`).
    - The free version imports files up to **512 MB**. This site is much smaller than that.
    - If your new host asks for a different import limit or you have a huge site, the paid "unlimited" extension of All-in-One WP Migration removes the limit — or ask your developer to use the server-level method instead.
 2. **On the new hosting account:** install WordPress (most hosts have a one-click installer).
@@ -188,7 +229,7 @@ It installs the web server, PHP and database, imports your site, rewrites all li
 
 ---
 
-## 11. Things to avoid
+## 12. Things to avoid
 
 - Do **not** install random plugins or page builders; they are not needed and can slow or break the site.
 - Do **not** delete or deactivate **Alnawawi Core** — the contact form, settings and footer links depend on it.
@@ -199,7 +240,7 @@ It installs the web server, PHP and database, imports your site, rewrites all li
 
 ---
 
-## 12. If something looks wrong
+## 13. If something looks wrong
 
 1. Check if you can still open the home page.
 2. Try logging out and back in.
@@ -209,7 +250,7 @@ It installs the web server, PHP and database, imports your site, rewrites all li
 
 ---
 
-## 13. Who to contact
+## 14. Who to contact
 
 Keep a note of your developer's contact details and your hosting company's support details here:
 

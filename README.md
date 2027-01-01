@@ -5,8 +5,8 @@ A complete, portable WordPress website for **Al Nawawi Centre** — a proposed I
 The site is built as a self-sufficient package:
 
 - **Custom block theme (`alnawawi`)** — green & gold "Emerald Heritage" design, block templates and patterns, no page builder, no external fonts or CDN dependencies.
-- **Companion plugin (`alnawawi-core`)** — Centre settings page, contact form (saves enquiries + emails), contact details shortcode, optional prayer-times shortcode, footer navigation.
-- **Real starter content** — About, Our Team, Shari'ah College, Institute for Islamic Thought, Women, Youth, FAQ, Programs (Weekly Lessons, Quran College, Junior Halaqa), News & Updates, Donate, Contact, Privacy Policy and four published posts, all editable in WordPress.
+- **Companion plugin (`alnawawi-core`)** — **Programs manager** (add/edit/remove/reorder programs shown on the home and Programs pages), Centre settings page, contact form (saves enquiries + emails), contact details shortcode, optional prayer-times shortcode, footer navigation.
+- **Real starter content** — About, Our Team, Shari'ah College, Institute for Islamic Thought, Women, Youth, FAQ, Programs (Weekly Lessons, Quran College, Junior Halaqa as editable program entries + detail pages), News & Updates, Donate, Contact, Privacy Policy and four published posts, all editable in WordPress.
 - **One-command server setup and operations** — provisioning, deployment, backups, restore/migration and domain changes via scripts in `infra/`.
 - **Noob-friendly handover documentation** — plain-English guides for the customer and a technical runbook for whoever maintains the site.
 
@@ -113,7 +113,8 @@ On the testbed, helper commands are available to the admin user (passwordless su
 - **Content** — log in to WordPress and edit Pages, Posts, Media and menus. Every page is built from standard core blocks and is safe to edit by non-technical users. See [docs/CUSTOMER-HANDOVER.md](docs/CUSTOMER-HANDOVER.md).
 - **Theme / plugin code** — edit in `wordpress/wp-content/...` in this repo, commit, push, then on the VPS run `sudo alnawawi-update`.
 - **Starter content** — update `content/pages/*.html` and `content/posts/*.html`, then run `sudo env SEED_FORCE=1 /opt/alnawawicentre/infra/seed-content.sh` to overwrite seeded pages/posts (use with care on a live site — it overwrites those pages).
-- **Centre details** — WP Admin → **Al Nawawi Settings** (address, phone, email, optional prayer times). Contact details appear in the footer and on the Contact page.
+- **Programs** — WP Admin → **Al Nawawi Centre → Programs**. Add, edit, remove or reorder program cards; each has a short description, optional link URL/text and display order. Program cards on the home page and Programs page update automatically. See **Al Nawawi Centre → Programs** and the customer guide.
+- **Centre details** — WP Admin → **Al Nawawi Centre** (address, phone, email, optional prayer times). Contact details appear in the footer and on the Contact page.
 
 ---
 

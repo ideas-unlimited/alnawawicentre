@@ -128,6 +128,16 @@ Security hardening already in the nginx templates:
 - `[alnawawi_contact_form]` — nonce + honeypot + 45s IP rate limit; saves `anw_message` (Messages menu) and best-effort `wp_mail()` to the configured email
 - `[alnawawi_prayer_times]` — optional timetable, only rows with saved values are rendered
 - `[alnawawi_footer_menu]` — footer page links
+- `[alnawawi_programs]` — renders published program cards (optional `limit="3"`); used by the home pattern and the Programs page
+
+### Programs manager
+
+- Custom post type `anw_program`, shown under **WP Admin → Al Nawawi Centre → Programs**.
+- Uses the classic editor so the **Program card & link** meta box is always available: `_anw_program_summary`, `_anw_program_link`, `_anw_program_link_text`; display order is the post's `menu_order`.
+- Links may be relative (`/programs/lessons/`, resolved with `home_url()` so the site stays portable) or absolute `https://` URLs (opened in a new tab). If no link is set, the card links to the program's own page at `/program/<slug>/`, rendered by `templates/single-anw_program.html`.
+- The home page pattern (`patterns/programs.php`) calls `do_shortcode( '[alnawawi_programs]' )` inside a `wp:html` block because a `wp:shortcode` block inside a template pattern is not executed by the front-page template. The Programs page uses a normal `wp:shortcode` block in post content.
+- Seeder creates the three starter programs (Weekly Lessons, Quran College, Junior Halaqa) marked `_anw_seeded`. `SEED_FORCE=1` updates only those seeded programs and removes seeded ones that are no longer in the seeder's list; programs added in WP Admin are untouched by the seeder.
+- After changing program links/ordering in WP admin no code deploy is needed; cards update immediately. If rewrite rules are reset, `wp rewrite flush --hard` restores `/program/<slug>/` URLs.
 
 ---
 
