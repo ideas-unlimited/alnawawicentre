@@ -6,11 +6,11 @@ customer can choose a look in context rather than from mockups alone.
 
 | Demo | URL | Look |
 |------|-----|------|
-| demo1-emerald-heritage | http://demo1.64.44.30.69.sslip.io/ | Calm cream + serif, deep-green hero with gold star pattern |
-| demo2-mia-immersive | http://demo2.64.44.30.69.sslip.io/ | Full deep-green premium look, gold typography, arched photo |
-| demo3-nur-beacon | http://demo3.64.44.30.69.sslip.io/ | Dark emerald night sky: animated glow, dome silhouette, typewriter headline, live next-prayer countdown |
-| demo4-ornamental | http://demo4.64.44.30.69.sslip.io/ | Green header, prayer-times strip, arched imagery, ornamental gold |
-| demo5-mia-soft | http://demo5.64.44.30.69.sslip.io/ | MIA style with breathing room: photographic hero + prayer strip, tabbed classes, weekly strip, supporters, stay connected |
+| demo1-emerald-heritage | https://demo.64.44.30.69.sslip.io/ | Calm cream + serif, deep-green hero with gold star pattern |
+| demo2-mia-immersive | https://demo.64.44.30.69.sslip.io/ | Full deep-green premium look, gold typography, arched photo |
+| demo3-nur-beacon | https://demo.64.44.30.69.sslip.io/ | Dark emerald night sky: animated glow, dome silhouette, typewriter headline, live next-prayer countdown |
+| demo4-ornamental | https://demo.64.44.30.69.sslip.io/ | Green header, prayer-times strip, arched imagery, ornamental gold |
+| demo5-mia-soft | https://demo.64.44.30.69.sslip.io/ | MIA style with breathing room: photographic hero + prayer strip, tabbed classes, weekly strip, supporters, stay connected |
 
 All demos share the same sections (Our Centre pillars, 2026 programs, the four
 project stages, Our Team, donation details) and differ only in styling/hero, so

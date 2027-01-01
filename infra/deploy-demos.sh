@@ -48,11 +48,7 @@ load_site_env
 DOMAIN="${DOMAIN:-64.44.30.69.sslip.io}"
 
 DEMOS=(
-  "demo1-emerald-heritage"
-  "demo2-mia-immersive"
-  "demo3-nur-beacon"
-  "demo4-ornamental"
-  "demo5-mia-soft"
+  "demo-mia"
 )
 
 DEMOS_ROOT="/var/www/anc-demos"
