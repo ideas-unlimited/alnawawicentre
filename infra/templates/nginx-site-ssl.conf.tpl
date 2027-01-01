@@ -51,6 +51,13 @@ server {
     location ~* ^/(wp-config\.php|readme\.html|license\.txt|wp-cli\.yml)$ { deny all; }
     location ~* ^/wp-content/uploads/.*\.(php|phtml|phar)$ { deny all; }
 
+    # Friendly redirects from the old alnawawicentre.org.au page URLs.
+    location = /our-team/ { return 301 /about/our-team/; }
+    location = /imam-nawawi-shariah-college/ { return 301 /about/shariah-college/; }
+    location = /nawawi-institute-for-islamic-thought/ { return 301 /about/institute/; }
+    location = /women-and-the-nawawi-centre/ { return 301 /about/women/; }
+    location = /empowering-youth/ { return 301 /about/youth/; }
+
     location / {
         try_files $uri $uri/ /index.php?$args;
     }

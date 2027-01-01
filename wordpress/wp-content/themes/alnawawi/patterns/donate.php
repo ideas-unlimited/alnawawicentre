@@ -6,7 +6,7 @@
  * Keywords: donate, support, charity, sadaqah
  * Viewport Width: 1400
  *
- * @package AlNawawiTheme
+ * @package AlNawiTheme
  */
 
 ?>
@@ -15,21 +15,21 @@
 	<!-- wp:group {"className":"anw-cta__inner","layout":{"type":"default"}} -->
 	<div class="wp-block-group anw-cta__inner">
 		<!-- wp:paragraph {"className":"anw-eyebrow"} -->
-		<p class="anw-eyebrow">Support the Centre</p>
+		<p class="anw-eyebrow">Support the vision</p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:heading -->
-		<h2 class="wp-block-heading">Help Al Nawawi Centre thrive</h2>
+		<h2 class="wp-block-heading">Your support is needed urgently</h2>
 		<!-- /wp:heading -->
 
 		<!-- wp:paragraph -->
-		<p>Your generosity keeps the prayer hall open, sustains our learning programs and helps us support families in need. Every contribution, large or small, makes a difference.</p>
+		<p>Every donation goes directly to establishing Al Nawawi Centre. Help us build a house of Allah and a lasting legacy for the Muslims of Sydney and Australia.</p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
 		<div class="wp-block-buttons">
 			<!-- wp:button {"className":"anw-btn anw-btn--gold"} -->
-			<div class="wp-block-button anw-btn anw-btn--gold"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/donate/' ) ); ?>">Support Al Nawawi Centre</a></div>
+			<div class="wp-block-button anw-btn anw-btn--gold"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/donate/' ) ); ?>">Donate now</a></div>
 			<!-- /wp:button -->
 
 			<!-- wp:button {"className":"anw-btn anw-btn--ghost"} -->

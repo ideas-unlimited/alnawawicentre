@@ -32,13 +32,13 @@ function anw_default_settings() {
 		'address'     => '',
 		'phone'       => '',
 		'email'       => get_option( 'admin_email' ),
-		'prayer_note' => 'Prayer times are reviewed regularly. Please arrive a few minutes early.',
-		'fajr'        => '06:30',
-		'dhuhr'       => '13:00',
-		'asr'         => '15:30',
-		'maghrib'     => '17:00',
-		'isha'        => '19:30',
-		'jumuah'      => '13:30',
+		'prayer_note' => '',
+		'fajr'        => '',
+		'dhuhr'       => '',
+		'asr'         => '',
+		'maghrib'     => '',
+		'isha'        => '',
+		'jumuah'      => '',
 	);
 }
 
@@ -350,6 +350,30 @@ function anw_shortcode_contact_details() {
 	return '<ul class="anw-contact-list">' . implode( '', $items ) . '</ul>';
 }
 add_shortcode( 'alnawawi_contact_details', 'anw_shortcode_contact_details' );
+
+/**
+ * Footer navigation shortcode: a short list of the main pages.
+ *
+ * @return string
+ */
+function anw_shortcode_footer_menu() {
+	$links = array(
+		'/about/'        => 'About Us',
+		'/about/our-team/' => 'Our Team',
+		'/programs/'     => 'Programs',
+		'/about/faq/'    => 'FAQ',
+		'/news/'         => 'News &amp; Updates',
+		'/donate/'       => 'Donate',
+		'/contact/'      => 'Contact',
+	);
+	$html = '<ul class="anw-footer__links">';
+	foreach ( $links as $path => $label ) {
+		$html .= '<li><a href="' . esc_url( home_url( $path ) ) . '">' . $label . '</a></li>';
+	}
+	$html .= '</ul>';
+	return $html;
+}
+add_shortcode( 'alnawawi_footer_menu', 'anw_shortcode_footer_menu' );
 
 /* -------------------------------------------------------------------------
  * Enquiry inbox (private custom post type)

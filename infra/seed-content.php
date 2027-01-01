@@ -53,16 +53,18 @@ function anw_seed_read_content( $relative ) {
 /**
  * Create or update a page from a content file.
  *
- * @param string      $slug  Page slug.
- * @param string      $title Page title.
- * @param string|null $file  Content file relative to content/ (null = empty).
- * @param int         $order Menu order.
- * @param bool        $force Whether to overwrite existing content.
+ * @param string      $slug   Page path, e.g. "about" or "about/our-team".
+ * @param string      $title  Page title.
+ * @param string|null $file   Content file relative to content/ (null = empty).
+ * @param int         $order  Menu order.
+ * @param bool        $force  Whether to overwrite existing content.
+ * @param int         $parent Parent page ID (0 for top level).
  * @return int Page ID.
  */
-function anw_seed_page( $slug, $title, $file, $order, $force ) {
+function anw_seed_page( $slug, $title, $file, $order, $force, $parent = 0 ) {
 	$content = $file ? anw_seed_read_content( $file ) : '';
 	$page    = get_page_by_path( $slug, OBJECT, 'page' );
+	$name    = basename( $slug );
 
 	if ( $page ) {
 		$already_seeded = (bool) get_post_meta( $page->ID, '_anw_seeded', true );
@@ -73,8 +75,11 @@ function anw_seed_page( $slug, $title, $file, $order, $force ) {
 				wp_slash(
 					array(
 						'ID'           => $page->ID,
+						'post_name'    => $name,
 						'post_title'   => $title,
 						'post_content' => $content,
+						'post_parent'  => $parent,
+						'menu_order'   => $order,
 						'post_status'  => 'publish',
 					)
 				)
@@ -92,9 +97,10 @@ function anw_seed_page( $slug, $title, $file, $order, $force ) {
 			array(
 				'post_type'      => 'page',
 				'post_status'    => 'publish',
-				'post_name'      => $slug,
+				'post_name'      => $name,
 				'post_title'     => $title,
 				'post_content'   => $content,
+				'post_parent'    => $parent,
 				'menu_order'     => $order,
 				'comment_status' => 'closed',
 				'ping_status'    => 'closed',
@@ -111,20 +117,50 @@ function anw_seed_page( $slug, $title, $file, $order, $force ) {
 
 WP_CLI::log( 'Seeding pages ...' );
 
+// array( path, title, content file, menu order, parent path or '' ).
 $anw_pages = array(
-	array( 'home', 'Home', null, 1 ),
-	array( 'about', 'About Us', 'pages/about.html', 2 ),
-	array( 'programs', 'Programs', 'pages/programs.html', 3 ),
-	array( 'prayer-times', 'Prayer Times', 'pages/prayer-times.html', 4 ),
-	array( 'events', 'Events & News', 'pages/events.html', 5 ),
-	array( 'donate', 'Donate', 'pages/donate.html', 6 ),
-	array( 'contact', 'Contact', 'pages/contact.html', 7 ),
-	array( 'privacy-policy', 'Privacy Policy', 'pages/privacy-policy.html', 8 ),
+	array( 'home', 'Home', null, 1, '' ),
+	array( 'about', 'About Us', 'pages/about.html', 2, '' ),
+	array( 'about/our-team', 'Our Team', 'pages/our-team.html', 3, 'about' ),
+	array( 'about/shariah-college', "Imam Nawawi Shari'ah College", 'pages/shariah-college.html', 4, 'about' ),
+	array( 'about/institute', 'Institute for Islamic Thought', 'pages/institute.html', 5, 'about' ),
+	array( 'about/women', 'Women and Al Nawawi Centre', 'pages/women.html', 6, 'about' ),
+	array( 'about/youth', 'Empowering Youth', 'pages/youth.html', 7, 'about' ),
+	array( 'about/faq', 'Frequently Asked Questions', 'pages/faq.html', 8, 'about' ),
+	array( 'programs', 'Programs', 'pages/programs.html', 10, '' ),
+	array( 'programs/lessons', 'Weekly Lessons', 'pages/lessons.html', 11, 'programs' ),
+	array( 'programs/quran-college', 'Quran College', 'pages/quran-college.html', 12, 'programs' ),
+	array( 'programs/halaqa', 'Junior Halaqa', 'pages/halaqa.html', 13, 'programs' ),
+	array( 'news', 'News & Updates', 'pages/news.html', 20, '' ),
+	array( 'donate', 'Donate', 'pages/donate.html', 30, '' ),
+	array( 'contact', 'Contact', 'pages/contact.html', 40, '' ),
+	array( 'privacy-policy', 'Privacy Policy', 'pages/privacy-policy.html', 50, '' ),
 );
 
 $anw_page_ids = array();
 foreach ( $anw_pages as $anw_page ) {
-	$anw_page_ids[ $anw_page[0] ] = anw_seed_page( $anw_page[0], $anw_page[1], $anw_page[2], $anw_page[3], $anw_force );
+	list( $anw_path, $anw_title, $anw_file, $anw_order, $anw_parent_path ) = $anw_page;
+	$anw_parent_id = $anw_parent_path && isset( $anw_page_ids[ $anw_parent_path ] ) ? $anw_page_ids[ $anw_parent_path ] : 0;
+	$anw_page_ids[ $anw_path ] = anw_seed_page( $anw_path, $anw_title, $anw_file, $anw_order, $anw_force, $anw_parent_id );
+}
+
+// Remove pages that were created by an earlier version of this seeder and are
+// no longer part of the site (for example the placeholder Events page).
+$anw_seeded_pages = get_posts(
+	array(
+		'post_type'      => 'page',
+		'post_status'    => 'any',
+		'posts_per_page' => -1,
+		'fields'         => 'ids',
+		'meta_key'       => '_anw_seeded',
+		'meta_value'     => 1,
+	)
+);
+foreach ( $anw_seeded_pages as $anw_seeded_page_id ) {
+	if ( ! in_array( (int) $anw_seeded_page_id, array_map( 'intval', $anw_page_ids ), true ) ) {
+		wp_delete_post( $anw_seeded_page_id, true );
+		WP_CLI::log( '  removed obsolete seeded page #' . $anw_seeded_page_id );
+	}
 }
 
 // Remove the WordPress defaults ("Sample Page" and "Hello world!") so the
@@ -149,7 +185,7 @@ if ( $anw_hello_post && ! get_post_meta( $anw_hello_post->ID, '_anw_seeded', tru
 // Site identity and reading settings
 // ---------------------------------------------------------------------------
 $anw_site_title   = getenv( 'SITE_TITLE' ) ?: 'Al Nawawi Centre';
-$anw_site_tagline = getenv( 'SITE_TAGLINE' ) ?: 'Faith, knowledge and community';
+$anw_site_tagline = getenv( 'SITE_TAGLINE' ) ?: 'A new home for Islam in Australia';
 
 update_option( 'blogname', $anw_site_title );
 update_option( 'blogdescription', $anw_site_tagline );
@@ -162,6 +198,29 @@ update_option( 'default_ping_status', 'closed' );
 update_option( 'default_pingback_flag', 0 );
 update_option( 'date_format', 'j F Y' );
 update_option( 'time_format', 'H:i' );
+
+// Centre settings (plugin defaults + real contact details). Do not overwrite
+// details the site owner has already saved unless SEED_FORCE=1 is set.
+$anw_default_settings = function_exists( 'anw_default_settings' )
+	? anw_default_settings()
+	: array(
+		'address' => '',
+		'phone'   => '',
+		'email'   => get_option( 'admin_email' ),
+	);
+$anw_saved_settings = get_option( 'anw_settings', array() );
+if ( $anw_force || empty( $anw_saved_settings ) ) {
+	$anw_settings = array_merge(
+		$anw_default_settings,
+		is_array( $anw_saved_settings ) ? $anw_saved_settings : array(),
+		array(
+			'address' => '10 Gurney Road, Chester Hill, NSW 2162, Australia',
+			'email'   => 'info@alnawawicentre.org.au',
+		)
+	);
+	update_option( 'anw_settings', $anw_settings );
+	WP_CLI::log( '  saved Centre contact settings.' );
+}
 
 global $wp_rewrite;
 $wp_rewrite->set_permalink_structure( '/%postname%/' );
@@ -186,11 +245,13 @@ if ( ! is_wp_error( $anw_news_term ) && $anw_news_term ) {
 }
 
 $anw_posts = array(
-	array( 'welcome-to-al-nawawi-centre', 'Welcome to Al Nawawi Centre', 'posts/welcome.html' ),
-	array( 'quran-and-islamic-studies-classes', "Qur'an and Islamic studies classes", 'posts/quran-classes.html' ),
-	array( 'supporting-our-community', 'Supporting our community', 'posts/community-support.html' ),
+	array( 'the-nawawi-centre-enters-exciting-stage-2', 'Al Nawawi Centre Enters Exciting Stage 2', 'posts/stage-2.html' ),
+	array( 'the-daily-protection-we-need-morning-evening-adhkar-downloadable', 'The Daily Protection We Need – Morning & Evening Adhkar', 'posts/adhkar.html' ),
+	array( 'making-the-perfect-dua-a-downloadable-guide-to-power-your-prayer', "Making the Perfect Du'a – A Guide to Power your Prayer", 'posts/dua.html' ),
+	array( 'the-ultimate-ramadan-planner-for-2021', 'The Ultimate Ramadan Planner', 'posts/ramadan-planner.html' ),
 );
 
+$anw_post_ids = array();
 foreach ( $anw_posts as $anw_post ) {
 	list( $anw_slug, $anw_title, $anw_file ) = $anw_post;
 	$anw_content = anw_seed_read_content( $anw_file );
@@ -211,6 +272,7 @@ foreach ( $anw_posts as $anw_post ) {
 		} else {
 			WP_CLI::log( "  exists, skipped: {$anw_title}" );
 		}
+		$anw_post_ids[] = (int) $anw_existing->ID;
 		continue;
 	}
 
@@ -232,7 +294,26 @@ foreach ( $anw_posts as $anw_post ) {
 		WP_CLI::error( 'Failed to create post ' . $anw_slug . ': ' . $anw_post_id->get_error_message() );
 	}
 	update_post_meta( $anw_post_id, '_anw_seeded', 1 );
+	$anw_post_ids[] = (int) $anw_post_id;
 	WP_CLI::log( "  created post: {$anw_title}" );
+}
+
+// Remove older placeholder posts created by this seeder.
+$anw_seeded_posts = get_posts(
+	array(
+		'post_type'      => 'post',
+		'post_status'    => 'any',
+		'posts_per_page' => -1,
+		'fields'         => 'ids',
+		'meta_key'       => '_anw_seeded',
+		'meta_value'     => 1,
+	)
+);
+foreach ( $anw_seeded_posts as $anw_seeded_post_id ) {
+	if ( ! in_array( (int) $anw_seeded_post_id, $anw_post_ids, true ) ) {
+		wp_delete_post( $anw_seeded_post_id, true );
+		WP_CLI::log( '  removed obsolete seeded post #' . $anw_seeded_post_id );
+	}
 }
 
 flush_rewrite_rules( true );

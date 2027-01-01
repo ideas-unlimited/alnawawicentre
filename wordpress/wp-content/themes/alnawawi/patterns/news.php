@@ -1,12 +1,12 @@
 <?php
 /**
- * Title: News & Events
+ * Title: News & Updates
  * Slug: alnawawi/news
  * Categories: featured, query
- * Keywords: news, events, updates, posts
+ * Keywords: news, updates, posts, resources
  * Viewport Width: 1400
  *
- * @package AlNawawiTheme
+ * @package AlNawiTheme
  */
 
 ?>
@@ -21,21 +21,21 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading {"className":"anw-section__title"} -->
-			<h2 class="wp-block-heading anw-section__title">News &amp; events</h2>
+			<h2 class="wp-block-heading anw-section__title">News &amp; resources</h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph {"className":"anw-section__lead anw-section__lead--center"} -->
-			<p class="anw-section__lead anw-section__lead--center">Announcements, gatherings and stories from the Al Nawawi Centre community.</p>
+			<p class="anw-section__lead anw-section__lead--center">Project updates, announcements and beneficial resources from the Al Nawawi Centre team.</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
 
-		<!-- wp:latest-posts {"postsToShow":3,"displayPostDate":true,"displayFeaturedImage":true,"featuredImageSizeSlug":"medium_large","postLayout":"grid","columns":3,"excerptLength":24,"className":"anw-latest-posts"} /-->
+		<!-- wp:latest-posts {"postsToShow":3,"displayPostDate":true,"displayFeaturedImage":false,"postLayout":"grid","columns":3,"excerptLength":24,"className":"anw-latest-posts"} /-->
 
 		<!-- wp:buttons {"className":"anw-news__more","layout":{"type":"flex","justifyContent":"center"}} -->
 		<div class="wp-block-buttons anw-news__more">
 			<!-- wp:button -->
-			<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/events/' ) ); ?>">View all news &amp; events</a></div>
+			<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/news/' ) ); ?>">View all news &amp; updates</a></div>
 			<!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->

@@ -1,14 +1,34 @@
 <?php
 /**
- * Title: Programs & Services
+ * Title: Programs & Classes
  * Slug: alnawawi/programs
  * Categories: columns, featured
- * Keywords: programs, services, education, youth, welfare
+ * Keywords: programs, classes, quran, halaqa, lessons
  * Viewport Width: 1400
  *
- * @package AlNawawiTheme
+ * @package AlNawiTheme
  */
 
+$anw_programs = array(
+	array(
+		'number' => '01',
+		'title'  => 'Weekly Lessons',
+		'text'   => 'Weekly lessons in English and Arabic for the whole family, including tafsir, sirah and sisters’ halaqas.',
+		'link'   => '/programs/lessons/',
+	),
+	array(
+		'number' => '02',
+		'title'  => 'Quran College',
+		'text'   => 'Qur’an classes for kids and adults at all levels: fluency, memorisation and tajweed, with segregated classes.',
+		'link'   => '/programs/quran-college/',
+	),
+	array(
+		'number' => '03',
+		'title'  => 'Junior Halaqa',
+		'text'   => 'Fortnightly halaqas for teen girls and boys, plus Circle of Light for faith and self-development.',
+		'link'   => '/programs/halaqa/',
+	),
+);
 ?>
 <!-- wp:group {"anchor":"programs","className":"anw-section anw-section--white anw-cards","align":"full","layout":{"type":"default"}} -->
 <div id="programs" class="wp-block-group alignfull anw-section anw-section--white anw-cards">
@@ -17,96 +37,43 @@
 		<!-- wp:group {"className":"anw-section__head anw-section__head--center","layout":{"type":"default"}} -->
 		<div class="wp-block-group anw-section__head anw-section__head--center">
 			<!-- wp:paragraph {"className":"anw-eyebrow"} -->
-			<p class="anw-eyebrow">What we offer</p>
+			<p class="anw-eyebrow">Programs &amp; classes</p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading {"className":"anw-section__title"} -->
-			<h2 class="wp-block-heading anw-section__title">Programs and services for everyone</h2>
+			<h2 class="wp-block-heading anw-section__title">Learn, connect and grow with us</h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph {"className":"anw-section__lead anw-section__lead--center"} -->
-			<p class="anw-section__lead anw-section__lead--center">From daily worship to lifelong learning and neighbourly support, there is a place for you at Al Nawawi Centre.</p>
+			<p class="anw-section__lead anw-section__lead--center">Classes and halaqas are running now at Al Nawawi Centre. Find the right one for you or your family.</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
 
 		<!-- wp:columns -->
 		<div class="wp-block-columns">
-			<!-- wp:column {"width":"50%"} -->
-			<div class="wp-block-column" style="flex-basis:50%">
+			<?php foreach ( $anw_programs as $anw_program ) : ?>
+			<!-- wp:column -->
+			<div class="wp-block-column">
 				<!-- wp:group {"className":"anw-card","layout":{"type":"default"}} -->
 				<div class="wp-block-group anw-card">
 					<!-- wp:html -->
-					<span class="anw-card__icon" aria-hidden="true">01</span>
+					<span class="anw-card__icon" aria-hidden="true"><?php echo esc_html( $anw_program['number'] ); ?></span>
 					<!-- /wp:html -->
 					<!-- wp:heading {"level":3} -->
-					<h3 class="wp-block-heading">Daily Prayers &amp; Jumu'ah</h3>
+					<h3 class="wp-block-heading"><?php echo esc_html( $anw_program['title'] ); ?></h3>
 					<!-- /wp:heading -->
 					<!-- wp:paragraph -->
-					<p>Five daily congregational prayers and Jumu'ah every Friday, in a calm and welcoming prayer hall.</p>
+					<p><?php echo esc_html( $anw_program['text'] ); ?></p>
+					<!-- /wp:paragraph -->
+					<!-- wp:paragraph {"className":"anw-card__link"} -->
+					<p class="anw-card__link"><a href="<?php echo esc_url( home_url( $anw_program['link'] ) ); ?>">View program</a></p>
 					<!-- /wp:paragraph -->
 				</div>
 				<!-- /wp:group -->
 			</div>
 			<!-- /wp:column -->
-
-			<!-- wp:column {"width":"50%"} -->
-			<div class="wp-block-column" style="flex-basis:50%">
-				<!-- wp:group {"className":"anw-card","layout":{"type":"default"}} -->
-				<div class="wp-block-group anw-card">
-					<!-- wp:html -->
-					<span class="anw-card__icon" aria-hidden="true">02</span>
-					<!-- /wp:html -->
-					<!-- wp:heading {"level":3} -->
-					<h3 class="wp-block-heading">Qur'an &amp; Islamic Studies</h3>
-					<!-- /wp:heading -->
-					<!-- wp:paragraph -->
-					<p>Qur'an recitation, tafsir and structured Islamic studies classes for children and adults.</p>
-					<!-- /wp:paragraph -->
-				</div>
-				<!-- /wp:group -->
-			</div>
-			<!-- /wp:column -->
-		</div>
-		<!-- /wp:columns -->
-
-		<!-- wp:columns -->
-		<div class="wp-block-columns">
-			<!-- wp:column {"width":"50%"} -->
-			<div class="wp-block-column" style="flex-basis:50%">
-				<!-- wp:group {"className":"anw-card","layout":{"type":"default"}} -->
-				<div class="wp-block-group anw-card">
-					<!-- wp:html -->
-					<span class="anw-card__icon" aria-hidden="true">03</span>
-					<!-- /wp:html -->
-					<!-- wp:heading {"level":3} -->
-					<h3 class="wp-block-heading">Youth &amp; Family</h3>
-					<!-- /wp:heading -->
-					<!-- wp:paragraph -->
-					<p>Weekend gatherings, mentorship, family evenings and seasonal activities for all ages.</p>
-					<!-- /wp:paragraph -->
-				</div>
-				<!-- /wp:group -->
-			</div>
-			<!-- /wp:column -->
-
-			<!-- wp:column {"width":"50%"} -->
-			<div class="wp-block-column" style="flex-basis:50%">
-				<!-- wp:group {"className":"anw-card","layout":{"type":"default"}} -->
-				<div class="wp-block-group anw-card">
-					<!-- wp:html -->
-					<span class="anw-card__icon" aria-hidden="true">04</span>
-					<!-- /wp:html -->
-					<!-- wp:heading {"level":3} -->
-					<h3 class="wp-block-heading">Community &amp; Welfare</h3>
-					<!-- /wp:heading -->
-					<!-- wp:paragraph -->
-					<p>Practical support, zakat and sadaqah coordination, and a listening ear for anyone in need.</p>
-					<!-- /wp:paragraph -->
-				</div>
-				<!-- /wp:group -->
-			</div>
-			<!-- /wp:column -->
+			<?php endforeach; ?>
 		</div>
 		<!-- /wp:columns -->
 
