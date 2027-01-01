@@ -12,6 +12,8 @@
  * @package AlNawiTheme
  */
 
+$anw_programs_html = do_shortcode( '[alnawawi_programs]' );
+
 ?>
 <!-- wp:group {"anchor":"programs","className":"anw-section anw-section--white anw-cards","align":"full","layout":{"type":"default"}} -->
 <div id="programs" class="wp-block-group alignfull anw-section anw-section--white anw-cards">
@@ -33,9 +35,9 @@
 		</div>
 		<!-- /wp:group -->
 
-		<!-- wp:shortcode -->
-		[alnawawi_programs]
-		<!-- /wp:shortcode -->
+		<!-- wp:html -->
+		<?php echo $anw_programs_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the shortcode renderer. ?>
+		<!-- /wp:html -->
 
 		<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
 		<div class="wp-block-buttons">
