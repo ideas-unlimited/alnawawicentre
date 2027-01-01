@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Al Nawawi Centre Core
- * Description:       Prayer times, centre contact details, a spam-protected contact form and an enquiry inbox. No third-party services required, so it works on any WordPress host.
- * Version:           1.0.0
+ * Description:       Programs manager, prayer times, centre contact details, a spam-protected contact form and an enquiry inbox. No third-party services required, so it works on any WordPress host.
+ * Version:           1.1.0
  * Requires at least: 6.4
  * Requires PHP:      8.0
  * Author:            Al Nawawi Centre
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ANW_CORE_VERSION', '1.0.0' );
+define( 'ANW_CORE_VERSION', '1.1.0' );
 
 /* -------------------------------------------------------------------------
  * Settings
@@ -376,6 +376,311 @@ function anw_shortcode_footer_menu() {
 add_shortcode( 'alnawawi_footer_menu', 'anw_shortcode_footer_menu' );
 
 /* -------------------------------------------------------------------------
+ * Programs (custom post type shown on the home and Programs pages)
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Register the program post type.
+ *
+ * Uses the classic editor so the simple program details box always works,
+ * regardless of which page builder or block plugins a host installs.
+ *
+ * @return void
+ */
+function anw_register_program_type() {
+	register_post_type(
+		'anw_program',
+		array(
+			'labels'             => array(
+				'name'               => 'Programs',
+				'singular_name'      => 'Program',
+				'menu_name'          => 'Programs',
+				'all_items'          => 'All Programs',
+				'add_new'            => 'Add New Program',
+				'add_new_item'       => 'Add New Program',
+				'edit_item'          => 'Edit Program',
+				'new_item'           => 'New Program',
+				'view_item'          => 'View Program',
+				'search_items'       => 'Search Programs',
+				'not_found'          => 'No programs yet.',
+				'not_found_in_trash' => 'No programs in the bin.',
+			),
+			'public'             => true,
+			'show_ui'            => true,
+			'show_in_menu'       => 'anw-settings',
+			'show_in_rest'       => false,
+			'menu_icon'          => 'dashicons-welcome-learn-more',
+			'supports'           => array( 'title', 'editor', 'thumbnail' ),
+			'has_archive'        => false,
+			'rewrite'            => array(
+				'slug'       => 'program',
+				'with_front' => false,
+			),
+			'capability_type'    => 'post',
+			'map_meta_cap'       => true,
+		)
+	);
+}
+add_action( 'init', 'anw_register_program_type' );
+
+/**
+ * Clean a program link value. Accepts a relative path or an http(s) URL.
+ *
+ * @param string $raw Raw value from the form.
+ * @return string
+ */
+function anw_sanitize_program_link( $raw ) {
+	$raw = trim( (string) $raw );
+	if ( '' === $raw ) {
+		return '';
+	}
+	if ( str_starts_with( $raw, '/' ) ) {
+		return sanitize_text_field( $raw );
+	}
+	if ( preg_match( '#^https?://#i', $raw ) ) {
+		return esc_url_raw( $raw );
+	}
+	return '/' . ltrim( sanitize_text_field( $raw ), '/' );
+}
+
+/**
+ * Register the "Program card & link" details box.
+ *
+ * @return void
+ */
+function anw_program_meta_box() {
+	add_meta_box(
+		'anw_program_details',
+		'Program card & link',
+		'anw_render_program_meta_box',
+		'anw_program',
+		'normal',
+		'high'
+	);
+}
+add_action( 'add_meta_boxes', 'anw_program_meta_box' );
+
+/**
+ * Render the program details box.
+ *
+ * @param WP_Post $post Current program post.
+ * @return void
+ */
+function anw_render_program_meta_box( $post ) {
+	wp_nonce_field( 'anw_save_program', 'anw_program_nonce' );
+
+	$summary   = (string) get_post_meta( $post->ID, '_anw_program_summary', true );
+	$link      = (string) get_post_meta( $post->ID, '_anw_program_link', true );
+	$link_text = (string) get_post_meta( $post->ID, '_anw_program_link_text', true );
+
+	echo '<p>These details control the program card shown on the <strong>home page</strong> and the <strong>Programs page</strong>. Use the main editor above for the full program details page.</p>';
+	echo '<p><label for="anw_program_summary"><strong>Short description (shown on the card)</strong></label>';
+	echo '<textarea id="anw_program_summary" name="anw_program_summary" rows="3" class="large-text" maxlength="400">' . esc_textarea( $summary ) . '</textarea></p>';
+	echo '<p><label for="anw_program_link"><strong>Link URL</strong> (optional)</label>';
+	echo '<input id="anw_program_link" name="anw_program_link" type="text" class="large-text" value="' . esc_attr( $link ) . '" placeholder="/programs/your-page/ or https://example.com/register">';
+	echo '<br><span class="description">Where the card button goes. Use a path such as <code>/programs/lessons/</code>, or a full <code>https://</code> address for an external page or registration form. Leave blank to link to this program\'s own page.</span></p>';
+	echo '<p><label for="anw_program_link_text"><strong>Link text</strong> (optional)</label>';
+	echo '<input id="anw_program_link_text" name="anw_program_link_text" type="text" class="regular-text" value="' . esc_attr( $link_text ) . '" placeholder="View program" maxlength="80"></p>';
+	echo '<p><label for="anw_program_order"><strong>Display order</strong></label>';
+	echo '<input id="anw_program_order" name="anw_program_order" type="number" min="0" step="1" class="small-text" value="' . esc_attr( (string) (int) $post->menu_order ) . '">';
+	echo '<br><span class="description">Lower numbers appear first. Cards are numbered automatically in this order.</span></p>';
+}
+
+/**
+ * Save the program details box.
+ *
+ * @param int     $post_id Post ID.
+ * @param WP_Post $post    Post object.
+ * @return void
+ */
+function anw_save_program_meta( $post_id, $post ) {
+	if ( ! isset( $_POST['anw_program_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['anw_program_nonce'] ) ), 'anw_save_program' ) ) {
+		return;
+	}
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+	if ( ! current_user_can( 'edit_post', $post_id ) || 'anw_program' !== $post->post_type ) {
+		return;
+	}
+
+	$summary = isset( $_POST['anw_program_summary'] ) ? sanitize_textarea_field( wp_unslash( $_POST['anw_program_summary'] ) ) : '';
+	if ( '' !== $summary ) {
+		update_post_meta( $post_id, '_anw_program_summary', $summary );
+	} else {
+		delete_post_meta( $post_id, '_anw_program_summary' );
+	}
+
+	$link = isset( $_POST['anw_program_link'] ) ? anw_sanitize_program_link( wp_unslash( $_POST['anw_program_link'] ) ) : '';
+	if ( '' !== $link ) {
+		update_post_meta( $post_id, '_anw_program_link', $link );
+	} else {
+		delete_post_meta( $post_id, '_anw_program_link' );
+	}
+
+	$link_text = isset( $_POST['anw_program_link_text'] ) ? sanitize_text_field( wp_unslash( $_POST['anw_program_link_text'] ) ) : '';
+	if ( '' !== $link_text ) {
+		update_post_meta( $post_id, '_anw_program_link_text', $link_text );
+	} else {
+		delete_post_meta( $post_id, '_anw_program_link_text' );
+	}
+
+	$order = isset( $_POST['anw_program_order'] ) ? absint( wp_unslash( $_POST['anw_program_order'] ) ) : 0;
+	if ( (int) $post->menu_order !== $order ) {
+		remove_action( 'save_post_anw_program', 'anw_save_program_meta', 10 );
+		wp_update_post(
+			array(
+				'ID'         => $post_id,
+				'menu_order' => $order,
+			)
+		);
+		add_action( 'save_post_anw_program', 'anw_save_program_meta', 10, 2 );
+	}
+}
+add_action( 'save_post_anw_program', 'anw_save_program_meta', 10, 2 );
+
+/**
+ * Admin list columns for programs.
+ *
+ * @param array<string, string> $columns Existing columns.
+ * @return array<string, string>
+ */
+function anw_program_columns( $columns ) {
+	return array(
+		'cb'            => isset( $columns['cb'] ) ? $columns['cb'] : '',
+		'title'         => 'Program',
+		'anw_summary'   => 'Card description',
+		'anw_link'      => 'Link',
+		'anw_order'     => 'Order',
+		'date'          => isset( $columns['date'] ) ? $columns['date'] : 'Date',
+	);
+}
+add_filter( 'manage_anw_program_posts_columns', 'anw_program_columns' );
+
+/**
+ * Admin list column values for programs.
+ *
+ * @param string $column  Column key.
+ * @param int    $post_id Post ID.
+ * @return void
+ */
+function anw_program_column_content( $column, $post_id ) {
+	if ( 'anw_summary' === $column ) {
+		$summary = (string) get_post_meta( $post_id, '_anw_program_summary', true );
+		if ( '' === $summary ) {
+			$summary = wp_strip_all_tags( get_post_field( 'post_content', $post_id ) );
+		}
+		echo esc_html( wp_trim_words( $summary, 18, '…' ) );
+	} elseif ( 'anw_link' === $column ) {
+		$link = (string) get_post_meta( $post_id, '_anw_program_link', true );
+		echo '' !== $link ? esc_html( $link ) : '<span aria-hidden="true">—</span>';
+	} elseif ( 'anw_order' === $column ) {
+		echo esc_html( (string) (int) get_post_field( 'menu_order', $post_id ) );
+	}
+}
+add_action( 'manage_anw_program_posts_custom_column', 'anw_program_column_content', 10, 2 );
+
+/**
+ * Order the programs list in the admin by display order.
+ *
+ * @param WP_Query $query Current query.
+ * @return void
+ */
+function anw_program_admin_order( $query ) {
+	if ( ! is_admin() || ! $query->is_main_query() || 'anw_program' !== $query->get( 'post_type' ) ) {
+		return;
+	}
+	if ( ! $query->get( 'orderby' ) ) {
+		$query->set( 'orderby', array( 'menu_order' => 'ASC', 'title' => 'ASC' ) );
+		$query->set( 'order', 'ASC' );
+	}
+}
+add_action( 'pre_get_posts', 'anw_program_admin_order' );
+
+/**
+ * Programs shortcode: renders published programs as cards.
+ *
+ * Usage: [alnawawi_programs] or [alnawawi_programs limit="3"].
+ *
+ * @param array<string, mixed> $atts Shortcode attributes.
+ * @return string
+ */
+function anw_shortcode_programs( $atts ) {
+	$atts = shortcode_atts(
+		array(
+			'limit' => -1,
+		),
+		$atts,
+		'alnawawi_programs'
+	);
+
+	$limit = (int) $atts['limit'];
+	if ( 0 === $limit ) {
+		$limit = -1;
+	}
+
+	$programs = new WP_Query(
+		array(
+			'post_type'           => 'anw_program',
+			'post_status'         => 'publish',
+			'posts_per_page'      => $limit,
+			'orderby'             => array(
+				'menu_order' => 'ASC',
+				'title'      => 'ASC',
+			),
+			'no_found_rows'       => true,
+			'ignore_sticky_posts' => true,
+		)
+	);
+
+	if ( ! $programs->have_posts() ) {
+		return '<p class="anw-programs-empty">Programs will be announced soon. Please check back or <a href="' . esc_url( home_url( '/contact/' ) ) . '">contact us</a> for current classes.</p>';
+	}
+
+	$home_host = wp_parse_url( home_url(), PHP_URL_HOST );
+	$html      = '<div class="anw-programs-grid">';
+	$index     = 0;
+
+	while ( $programs->have_posts() ) {
+		$programs->the_post();
+		$index++;
+		$id      = get_the_ID();
+		$summary = trim( (string) get_post_meta( $id, '_anw_program_summary', true ) );
+		if ( '' === $summary ) {
+			$summary = wp_trim_words( wp_strip_all_tags( strip_shortcodes( get_the_content() ) ), 26, '…' );
+		}
+		$link = trim( (string) get_post_meta( $id, '_anw_program_link', true ) );
+		if ( '' === $link ) {
+			$url = get_permalink( $id );
+		} elseif ( str_starts_with( $link, '/' ) ) {
+			$url = home_url( $link );
+		} else {
+			$url = $link;
+		}
+		$link_text = trim( (string) get_post_meta( $id, '_anw_program_link_text', true ) );
+		if ( '' === $link_text ) {
+			$link_text = 'View program';
+		}
+		$is_external = wp_parse_url( $url, PHP_URL_HOST ) && wp_parse_url( $url, PHP_URL_HOST ) !== $home_host;
+
+		$html .= '<article class="anw-card anw-program-card">';
+		$html .= '<p class="anw-card__icon" aria-hidden="true">' . esc_html( str_pad( (string) $index, 2, '0', STR_PAD_LEFT ) ) . '</p>';
+		$html .= '<h3 class="anw-program-card__title">' . esc_html( get_the_title() ) . '</h3>';
+		if ( '' !== $summary ) {
+			$html .= '<p>' . esc_html( $summary ) . '</p>';
+		}
+		$html .= '<p class="anw-card__link"><a href="' . esc_url( $url ) . '"' . ( $is_external ? ' target="_blank" rel="noopener"' : '' ) . '>' . esc_html( $link_text ) . '</a></p>';
+		$html .= '</article>';
+	}
+
+	wp_reset_postdata();
+	$html .= '</div>';
+
+	return $html;
+}
+add_shortcode( 'alnawawi_programs', 'anw_shortcode_programs' );
+
+/* -------------------------------------------------------------------------
  * Enquiry inbox (private custom post type)
  * ---------------------------------------------------------------------- */
 
@@ -661,3 +966,14 @@ function anw_shortcode_contact_form() {
 	return $html;
 }
 add_shortcode( 'alnawawi_contact_form', 'anw_shortcode_contact_form' );
+
+/**
+ * Flush rewrite rules when the plugin is activated so program pages resolve.
+ *
+ * @return void
+ */
+function anw_core_activate() {
+	anw_register_program_type();
+	flush_rewrite_rules();
+}
+register_activation_hook( __FILE__, 'anw_core_activate' );

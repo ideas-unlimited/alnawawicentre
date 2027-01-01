@@ -6,29 +6,12 @@
  * Keywords: programs, classes, quran, halaqa, lessons
  * Viewport Width: 1400
  *
+ * Program cards come from the Programs manager in the Al Nawawi Core plugin
+ * (WP Admin → Al Nawawi Centre → Programs).
+ *
  * @package AlNawiTheme
  */
 
-$anw_programs = array(
-	array(
-		'number' => '01',
-		'title'  => 'Weekly Lessons',
-		'text'   => 'Weekly lessons in English and Arabic for the whole family, including tafsir, sirah and sisters’ halaqas.',
-		'link'   => '/programs/lessons/',
-	),
-	array(
-		'number' => '02',
-		'title'  => 'Quran College',
-		'text'   => 'Qur’an classes for kids and adults at all levels: fluency, memorisation and tajweed, with segregated classes.',
-		'link'   => '/programs/quran-college/',
-	),
-	array(
-		'number' => '03',
-		'title'  => 'Junior Halaqa',
-		'text'   => 'Fortnightly halaqas for teen girls and boys, plus Circle of Light for faith and self-development.',
-		'link'   => '/programs/halaqa/',
-	),
-);
 ?>
 <!-- wp:group {"anchor":"programs","className":"anw-section anw-section--white anw-cards","align":"full","layout":{"type":"default"}} -->
 <div id="programs" class="wp-block-group alignfull anw-section anw-section--white anw-cards">
@@ -50,32 +33,9 @@ $anw_programs = array(
 		</div>
 		<!-- /wp:group -->
 
-		<!-- wp:columns -->
-		<div class="wp-block-columns">
-			<?php foreach ( $anw_programs as $anw_program ) : ?>
-			<!-- wp:column -->
-			<div class="wp-block-column">
-				<!-- wp:group {"className":"anw-card","layout":{"type":"default"}} -->
-				<div class="wp-block-group anw-card">
-					<!-- wp:html -->
-					<span class="anw-card__icon" aria-hidden="true"><?php echo esc_html( $anw_program['number'] ); ?></span>
-					<!-- /wp:html -->
-					<!-- wp:heading {"level":3} -->
-					<h3 class="wp-block-heading"><?php echo esc_html( $anw_program['title'] ); ?></h3>
-					<!-- /wp:heading -->
-					<!-- wp:paragraph -->
-					<p><?php echo esc_html( $anw_program['text'] ); ?></p>
-					<!-- /wp:paragraph -->
-					<!-- wp:paragraph {"className":"anw-card__link"} -->
-					<p class="anw-card__link"><a href="<?php echo esc_url( home_url( $anw_program['link'] ) ); ?>">View program</a></p>
-					<!-- /wp:paragraph -->
-				</div>
-				<!-- /wp:group -->
-			</div>
-			<!-- /wp:column -->
-			<?php endforeach; ?>
-		</div>
-		<!-- /wp:columns -->
+		<!-- wp:shortcode -->
+		[alnawawi_programs]
+		<!-- /wp:shortcode -->
 
 		<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
 		<div class="wp-block-buttons">

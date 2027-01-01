@@ -501,6 +501,13 @@ body {
 .anw-card__link a::after { content: "→"; transition: transform 0.18s ease; }
 .anw-card__link a:hover::after { transform: translateX(3px); }
 .anw-card__link a:hover { color: var(--anw-green-2); text-decoration: underline; }
+.anw-programs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; align-items: stretch; }
+.anw-program-card { display: flex; flex-direction: column; width: 100%; height: 100%; margin: 0; }
+.anw-program-card .anw-card__icon { margin-bottom: 0.85rem; }
+.anw-program-card > p:not(.anw-card__link):not(.anw-card__icon) { color: var(--anw-muted); }
+.anw-program-card .anw-card__link { margin-top: auto; }
+.anw-programs-empty { text-align: center; color: var(--anw-muted); }
+.anw-program-single__actions { margin-top: 2rem; }
 
 /* News / events on home */
 .anw-news { background: var(--anw-cream); }

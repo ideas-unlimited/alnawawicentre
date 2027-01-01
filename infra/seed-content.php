@@ -228,6 +228,105 @@ $wp_rewrite->flush_rules( true );
 update_option( 'permalink_structure', '/%postname%/' );
 
 // ---------------------------------------------------------------------------
+// Programs (Al Nawawi Core plugin custom post type)
+// ---------------------------------------------------------------------------
+WP_CLI::log( 'Seeding programs ...' );
+
+$anw_programs = array(
+	array(
+		'slug'      => 'weekly-lessons',
+		'title'     => 'Weekly Lessons',
+		'summary'   => 'Weekly lessons in English and Arabic for the whole family, including tafsir, sirah, sisters’ halaqas and Arabic classes for women.',
+		'link'      => '/programs/lessons/',
+		'link_text' => 'View lessons',
+		'order'     => 1,
+	),
+	array(
+		'slug'      => 'quran-college',
+		'title'     => 'Quran College',
+		'summary'   => 'Qur’an classes for kids and adults at all levels: fluency, memorisation and tajweed, with segregated classes.',
+		'link'      => '/programs/quran-college/',
+		'link_text' => 'View Quran College',
+		'order'     => 2,
+	),
+	array(
+		'slug'      => 'junior-halaqa',
+		'title'     => 'Junior Halaqa',
+		'summary'   => 'Fortnightly halaqas for teen girls and boys, plus Circle of Light for faith and self-development.',
+		'link'      => '/programs/halaqa/',
+		'link_text' => 'View Junior Halaqa',
+		'order'     => 3,
+	),
+);
+
+$anw_program_ids = array();
+foreach ( $anw_programs as $anw_program ) {
+	$anw_existing = get_page_by_path( $anw_program['slug'], OBJECT, 'anw_program' );
+	$anw_fields   = array(
+		'post_title'   => $anw_program['title'],
+		'post_content' => '<p>' . esc_html( $anw_program['summary'] ) . '</p>',
+		'menu_order'   => (int) $anw_program['order'],
+	);
+
+	if ( $anw_existing ) {
+		if ( $anw_force ) {
+			$anw_fields['ID'] = $anw_existing->ID;
+			wp_update_post( wp_slash( $anw_fields ) );
+			update_post_meta( $anw_existing->ID, '_anw_program_summary', $anw_program['summary'] );
+			update_post_meta( $anw_existing->ID, '_anw_program_link', $anw_program['link'] );
+			update_post_meta( $anw_existing->ID, '_anw_program_link_text', $anw_program['link_text'] );
+			WP_CLI::log( "  updated program: {$anw_program['title']}" );
+		} else {
+			WP_CLI::log( "  exists, skipped: {$anw_program['title']}" );
+		}
+		$anw_program_ids[] = (int) $anw_existing->ID;
+		continue;
+	}
+
+	$anw_program_id = wp_insert_post(
+		wp_slash(
+			array_merge(
+				$anw_fields,
+				array(
+					'post_type'      => 'anw_program',
+					'post_status'    => 'publish',
+					'post_name'      => $anw_program['slug'],
+					'comment_status' => 'closed',
+					'ping_status'    => 'closed',
+				)
+			)
+		)
+	);
+	if ( is_wp_error( $anw_program_id ) ) {
+		WP_CLI::error( 'Failed to create program ' . $anw_program['slug'] . ': ' . $anw_program_id->get_error_message() );
+	}
+	update_post_meta( $anw_program_id, '_anw_seeded', 1 );
+	update_post_meta( $anw_program_id, '_anw_program_summary', $anw_program['summary'] );
+	update_post_meta( $anw_program_id, '_anw_program_link', $anw_program['link'] );
+	update_post_meta( $anw_program_id, '_anw_program_link_text', $anw_program['link_text'] );
+	$anw_program_ids[] = (int) $anw_program_id;
+	WP_CLI::log( "  created program: {$anw_program['title']}" );
+}
+
+// Remove seeded programs that are no longer part of the starter set.
+$anw_seeded_programs = get_posts(
+	array(
+		'post_type'      => 'anw_program',
+		'post_status'    => 'any',
+		'posts_per_page' => -1,
+		'fields'         => 'ids',
+		'meta_key'       => '_anw_seeded',
+		'meta_value'     => 1,
+	)
+);
+foreach ( $anw_seeded_programs as $anw_seeded_program_id ) {
+	if ( ! in_array( (int) $anw_seeded_program_id, $anw_program_ids, true ) ) {
+		wp_delete_post( $anw_seeded_program_id, true );
+		WP_CLI::log( '  removed obsolete seeded program #' . $anw_seeded_program_id );
+	}
+}
+
+// ---------------------------------------------------------------------------
 // Categories and starter posts
 // ---------------------------------------------------------------------------
 WP_CLI::log( 'Seeding categories and starter posts ...' );

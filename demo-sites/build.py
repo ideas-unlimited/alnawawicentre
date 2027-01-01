@@ -129,22 +129,25 @@ HERO_ORNAMENT = """
 </header>
 """
 
-HERO_MINARET = """
-<section class="chapter chapter--welcome" id="top">
-  <p class="eyebrow">Al Nawawi Centre · Chester Hill, Sydney</p>
-  <h1 class="minaret-h1">Faith, knowledge<br>&amp; community</h1>
-  <p class="lead">We are building Masjid Imam Nawawi — a state-of-the-art mosque and community hub —
-     and running weekly programs today: lessons, Qur&rsquo;an college and junior halaqat. Scroll to
-     explore the vision.</p>
-  <div class="btns">
-    <a class="btn btn--ink" href="#donate">Support the vision</a>
-    <a class="btn btn--ghost-ink" href="#pillars">Begin the journey ↓</a>
+HERO_GRID = """
+<header class="bento-hero" id="top">
+  <div class="bento-hero__grid">
+    <div class="tile tile--main">
+      <span class="tile__eyebrow">Masjid Imam Nawawi · Chester Hill, Sydney</span>
+      <h1>A new home for Islam in Australia</h1>
+      <p>Reviving leadership through tradition — a state-of-the-art mosque, Shari&rsquo;ah college,
+         research institute and community hub, headed by the Grand Mufti of Australia,
+         Professor Dr Ibrahim Abu Muhammad.</p>
+      <div class="tile__btns">
+        <a class="btn btn--gold" href="#donate">Support the vision</a>
+        <a class="btn btn--ghost" href="#programs">Weekly programs</a>
+      </div>
+    </div>
+    <div class="tile tile--photo"><img src="assets/img-masjid-render.jpg" alt="Masjid Imam Nawawi concept"></div>
+    <div class="tile tile--stat"><b>2026</b><span>Weekly programs live today — lessons, Qur&rsquo;an college, junior halaqat</span></div>
+    <div class="tile tile--place"><b>10 Gurney Rd</b><span>Chester Hill NSW 2162</span><em>Five daily prayers &amp; Jumu&rsquo;ah</em></div>
   </div>
-  <div class="minaret-marquee" aria-hidden="true">
-    <span>إِنَّ مَعَ الْعُسْرِ يُسْرًا &nbsp;·&nbsp; Faith &nbsp;·&nbsp; عِلْم &nbsp;·&nbsp; Knowledge &nbsp;·&nbsp; أُمَّة &nbsp;·&nbsp; Community &nbsp;·&nbsp; تَجْدِيد &nbsp;·&nbsp; Renewal &nbsp;·&nbsp; وَحْدَة &nbsp;·&nbsp; Unity &nbsp;·&nbsp;</span>
-    <span>إِنَّ مَعَ الْعُسْرِ يُسْرًا &nbsp;·&nbsp; Faith &nbsp;·&nbsp; عِلْم &nbsp;·&nbsp; Knowledge &nbsp;·&nbsp; أُمَّة &nbsp;·&nbsp; Community &nbsp;·&nbsp; تَجْدِيد &nbsp;·&nbsp; Renewal &nbsp;·&nbsp; وَحْدَة &nbsp;·&nbsp; Unity &nbsp;·&nbsp;</span>
-  </div>
-</section>
+</header>
 """
 
 PILLARS = """
@@ -580,130 +583,62 @@ body{background:#fff}
 @media(max-width:960px){.hero__grid{grid-template-columns:1fr}.hero__media{height:260px}.prayer-strip{grid-template-columns:repeat(3,1fr)}}
 """
 
-CSS_MINARET = CSS_EMERALD.replace(
-    "h1,h2,h3{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}",
-    "h1,h2,h3{font-family:Georgia,'Times New Roman',serif}"
-) + """
-/* --- The Minaret: split-screen scrollytelling, giant numerals, marquee --- */
-body{background:#fbf8f1;color:var(--ink)}
-.nav{background:rgba(251,248,241,.97);border-bottom:1px solid rgba(11,61,46,.12)}
-.split{display:grid;grid-template-columns:40% 60%}
-.panel{position:sticky;top:0;height:100vh;overflow:hidden;background:#07271d}
-.panel__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
-.panel__img.active{opacity:1}
-.panel__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,39,29,.15) 40%,rgba(7,39,29,.85) 100%)}
-.panel__label{position:absolute;left:2rem;bottom:2rem;color:#fff;font-family:Georgia,serif;font-size:1.05rem}
-.panel__label small{display:block;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-family:system-ui,sans-serif;font-size:.7rem;margin-bottom:.3rem}
-.chapters{padding:0 3rem}
-.chapters > section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:4rem 0;border-bottom:1px solid rgba(11,61,46,.1);position:relative}
-.chapters .chapter--welcome{min-height:auto;padding:5rem 0 3rem;border-bottom:0}
-.minaret-h1{font-size:clamp(2.6rem,5.2vw,4.4rem);line-height:1.08;color:var(--green);font-weight:600;letter-spacing:-.02em}
-.chapter--welcome .lead{max-width:520px;color:#4a5550;text-align:left;margin:1.2rem 0 1.6rem;font-size:1.05rem}
-.chapter--welcome .eyebrow{color:var(--green2)}
-.chapter--welcome .btns{justify-content:flex-start}
-.chapters .section-head{margin:0 0 2rem;text-align:left;max-width:600px}
-.chapters .section-head h2,.chapters .programs h2,.chapters .vision h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
-.chapters .pillar-grid,.chapters .program-grid{grid-template-columns:1fr;gap:1.2rem}
-.chapters .pillar,.chapters .program{flex-direction:row;background:none;box-shadow:none;border:0;border-top:1px solid rgba(11,61,46,.14);border-radius:0;padding:1.2rem 0 0}
-.chapters .pillar img,.chapters .program img{width:180px;height:120px;flex:none;border-radius:10px}
-.chapters .pillar{align-items:center}
-.chapters .pillar__tag{flex:0 0 92px}
-.chapters .pillar h3{flex:1 1 230px;font-size:1.2rem}
-.chapters .pillar p{flex:1.4 1 280px;font-size:.88rem}
-.chapters .pillar p,.chapters .program p{font-size:.88rem}
-.chapters .pillar{position:relative;padding-left:3.4rem}
-.chapters .pillar::before{counter-increment:minaret;content:counter(minaret,decimal-leading-zero);position:absolute;left:0;top:.2rem;font-family:Georgia,serif;font-size:1.5rem;color:var(--gold)}
-.chapters .pillar-grid{counter-reset:minaret}
-.chapters .program{padding-left:0}
-.chapters .program img{display:none}
-.chapters .program__body{padding:0}
-.chapters .program h3{font-size:1.2rem;color:var(--green)}
-.chapters .program li{font-size:.9rem}
-.chapters .stage-grid{grid-template-columns:repeat(2,1fr);gap:1rem;text-align:left}
-.chapters .stage{background:none;border:0;border-top:1px solid rgba(11,61,46,.14);border-radius:0;padding:1rem 0 0}
-.chapters .stage span{width:2rem;height:2rem;font-size:.9rem}
-.chapters .vision{background:none;padding:0}
-.chapters .team__grid{grid-template-columns:1fr;gap:1rem}
-.chapters .team__media{display:none}
-.chapters .team{padding:0}
-.chapters .team h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
-.chapters .team p{color:#4a5550}
-.chapters .donate{background:var(--green);border-radius:18px;padding:2.5rem 2rem;color:#fff}
-.chapters .donate__inner{grid-template-columns:1fr;gap:1.5rem}
-.chapters .donate__bank{background:rgba(255,255,255,.08);border-color:rgba(201,162,39,.5)}
-.chapters .donate__bank .btn{background:var(--gold);color:var(--green)}
-.chapters .quote{display:none}
-.chapters .eyebrow{color:var(--green2)}
-.chapters .section-head h2,.chapters .team h2{color:var(--green)}
-.chapters .section-lead{color:#4a5550}
-.minaret-marquee{overflow:hidden;white-space:nowrap;border-top:1px solid rgba(11,61,46,.14);border-bottom:1px solid rgba(11,61,46,.14);margin-top:2.2rem;padding:.7rem 0;font-size:.85rem;color:var(--green)}
-.minaret-marquee span{display:inline-block;animation:marq 30s linear infinite}
-.minaret-marquee span:nth-child(2){visibility:hidden}
-@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-.footer{grid-column:1/-1;background:#07271d}
-.footer .footer__cols,.footer .footer__bottom{max-width:none;margin:0 3rem}
-@media(max-width:900px){
-  .split{grid-template-columns:1fr}
-  .panel{display:none}
-  .chapters{padding:0 1.25rem}
-  .chapter{min-height:auto;padding:3rem 0}
-  .footer .footer__cols,.footer .footer__bottom{margin:0 1.25rem}
+CSS_GRID = CSS_EMERALD + """
+/* --- Gilded Grid: ivory bento mosaic, rounded tiles, gold numerals --- */
+body{background:#f9f5ed}
+.bento-hero{max-width:1160px;margin:0 auto;padding:2.2rem 1.5rem 1rem}
+.bento-hero__grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:148px;gap:14px}
+.tile{background:#fff;border:1px solid rgba(11,61,46,.12);border-radius:24px;padding:1.5rem;position:relative;overflow:hidden;transition:transform .18s ease, box-shadow .18s ease}
+.tile:hover{transform:translateY(-3px);box-shadow:0 22px 44px -22px rgba(11,61,46,.3)}
+.tile--main{grid-column:1/3;grid-row:1/3;background-color:var(--green);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.18' stroke-width='1.2'%3E%3Crect x='16' y='16' width='32' height='32'/%3E%3Crect x='16' y='16' width='32' height='32' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3C/g%3E%3C/svg%3E");color:#fff;display:flex;flex-direction:column;justify-content:center;padding:2.2rem;border:1px solid rgba(201,162,39,.45)}
+.tile--main h1{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.12;margin:.7rem 0 .8rem;max-width:480px;font-weight:600}
+.tile--main p{color:rgba(255,255,255,.82);font-size:.95rem;max-width:520px;margin-bottom:1.4rem}
+.tile__eyebrow{color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;font-weight:700}
+.tile__btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.tile--main .btn--gold{background:var(--gold);color:var(--green);font-weight:800}
+.tile--main .btn--ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.tile--photo{padding:0;border:1px solid rgba(201,162,39,.45)}
+.tile--photo img{width:100%;height:100%;object-fit:cover}
+.tile--stat{background:var(--goldsoft);border-color:rgba(201,162,39,.5);display:flex;flex-direction:column;justify-content:center}
+.tile--stat b{font-family:Georgia,serif;font-size:2.6rem;color:var(--green);line-height:1}
+.tile--stat span{color:#5c5335;font-size:.8rem;margin-top:.4rem}
+.tile--place{background:var(--sand);grid-column:1/-1;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.tile--place b{color:var(--green);font-size:1.1rem}
+.tile--place span{color:var(--muted);font-size:.82rem}
+.tile--place em{font-style:normal;color:var(--green2);font-size:.76rem;margin-top:.5rem;font-weight:600}
+.eyebrow{background:var(--green);color:var(--goldsoft);display:inline-block;padding:.35rem .9rem;border-radius:999px;letter-spacing:.12em;font-size:.7rem}
+.section-head h2,.programs h2,.vision h2,.team h2{font-family:Georgia,serif;color:var(--green)}
+.pillars{padding-top:2.5rem}
+.pillar{border-radius:24px;overflow:hidden;border:1px solid rgba(11,61,46,.12)}
+.pillar img{height:150px}
+.pillar__tag{color:#9a7b1c}
+.program{border-radius:24px;overflow:hidden;border:1px solid rgba(11,61,46,.12)}
+.program img{height:150px}
+.vision{background:none;padding:3.5rem 1.5rem}
+.stage{border-radius:20px;border:1px solid rgba(11,61,46,.12)}
+.stage span{width:auto;height:auto;background:none;border-radius:0;color:var(--gold);font-family:Georgia,serif;font-size:2.2rem;margin-bottom:.2rem}
+.team__media img{border-radius:24px;border:1px solid rgba(11,61,46,.12);width:260px}
+.team__names span{border-radius:999px;background:#fff}
+.quote{background:none;padding:1rem 1.5rem 2.5rem}
+.quote p{background:var(--green);color:var(--goldsoft);max-width:900px;margin:0 auto;padding:2rem;border-radius:24px;font-size:1.15rem}
+.quote span{display:block;text-align:center;color:var(--muted);margin-top:.7rem}
+.donate{background:none;padding:1.5rem 1.5rem 3rem}
+.donate__inner{max-width:1100px;background-color:var(--green);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.18' stroke-width='1.2'%3E%3Crect x='16' y='16' width='32' height='32'/%3E%3Crect x='16' y='16' width='32' height='32' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");border-radius:28px;padding:2.6rem;border:1px solid rgba(201,162,39,.45);grid-template-columns:1.1fr .9fr}
+.donate__bank{background:rgba(255,255,255,.08);border-radius:20px}
+.footer{background:#0a2f24}
+.footer__logo{filter:none}
+@media(max-width:960px){
+  .bento-hero__grid{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+  .tile--main{grid-column:1/-1;grid-row:auto}
+  .pillar-grid{grid-template-columns:repeat(2,1fr)}
+  .donate__inner{grid-template-columns:1fr}
 }
-"""
-
-JS_MINARET = """
-(function(){
-  var map={
-    'pillars':['assets/img-community.jpg','Our Centre','01'],
-    'programs':['assets/hero-rugs.jpg','Weekly Programs','02'],
-    'vision':['assets/img-masjid-render.jpg','The Journey','03'],
-    'team':['assets/team-mufti.png','Our Team','04'],
-    'donate':['assets/img-library.jpg','Build the Legacy','05'],
-    'top':['assets/img-youth.jpg','Welcome','00']
-  };
-  var panel=document.querySelector('.panel');
-  if(!panel)return;
-  Object.keys(map).forEach(function(id){
-    var el=document.getElementById(id);if(!el)return;
-    new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(!e.isIntersecting)return;
-        var m=map[id];
-        panel.querySelectorAll('.panel__img').forEach(function(img){img.classList.remove('active');});
-        var img=panel.querySelector('.panel__img[data-for="'+id+'"]');
-        if(img)img.classList.add('active');
-        var label=panel.querySelector('.panel__label');
-        if(label)label.innerHTML='<small>Chapter '+m[2]+' / 05</small>'+m[1];
-      });
-    },{rootMargin:'-40% 0px -40% 0px'}).observe(el);
-  });
-})();
+@media(max-width:620px){.bento-hero__grid{grid-template-columns:1fr}.tile--place{flex-direction:column;align-items:flex-start;justify-content:center}.pillar-grid{grid-template-columns:1fr}.stage-grid{grid-template-columns:1fr}}
 """
 
 # ---------------------------------------------------------------------------
 # Assembly
 # ---------------------------------------------------------------------------
-
-def minaret_wrap(hero, sections):
-    """Wrap the Minaret demo's sections in a sticky-panel + chapters split."""
-    imgs = ["img-youth.jpg", "img-community.jpg", "hero-rugs.jpg", "img-masjid-render.jpg", "team-mufti.png", "img-library.jpg"]
-    ids = ["top", "pillars", "programs", "vision", "team", "donate"]
-    stack = "\n".join(
-        f'<img class="panel__img{" active" if i == 0 else ""}" data-for="{ids[i]}" src="assets/{imgs[i]}" alt="">'
-        for i in range(len(imgs))
-    )
-    panel = (
-        '<aside class="panel" aria-hidden="true">'
-        + stack
-        + '<div class="panel__shade"></div>'
-        + '<div class="panel__label"><small>Chapter 00 / 05</small>Welcome</div>'
-        + "</aside>"
-    )
-    chapters = "<div class=\"chapters\">" + hero + sections + "</div>"
-    return '<div class="split">' + panel + chapters + "</div>"
-
-
-MINARET_WRAP = minaret_wrap
 
 THEMES = [
     ("demo1-emerald-heritage", "Emerald Heritage", "emerald", HERO_EMERALD, CSS_EMERALD, None, None, None,
@@ -714,8 +649,8 @@ THEMES = [
      "Dark emerald night sky: animated glow, dome silhouette, typewriter headline and a live next-prayer countdown."),
     ("demo4-ornamental", "Ornamental Classic", "ornament", HERO_ORNAMENT, CSS_ORNAMENT, None, None, None,
      "Green header with prayer-times strip, arched imagery, ornamental gold accents."),
-    ("demo5-the-minaret", "The Minaret", "minaret", HERO_MINARET, CSS_MINARET, JS_MINARET, None, MINARET_WRAP,
-     "Split-screen scrollytelling: sticky photo panel swaps as you scroll chapters with giant gold numerals and an Arabic marquee."),
+    ("demo5-gilded-grid", "Gilded Grid", "grid", HERO_GRID, CSS_GRID, None, None, None,
+     "Ivory bento mosaic: rounded tiles, big green hero tile with gold pattern, photo/stat/place tiles, gold numerals."),
 ]
 
 
