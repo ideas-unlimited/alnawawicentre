@@ -30,6 +30,11 @@ if ( ! is_dir( $anw_content_dir ) ) {
 
 $anw_home_url = untrailingslashit( home_url() );
 
+// eval-file runs inside a function scope, so expose these to the helper
+// functions as constants rather than globals.
+define( 'ANW_SEED_CONTENT_DIR', $anw_content_dir );
+define( 'ANW_SEED_HOME_URL', $anw_home_url );
+
 /**
  * Read a content file and replace the {{HOME_URL}} placeholder.
  *
@@ -37,13 +42,12 @@ $anw_home_url = untrailingslashit( home_url() );
  * @return string
  */
 function anw_seed_read_content( $relative ) {
-	global $anw_content_dir, $anw_home_url;
-	$path = $anw_content_dir . '/' . ltrim( $relative, '/' );
+	$path = ANW_SEED_CONTENT_DIR . '/' . ltrim( $relative, '/' );
 	if ( ! is_readable( $path ) ) {
 		WP_CLI::error( 'Content file not found: ' . $path );
 	}
 	$html = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-	return str_replace( '{{HOME_URL}}', $anw_home_url, $html );
+	return str_replace( '{{HOME_URL}}', ANW_SEED_HOME_URL, $html );
 }
 
 /**
