@@ -21,7 +21,7 @@ OUT = ROOT / "out"
 
 NAV = """
 <nav class="nav">
-  <a class="brand" href="#top"><img src="assets/logo-white.png" alt="Al Nawawi Centre" class="brand__logo"><span>Al&nbsp;Nawawi Centre</span></a>
+  <a class="brand" href="#top"><img src="assets/logo-colour.jpg" alt="Al Nawawi Centre" class="brand__logo"></a>
   <button class="nav__toggle" aria-label="Open menu" onclick="document.querySelector('.nav__links').classList.toggle('open')">&#9776;</button>
   <div class="nav__links">
     <a href="#pillars">Our Centre</a>
@@ -53,10 +53,10 @@ HERO_MIA = """
   <div class="mia-hero__media"><img src="assets/hero-mosque.jpg" alt=""></div>
   <div class="mia-hero__overlay"></div>
   <div class="mia-hero__content">
-    <p class="mia-eyebrow">Masjid Imam Nawawi · Chester Hill, Sydney</p>
-    <h1>The journey <span>begins here.</span></h1>
-    <p class="mia-lead">From the alphabet of Arabic to the stations of the heart — a centre of
-       learning, prayer and community in Chester Hill, built as an unprecedented vision
+    <p class="mia-eyebrow">Al Nawawi Centre · Chester Hill, Sydney</p>
+    <h1>A new home for <span>Islamic learning</span> in Australia</h1>
+    <p class="mia-lead">From the alphabet of Arabic to the stations of the heart — an education
+       and community centre in Chester Hill, built as an unprecedented vision
        for the Muslims of Australia.</p>
     <div class="mia-btns">
       <a class="mia-btn mia-btn--sage" href="#programs">Begin the journey &rarr;</a>
@@ -64,7 +64,7 @@ HERO_MIA = """
     </div>
   </div>
   <a class="mia-prayer" href="#programs">
-    <p class="mia-prayer__status"><span class="mia-live"></span>Athan called &mdash; <b id="mia2-next-name">&mdash;</b> &middot; Iqamah in <b id="mia2-next-in">&mdash;</b></p>
+    <p class="mia-prayer__status"><span class="mia-live"></span>Next Athan &mdash; <b id="mia2-next-name">&mdash;</b> &middot; in <b id="mia2-next-in">&mdash;</b></p>
     <div class="mia-prayer__row" id="mia2-row"></div>
     <p class="mia-prayer__note">Jumu&rsquo;ah 1:15 PM &amp; 2:30 PM &middot; 10 Gurney Rd, Chester Hill</p>
   </a>
@@ -86,7 +86,7 @@ HERO_MIA2 = """
     </div>
   </div>
   <a class="mia-prayer" href="#programs">
-    <p class="mia-prayer__status"><span class="mia-live"></span>Athan called &mdash; <b id="mia5-next-name">&mdash;</b> &middot; Iqamah in <b id="mia5-next-in">&mdash;</b></p>
+    <p class="mia-prayer__status"><span class="mia-live"></span>Next Athan &mdash; <b id="mia5-next-name">&mdash;</b> &middot; in <b id="mia5-next-in">&mdash;</b></p>
     <div class="mia-prayer__row" id="mia5-row"></div>
     <p class="mia-prayer__note">Jumu&rsquo;ah 1:15 PM &amp; 2:30 PM &middot; 10 Gurney Rd, Chester Hill</p>
   </a>
@@ -97,7 +97,7 @@ MIA_PATHS = """
 <section class="mia-paths" id="paths">
   <div class="mia-paths__head">
     <p class="mia-eyebrow">Find your place</p>
-    <h2>What are you looking for?</h2>
+    <h2>What are you <span class="hl-v">looking for?</span></h2>
     <p class="mia-sub">Whoever you are, there is a place for you here. Choose a path to see what&rsquo;s on.</p>
   </div>
   <div class="mia-paths__grid">
@@ -201,7 +201,7 @@ MIA_WEEK = """
 <section class="mia-week" id="week">
   <div class="mia-week__head">
     <p class="mia-eyebrow">This week at the Centre</p>
-    <h2>Your week, planned</h2>
+    <h2>Your week, <span class="hl-t">planned</span></h2>
     <p class="mia-sub">A snapshot of what&rsquo;s on over the next seven days. Times may vary &mdash; contact us for the latest.</p>
   </div>
   <div class="mia-week__grid">
@@ -233,7 +233,7 @@ MIA_SUPPORTERS = """
 <section class="mia-supporters" id="supporters">
   <div class="mia-supporters__head">
     <p class="mia-eyebrow">Community partners</p>
-    <h2>Our supporters</h2>
+    <h2>Our <span class="hl-b">supporters</span></h2>
     <p class="mia-sub">Al Nawawi Centre is built by the community, for the community &mdash; with the help
        of local businesses and families who believe in this vision.</p>
   </div>
@@ -256,7 +256,7 @@ MIA_CONNECT = """
   <div class="mia-connect__inner">
     <div class="mia-connect__text">
       <p class="mia-eyebrow">Never miss a moment</p>
-      <h2>Stay connected</h2>
+      <h2>Stay <span class="hl-t">connected</span></h2>
       <p class="mia-sub">Programs, events and announcements &mdash; straight to your phone.
          Join the community channels and never miss what&rsquo;s on.</p>
       <div class="mia-connect__btns">
@@ -374,7 +374,7 @@ PILLARS = """
 <section class="pillars" id="pillars">
   <div class="section-head">
     <p class="eyebrow">Our Centre</p>
-    <h2>Four pillars of the vision</h2>
+    <h2>Four pillars of the <span class="hl-l">vision</span></h2>
     <p class="section-lead">Al Nawawi Centre will be a game-changing milestone for the Australian Muslim
        community for decades to come.</p>
   </div>
@@ -415,7 +415,7 @@ PROGRAMS = """
 <section class="programs" id="programs">
   <div class="section-head">
     <p class="eyebrow">2026 Programs</p>
-    <h2>Weekly programs for every age</h2>
+    <h2>Weekly programs for <span class="hl-b">every age</span></h2>
     <p class="section-lead">Lessons in English and Arabic, Qur&rsquo;an college for all levels, and halaqat
        for kids and teens — everyone is welcome.</p>
   </div>
@@ -536,7 +536,7 @@ FOOTER = """
     <div>
       <img class="footer__logo" src="assets/logo-white.png" alt="Al Nawawi Centre logo">
       <p>An unprecedented vision to support the growth of Islam in Australia —
-         Masjid Imam Nawawi, a state-of-the-art mosque and community hub.</p>
+         Al Nawawi Centre, a state-of-the-art learning and community hub.</p>
     </div>
     <div>
       <h4>Explore</h4>
@@ -986,6 +986,250 @@ CSS_MIA_TABS = CSS_MIA + r"""
   .mia-prayer__row .mp span{font-size:.6rem}
   .mia-prayer__note{font-size:.68rem}
 }
+
+/* --- three-colour accents (turquoise / blue / lime straight from the logo) --- */
+.pillar{position:relative}
+.pillar::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;z-index:1}
+.pillar:nth-child(1)::before{background:#0C98AB}
+.pillar:nth-child(2)::before{background:#0B82B8}
+.pillar:nth-child(3)::before{background:#91C846}
+.pillar:nth-child(4)::before{background:#0C98AB}
+.pillar:nth-child(1) .pillar__tag{color:#0C98AB}
+.pillar:nth-child(2) .pillar__tag{color:#0B82B8}
+.pillar:nth-child(3) .pillar__tag{color:#6FA32B}
+.pillar:nth-child(4) .pillar__tag{color:#0C98AB}
+.program{position:relative}
+.program::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;z-index:1}
+.program:nth-child(1)::before{background:#0C98AB}
+.program:nth-child(2)::before{background:#0B82B8}
+.program:nth-child(3)::before{background:#91C846}
+.stage span{background:#0C98AB}
+.stage:nth-child(2) span{background:#0B82B8}
+.stage:nth-child(3) span{background:#91C846;color:#0F333A}
+.stage:nth-child(4) span{background:#0C98AB}
+.quote{background:#053B44;border-top:0}
+.quote p{color:#fff}
+.quote span{color:#91C846}
+.mia-supporters{background:#EAF3F8;border-top:0}
+.mia-supporter{background:#fff;border:1px dashed rgba(11,130,184,.4)}
+.mia-supporter:hover{border-color:#0B82B8;background:#F2F9FC}
+.mia-supporter span{color:#7FA2AC}
+.mia-live{background:#91C846}
+.mia-connect{background:linear-gradient(120deg,#0C98AB 0%,#0B82B8 55%,#053B44 100%)}
+.mia-connect__text .mia-eyebrow{color:#91C846}
+.mia-connect__card{background:rgba(5,59,68,.55)}
+.mia-class--cta{border-left-color:#0B82B8;background:#EAF3F8}
+
+/* --- lively layer: shaded tiles + varied section colours (original-site spirit) --- */
+.hl-t{color:#0C98AB}.hl-b{color:#0B82B8}.hl-l{color:#6FA32B}
+.mia-connect h2 .hl-t,.donate h2 .hl-t{color:#91C846}
+
+/* --- hover layer: original-site style tile highlight + smooth transitions --- */
+.pillar,.program,.mia-day,.mia-class,.mia-supporter,.stage{transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s ease,border-color .28s ease,background .28s ease}
+.pillar:hover{transform:translateY(-8px);box-shadow:0 18px 40px -18px rgba(6,72,84,.45)}
+.pillar:nth-child(1):hover{box-shadow:0 18px 40px -16px rgba(12,152,171,.5)}
+.pillar:nth-child(2):hover{box-shadow:0 18px 40px -16px rgba(11,130,184,.5)}
+.pillar:nth-child(3):hover{box-shadow:0 18px 40px -16px rgba(111,163,43,.5)}
+.pillar:nth-child(4):hover{box-shadow:0 18px 40px -16px rgba(12,152,171,.5)}
+.program:hover{transform:translateY(-8px);box-shadow:0 18px 40px -16px rgba(11,130,184,.45);border-color:#0B82B8}
+.mia-class:hover{transform:translateY(-6px);box-shadow:0 16px 34px -16px rgba(12,152,171,.5)}
+.mia-class:nth-child(2n):hover{box-shadow:0 16px 34px -16px rgba(11,130,184,.5)}
+.mia-day:hover{transform:translateY(-6px);border-color:#0C98AB;box-shadow:0 14px 30px -14px rgba(12,152,171,.45);background:#F0FAFC}
+.mia-day:nth-child(6):hover{border-color:#91C846;background:#F5FAEB;box-shadow:0 14px 30px -14px rgba(111,163,43,.5)}
+.mia-day.today:hover{border-color:#0C98AB;background:#E4F6F8}
+.mia-supporter:hover{transform:translateY(-5px);box-shadow:0 14px 30px -14px rgba(11,130,184,.4)}
+.stage:hover{transform:translateY(-5px);box-shadow:0 14px 30px -14px rgba(12,152,171,.35)}
+.mp{transition:background .25s ease,color .25s ease}
+.mia-tab{transition:all .22s ease}
+.nav__links a{transition:color .2s ease}
+.nav__cta,.mia-btn--sage,.donate__bank .btn{transition:background .22s ease,transform .22s ease}
+.nav__cta:hover,.mia-btn--sage:hover{transform:translateY(-2px)}
+
+/* --- NEON 4-colour layer: aqua / electric blue / neon lime / violet --- */
+:root{--n1:#00E5CF;--n1d:#00A396;--n2:#2F6BFF;--n2d:#2050C8;--n3:#9FE512;--n3d:#6FA32B;--n4:#8A5CFF;--n4d:#6B3FE0}
+.hl-t{color:var(--n1d)}.hl-b{color:var(--n2d)}.hl-l{color:var(--n3d)}.hl-v{color:var(--n4d)}
+.mia-connect h2 .hl-t,.donate h2 .hl-t{color:var(--n3)}
+.hero--mia h1 span{color:var(--n1)}
+.nav__cta{background:linear-gradient(135deg,var(--n1) 0%,var(--n2) 100%);border:0;color:#fff!important}
+.nav__cta:hover{background:linear-gradient(135deg,#33ECD9 0%,#4A7CFF 100%)}
+.mia-btn--sage{background:linear-gradient(135deg,var(--n1d) 0%,var(--n2d) 100%)}
+.mia-btn--sage:hover{background:linear-gradient(135deg,var(--n1) 0%,var(--n2) 100%)}
+.mia-classes{background:#E3FBF7}
+.programs{background:#EAF1FF}
+.team{background:#F1EDFE}
+.mia-classes__head h2,.mia-week__head h2{color:var(--mia-deep)}
+/* tabs: each path gets its own neon colour */
+.mia-tab.active{background:var(--n1d);border-color:var(--n1d)}
+.mia-tab:nth-child(2){border-color:rgba(47,107,255,.4)}
+.mia-tab:nth-child(2).active{background:var(--n2);border-color:var(--n2)}
+.mia-tab:nth-child(3){border-color:rgba(159,229,18,.55)}
+.mia-tab:nth-child(3).active{background:#8CC413;border-color:#8CC413;color:#0F333A}
+.mia-tab:nth-child(4){border-color:rgba(138,92,255,.4)}
+.mia-tab:nth-child(4).active{background:var(--n4);border-color:var(--n4)}
+/* pillar cards: 4 distinct neon identities */
+.pillar:nth-child(1)::before{background:linear-gradient(90deg,var(--n1),#00BFA9)}
+.pillar:nth-child(2)::before{background:linear-gradient(90deg,var(--n2),#1E52D6)}
+.pillar:nth-child(3)::before{background:linear-gradient(90deg,var(--n3),#7FB310)}
+.pillar:nth-child(4)::before{background:linear-gradient(90deg,var(--n4),#6B3FE0)}
+.pillar:nth-child(1) .pillar__tag{color:var(--n1d)}
+.pillar:nth-child(2) .pillar__tag{color:var(--n2d)}
+.pillar:nth-child(3) .pillar__tag{color:var(--n3d)}
+.pillar:nth-child(4) .pillar__tag{color:var(--n4d)}
+.pillar:nth-child(1){background:#F0FDFB}
+.pillar:nth-child(2){background:#F3F7FF}
+.pillar:nth-child(3){background:#F7FCEA}
+.pillar:nth-child(4){background:#F6F3FF}
+.pillar:nth-child(1):hover{box-shadow:0 18px 40px -16px rgba(0,195,175,.55)}
+.pillar:nth-child(2):hover{box-shadow:0 18px 40px -16px rgba(47,107,255,.5)}
+.pillar:nth-child(3):hover{box-shadow:0 18px 40px -16px rgba(140,196,19,.5)}
+.pillar:nth-child(4):hover{box-shadow:0 18px 40px -16px rgba(138,92,255,.5)}
+/* program cards: aqua / blue / lime bars */
+.program:nth-child(1)::before{background:linear-gradient(90deg,var(--n1),#00BFA9)}
+.program:nth-child(2)::before{background:linear-gradient(90deg,var(--n2),#1E52D6)}
+.program:nth-child(3)::before{background:linear-gradient(90deg,var(--n3),#7FB310)}
+.program{border-radius:16px;overflow:hidden}
+/* stages: 4 neon circles */
+.stage span{background:linear-gradient(135deg,var(--n1),var(--n1d))}
+.stage:nth-child(2) span{background:linear-gradient(135deg,var(--n2),#1E52D6)}
+.stage:nth-child(3) span{background:linear-gradient(135deg,var(--n3),#7FB310);color:#0F333A}
+.stage:nth-child(4) span{background:linear-gradient(135deg,var(--n4),#6B3FE0)}
+/* week: today = aqua pop, saturday = lime */
+.mia-day.today{border-color:var(--n1);background:#DFFBF6}
+.mia-day.today .mia-day__name{color:var(--n1d)}
+.mia-day.today:hover{background:#DFFBF6}
+.mia-day:nth-child(6){background:#F5FBDF;border-color:#9FE512}
+.mia-day:nth-child(6) .mia-day__name{color:#7CB312}
+.mia-day:nth-child(6) .mia-day__ev b{color:#5E8A20}
+/* live dot + accents */
+.mia-live{background:var(--n3)}
+.mia-class--cta{border-left-color:var(--n2);background:#EEF4FF}
+.donate{background:linear-gradient(120deg,#00CDB9 0%,#0C98AB 38%,#2F6BFF 100%)}
+.mia-connect{background:linear-gradient(120deg,#00B8A6 0%,#2F6BFF 48%,#6B3FE0 100%)}
+.mia-connect__text .mia-eyebrow{color:#CFFF3D}
+.quote span{color:#CFFF3D}
+.donate__bank .btn{color:#0B7F91}
+.mia-supporters{background:#F4F4FD}
+.mia-supporter{border:1px dashed rgba(138,92,255,.45)}
+.mia-supporter:hover{border-color:var(--n4);background:#F7F4FF;box-shadow:0 14px 30px -14px rgba(138,92,255,.45)}
+
+/* --- original-site block highlight on menu hover --- */
+.nav__links a{padding:.5rem .85rem;border-radius:10px}
+.nav__links a:hover{background:#E2F6F9;color:var(--n1d)}
+.footer nav a,.footer__links a{transition:color .2s ease,background .2s ease;border-radius:6px}
+.mia-classes{background:#E7F5F8}
+.mia-week{background:#F2F8E8}
+.mia-classes__head,.mia-week__head{padding-top:2.6rem}
+.pillar:nth-child(1){background:#F4FBFC}
+.pillar:nth-child(2){background:#F5F9FD}
+.pillar:nth-child(3){background:#F7FBEF}
+.pillar:nth-child(4){background:#F4FBFC}
+.mia-day:nth-child(6){background:#F2F8E8;border-color:#91C846}
+.mia-day:nth-child(6) .mia-day__name{color:#6FA32B}
+.mia-day:nth-child(6) .mia-day__ev b{color:#4E7322}
+.mia-tab:nth-child(2){border-color:rgba(11,130,184,.4)}
+.mia-tab:nth-child(2).active{background:#0B82B8;border-color:#0B82B8}
+.mia-tab:nth-child(3){border-color:rgba(111,163,43,.45)}
+.mia-tab:nth-child(3).active{background:#7DA93B;border-color:#7DA93B}
+.team{background:#EAF6F8}
+.donate{background:linear-gradient(120deg,#0C98AB 0%,#0B82B8 70%,#084C58 100%)}
+
+/* --- LIGHT retint: matches alnawawicentre.org.au + logo (#0C98AB turquoise) --- */
+:root{--mia-bg:#F4F8F9;--mia-ink:#0F333A;--mia-teal:#0C98AB;--mia-teal-2:#17B3C4;--mia-deep:#053B44}
+body{background:var(--mia-bg);color:var(--mia-ink)}
+.nav{background:rgba(255,255,255,.96);border-bottom:1px solid rgba(12,152,171,.18);backdrop-filter:blur(10px)}
+.nav .brand{color:var(--mia-deep)}
+.nav{padding:.35rem 1.5rem}
+.nav .brand__logo{height:92px;width:auto;display:block}
+.nav__links a{color:#28535B}
+.nav__links a:hover{color:var(--mia-teal)}
+.nav__cta{background:var(--mia-teal);color:#fff!important}
+.nav__cta:hover{background:var(--mia-teal-2)}
+.nav__toggle{color:var(--mia-deep)}
+.mia-hero__overlay{background:linear-gradient(180deg,rgba(6,72,84,.8) 0%,rgba(6,72,84,.42) 45%,rgba(6,72,84,.85) 100%)}
+.mia-eyebrow,.mia-sub,.eyebrow{color:var(--mia-teal)}
+.hero--mia .mia-eyebrow{color:#7FD9E4}
+.hero--mia h1{color:#fff}
+.mia-btn--sage{background:var(--mia-teal);color:#fff}
+.mia-btn--sage:hover{background:var(--mia-teal-2)}
+.mia-btn--dark{background:rgba(5,59,68,.85);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.mia-prayer{background:rgba(4,42,49,.9)}
+.mia-live{background:#3ED3E0}
+.mia-paths,.mia-classes{background:var(--mia-bg)}
+.mia-classes__head h2,.mia-paths__head h2,.mia-week__head h2,.mia-supporters__head h2{color:var(--mia-deep)}
+.mia-classes .mia-sub,.mia-sub{color:#4E6A70}
+.mia-tab{background:#fff;border:1px solid rgba(12,152,171,.25);color:#28535B}
+.mia-tab:hover{border-color:var(--mia-teal);color:var(--mia-teal)}
+.mia-tab.active{background:var(--mia-teal);border-color:var(--mia-teal);color:#fff}
+.mia-class{background:#fff;border:1px solid rgba(12,152,171,.18);border-left:3px solid var(--mia-teal);box-shadow:0 10px 26px -18px rgba(6,72,84,.35)}
+.mia-class:hover{border-color:var(--mia-teal)}
+.mia-class h3{color:var(--mia-deep)}
+.mia-class p{color:#4E6A70}
+.mia-class__meta{color:var(--mia-teal)}
+.mia-class--cta{border-left-color:var(--mia-teal-2);background:#E9F7F9}
+.mia-week{background:var(--mia-bg)}
+.mia-day{background:#fff;border:1px solid rgba(12,152,171,.16)}
+.mia-day.today{border-color:var(--mia-teal);background:#E4F6F8}
+.mia-day__name{color:var(--mia-teal)}
+.mia-day.today .mia-day__name::after{color:#0A8FA8}
+.mia-day__ev{border-top:1px dashed rgba(12,152,171,.25)}
+.mia-day__ev b{color:var(--mia-deep)}
+.mia-day__ev em{color:#4E6A70}
+.mia-day__quiet{color:rgba(15,51,58,.3)}
+.mia-week__note{color:#4E6A70}
+.eyebrow{color:var(--mia-teal)}
+.section-head h2,.programs h2,.vision h2,.team h2,.donate h2{color:var(--mia-deep)}
+.section-lead,.pillar p,.program li,.stage p,.team p{color:#4E6A70}
+.pillar{background:#fff;border:1px solid rgba(12,152,171,.16);box-shadow:0 14px 30px -22px rgba(6,72,84,.35)}
+.pillar__tag{color:var(--mia-teal)}
+.pillar h3{color:var(--mia-deep)}
+.program{background:#fff;border:1px solid rgba(12,152,171,.16)}
+.program h3{color:var(--mia-deep)}
+.program li{border-bottom:1px dashed rgba(12,152,171,.22)}
+.program li b{color:var(--mia-teal)}
+.programs{background:#E2F3F6}
+.vision{background:#fff;border-top:1px solid rgba(12,152,171,.12);border-bottom:1px solid rgba(12,152,171,.12)}
+.stage{background:#F4F8F9;border:1px solid rgba(12,152,171,.16)}
+.stage span{background:var(--mia-teal);color:#fff}
+.team{background:#fff}
+.team__names span{background:#F4F8F9;border-color:rgba(12,152,171,.2);color:#28535B}
+.quote{background:#E2F3F6;border-top:1px solid rgba(12,152,171,.12)}
+.quote p{color:var(--mia-deep)}
+.quote span{color:#4E6A70}
+.donate{background:linear-gradient(135deg,#0C98AB 0%,#076F80 100%);border-top:0}
+.donate h2{color:#fff}
+.donate p{color:rgba(255,255,255,.85)}
+.donate__bank{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
+.donate__bank .btn{background:#fff;color:#076F80;font-weight:700;border-radius:999px}
+.donate__bank .btn:hover{background:#E4F7FA}
+.mia-supporters{background:#fff;border-top:1px solid rgba(12,152,171,.12)}
+.mia-supporters__head h2{color:var(--mia-deep)}
+.mia-supporters .mia-sub{color:#4E6A70}
+.mia-supporter{background:#F4F8F9;border:1px dashed rgba(12,152,171,.35)}
+.mia-supporter:hover{border-color:var(--mia-teal);background:#E9F6F8}
+.mia-supporter span{color:#7A9AA0}
+.mia-connect{background:linear-gradient(135deg,#0C98AB 0%,#077C90 60%,#053B44 100%)}
+.mia-connect__text .mia-eyebrow{color:#BFEFF5}
+.mia-connect__card{background:rgba(5,59,68,.55);border-color:rgba(255,255,255,.18)}
+.mia-connect__card:hover{background:rgba(5,59,68,.75)}
+.mia-btn--wa{background:#0E8FA6;color:#fff}
+.mia-btn--wa:hover{background:#17B3C4}
+.footer{background:var(--mia-deep)}
+.footer__logo{filter:none}
+
+/* --- accent layer (final — three logo colours win over the light base) --- */
+.quote{background:#053B44;border-top:0}
+.quote p{color:#fff}
+.quote span{color:#91C846}
+.mia-supporters{background:#EAF3F8;border-top:0}
+.mia-supporter{background:#fff;border:1px dashed rgba(11,130,184,.4)}
+.mia-supporter:hover{border-color:#0B82B8;background:#F2F9FC}
+.mia-supporter span{color:#7FA2AC}
+.mia-live{background:#91C846}
+.mia-connect{background:linear-gradient(120deg,#0C98AB 0%,#0B82B8 55%,#053B44 100%)}
+.mia-connect__text .mia-eyebrow{color:#91C846}
+.mia-connect__card{background:rgba(5,59,68,.55)}
+.mia-class--cta{border-left-color:#0B82B8;background:#EAF3F8}
+
 """
 
 CSS_MIA5 = CSS_MIA2 + r"""
