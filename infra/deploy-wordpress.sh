@@ -64,8 +64,8 @@ if [[ ! -f "${SITE_ROOT}/wp-config.php" ]]; then
     --dbpass="${DB_PASS}" \
     --dbhost="localhost" \
     --dbprefix="${DB_PREFIX}" \
-    --charset="utf8mb4" \
-    --collate="utf8mb4_unicode_ci" \
+    --dbcharset="utf8mb4" \
+    --dbcollate="utf8mb4_unicode_ci" \
     --skip-check >/dev/null
   wp_cli config set WP_DEBUG false --raw --type=constant >/dev/null
   wp_cli config set WP_DEBUG_DISPLAY false --raw --type=constant >/dev/null

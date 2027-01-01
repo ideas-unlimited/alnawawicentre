@@ -157,7 +157,7 @@ fi
 wp_cli config create \
   --dbname="${DB_NAME}" --dbuser="${DB_USER}" --dbpass="${DB_PASS}" \
   --dbhost="localhost" --dbprefix="${DB_PREFIX}" \
-  --charset="utf8mb4" --collate="utf8mb4_unicode_ci" --skip-check >/dev/null
+  --dbcharset="utf8mb4" --dbcollate="utf8mb4_unicode_ci" --skip-check >/dev/null
 wp_cli config set WP_DEBUG false --raw --type=constant >/dev/null
 wp_cli config set WP_DEBUG_DISPLAY false --raw --type=constant >/dev/null
 wp_cli config set WP_DEBUG_LOG false --raw --type=constant >/dev/null
