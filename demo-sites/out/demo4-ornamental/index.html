@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ornamental Classic — Al Nawawi Centre (theme demo)</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--green:#0b3d2e;--green2:#115e47;--gold:#c9a227;--goldsoft:#f0e2b6;--cream:#faf6ee;--sand:#efe7d6;--ink:#1c2b27;--muted:#56645f;--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.16' stroke-width='1.2'%3E%3Crect x='16' y='16' width='32' height='32'/%3E%3Crect x='16' y='16' width='32' height='32' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3C/g%3E%3C/svg%3E")}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65}
+h1,h2,h3{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.5rem;background:rgba(250,246,238,.95);border-bottom:1px solid rgba(11,61,46,.12);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:Georgia,serif;font-weight:700;color:var(--green);font-size:1.05rem}
+.brand__logo{height:34px;width:auto}
+.nav__links{display:flex;gap:1.4rem;align-items:center;font-size:.9rem}
+.nav__links a:hover{color:var(--green2)}
+.nav__cta{background:var(--gold);color:var(--green)!important;padding:.5rem 1.1rem;border-radius:999px;font-weight:700}
+.nav__toggle{display:none;background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--green)}
+.hero{background-color:var(--green);background-image:var(--star);text-align:center;padding:5rem 1.5rem 6.5rem;color:#fff}
+.eyebrow{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:.74rem;font-weight:600;margin-bottom:1rem}
+.hero h1{font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.2;max-width:760px;margin:0 auto 1.1rem;font-weight:600}
+.hero .lead{color:rgba(255,255,255,.88);max-width:620px;margin:0 auto 1.8rem;font-size:1rem}
+.btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:.8rem 1.6rem;border-radius:999px;font-weight:600;font-size:.92rem;transition:transform .15s ease, box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn--gold{background:var(--gold);color:var(--green)}
+.btn--ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.btn--outline{border:1.5px solid var(--green);color:var(--green)}
+.btn--ink{background:var(--green);color:#fff}
+.btn--ghost-ink{border:1.5px solid var(--ink);color:var(--ink)}
+.pillars{padding:4.5rem 1.5rem 1rem;max-width:1150px;margin:0 auto}
+.section-head{text-align:center;max-width:640px;margin:0 auto 2.4rem}
+.section-head h2,.programs h2,.vision h2{font-size:clamp(1.5rem,3vw,2.1rem);color:var(--green);margin-bottom:.6rem}
+.section-lead{color:var(--muted)}
+.pillar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.pillar{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(11,61,46,.35);display:flex;flex-direction:column;transition:transform .18s ease}
+.pillar:hover{transform:translateY(-4px)}
+.pillar img{height:150px;width:100%;object-fit:cover}
+.pillar__tag{margin:1rem 1.1rem .2rem;color:var(--gold);font-weight:700;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.pillar h3{color:var(--green);font-size:1.06rem;margin:0 1.1rem .4rem}
+.pillar p{color:var(--muted);font-size:.85rem;padding:0 1.1rem 1.2rem}
+.programs{padding:4rem 1.5rem;max-width:1150px;margin:0 auto}
+.program-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.program{background:#fff;border-radius:16px;overflow:hidden;border:1px solid rgba(11,61,46,.1);display:flex;flex-direction:column}
+.program img{height:160px;width:100%;object-fit:cover}
+.program__body{padding:1.2rem}
+.program h3{color:var(--green);margin-bottom:.6rem}
+.program ul{list-style:none}
+.program li{font-size:.86rem;color:var(--muted);padding:.3rem 0;border-bottom:1px dashed rgba(11,61,46,.12)}
+.program li:last-child{border-bottom:0}
+.program li b{color:var(--ink)}
+.vision{background:var(--sand);padding:4rem 1.5rem;text-align:center}
+.stage-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:1100px;margin:0 auto;text-align:left}
+.stage{background:#fff;border-radius:14px;padding:1.3rem}
+.stage span{display:inline-grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--green);color:var(--gold);font-weight:700;margin-bottom:.7rem}
+.stage h3{color:var(--green);font-size:1rem;margin-bottom:.3rem}
+.stage p{color:var(--muted);font-size:.84rem}
+.team{padding:4.5rem 1.5rem;max-width:1050px;margin:0 auto}
+.team__grid{display:grid;grid-template-columns:320px 1fr;gap:2.5rem;align-items:center}
+.team__media img{border-radius:50%;border:5px solid var(--goldsoft);width:280px;margin:0 auto}
+.team h2{color:var(--green);margin-bottom:.8rem;font-size:clamp(1.4rem,2.6vw,1.9rem)}
+.team p{color:var(--muted);margin-bottom:.7rem;font-size:.95rem}
+.team__names{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.team__names span{background:#fff;border:1px solid rgba(11,61,46,.15);border-radius:999px;padding:.35rem .85rem;font-size:.78rem;color:var(--green)}
+.quote{background:var(--goldsoft);text-align:center;padding:2.6rem 1.5rem}
+.quote p{font-family:Georgia,serif;color:var(--green);font-size:1.25rem;max-width:640px;margin:0 auto .4rem}
+.quote span{color:var(--muted);font-size:.84rem}
+.donate{background:var(--green);color:#fff;padding:4rem 1.5rem}
+.donate__inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
+.donate h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:.7rem}
+.donate p{color:rgba(255,255,255,.85)}
+.donate__bank{background:rgba(255,255,255,.07);border:1px solid rgba(201,162,39,.4);border-radius:16px;padding:1.6rem}
+.donate__bank h3{color:var(--goldsoft);margin-bottom:.8rem}
+.donate__bank p{margin-bottom:.35rem;font-size:.92rem}
+.donate__bank .btn{margin-top:1rem;background:var(--gold);color:var(--green);font-weight:700}
+.footer{background:#082e23;color:#cfd8d3;padding:3.5rem 1.5rem 1.5rem}
+.footer__cols{max-width:1050px;margin:0 auto;display:grid;grid-template-columns:1.2fr .8fr .9fr;gap:2rem}
+.footer__logo{height:44px;width:auto;margin-bottom:1rem;filter:brightness(0) invert(1)}
+.footer h4{color:#fff;margin-bottom:.8rem;font-family:Georgia,serif}
+.footer a{display:block;padding:.22rem 0;font-size:.9rem}
+.footer a:hover{color:var(--gold)}
+.footer p{font-size:.9rem}
+.footer__bottom{max-width:1050px;margin:2.5rem auto 0;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.8rem;color:#8ba198}
+@media(max-width:960px){.pillar-grid{grid-template-columns:repeat(2,1fr)}.program-grid{grid-template-columns:1fr}.stage-grid{grid-template-columns:repeat(2,1fr)}.donate__inner{grid-template-columns:1fr}.team__grid{grid-template-columns:1fr;text-align:center}.footer__cols{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.nav__toggle{display:block}.nav__links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;padding:1rem 1.5rem;border-bottom:1px solid rgba(11,61,46,.12);gap:.8rem}.nav__links.open{display:flex}.pillar-grid,.stage-grid{grid-template-columns:1fr}}
+
+/* --- Ornamental (Shaha/Almanar-inspired): arch imagery + prayer strip --- */
+body{background:#fff}
+.nav{background:var(--green);color:#fff}
+.nav .brand{color:#fff}
+.nav__links a{color:rgba(255,255,255,.92)}
+.nav__links a:hover{color:var(--goldsoft)}
+.nav__cta{background:var(--gold);color:var(--green)!important;font-weight:800}
+.nav__toggle{color:#fff}
+.hero{background-color:var(--green);background-image:none;padding:3.5rem 1.5rem 0;text-align:left;color:#fff;position:relative}
+.hero__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;max-width:1120px;margin:0 auto}
+.hero h1{font-size:clamp(1.8rem,3.6vw,2.6rem);margin:0 0 1rem}
+.hero .lead{margin:0 0 1.6rem;color:rgba(255,255,255,.85)}
+.hero .btns{justify-content:flex-start}
+.hero__media{height:340px;border-radius:170px 170px 16px 16px;overflow:hidden;border:3px solid rgba(201,162,39,.5)}
+.hero__media img{width:100%;height:100%;object-fit:cover}
+.prayer-strip{max-width:1120px;margin:2.2rem auto 0;display:grid;grid-template-columns:repeat(6,1fr);gap:.6rem;padding:0 0 2.4rem}
+.prayer-strip div{background:rgba(255,255,255,.08);border:1px solid rgba(201,162,39,.35);border-radius:12px;text-align:center;padding:.7rem .4rem}
+.prayer-strip span{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--goldsoft)}
+.prayer-strip b{color:#fff;font-size:1rem}
+.prayer-strip .is-jumuah{background:var(--gold);border-color:var(--gold)}
+.prayer-strip .is-jumuah span{color:var(--green)}
+.prayer-strip .is-jumuah b{color:var(--green)}
+.pillars{background:#fff}
+.programs{background:var(--cream)}
+.program img{height:150px}
+.stage{background:var(--cream)}
+.team__media img{border-color:var(--gold)}
+.quote{background:var(--gold)}
+.quote p{color:var(--green)}
+.quote span{color:rgba(28,43,39,.65)}
+@media(max-width:960px){.hero__grid{grid-template-columns:1fr}.hero__media{height:260px}.prayer-strip{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="#top"><img src="assets/logo-white.png" alt="Al Nawawi Centre" class="brand__logo"><span>Al&nbsp;Nawawi Centre</span></a>
+  <button class="nav__toggle" aria-label="Open menu" onclick="document.querySelector('.nav__links').classList.toggle('open')">&#9776;</button>
+  <div class="nav__links">
+    <a href="#pillars">Our Centre</a>
+    <a href="#programs">Programs</a>
+    <a href="#vision">The Vision</a>
+    <a href="#team">Our Team</a>
+    <a href="#contact">Contact</a>
+    <a class="nav__cta" href="#donate">Donate</a>
+  </div>
+</nav>
+
+
+<header class="hero hero--ornament" id="top">
+  <div class="hero__grid">
+    <div class="hero__text">
+      <p class="eyebrow">Welcome to Al Nawawi Centre</p>
+      <h1>Serving faith, knowledge and community in Sydney&rsquo;s west</h1>
+      <p class="lead">Join us for daily prayers, Qur&rsquo;an college, adult lessons and junior halaqat —
+         and help us build Masjid Imam Nawawi, a landmark centre for generations to come.</p>
+      <div class="btns">
+        <a class="btn btn--gold" href="#donate">Donate</a>
+        <a class="btn btn--outline" href="#programs">Programs &amp; classes</a>
+      </div>
+    </div>
+    <div class="hero__media arch-lg">
+      <img src="assets/hero-mosque.jpg" alt="Mosque interior">
+    </div>
+  </div>
+  <div class="prayer-strip">
+    <div><span>Fajr</span><b>05:10</b></div>
+    <div><span>Dhuhr</span><b>13:00</b></div>
+    <div><span>Asr</span><b>15:30</b></div>
+    <div><span>Maghrib</span><b>17:45</b></div>
+    <div><span>Isha</span><b>19:15</b></div>
+    <div class="is-jumuah"><span>Jumu&rsquo;ah</span><b>13:30</b></div>
+  </div>
+</header>
+
+<section class="pillars" id="pillars">
+  <div class="section-head">
+    <p class="eyebrow">Our Centre</p>
+    <h2>Four pillars of the vision</h2>
+    <p class="section-lead">Al Nawawi Centre will be a game-changing milestone for the Australian Muslim
+       community for decades to come.</p>
+  </div>
+  <div class="pillar-grid">
+    <a class="pillar" href="#vision">
+      <img src="assets/img-college.jpg" alt="Students studying Islamic sciences" loading="lazy">
+      <span class="pillar__tag">Education</span>
+      <h3>Imam Nawawi Shari&rsquo;ah College</h3>
+      <p>Quality Islamic education for every level of the community — from children and youth to mature
+         adults — taught by qualified teachers shaped in the Australian context.</p>
+    </a>
+    <a class="pillar" href="#vision">
+      <img src="assets/img-library.jpg" alt="Research library" loading="lazy">
+      <span class="pillar__tag">Research</span>
+      <h3>Nawawi Institute for Islamic Thought</h3>
+      <p>A think tank of scholars and researchers pioneering thought leadership and renewal (tajdeed),
+         answering the critical questions facing Australia&rsquo;s Muslims.</p>
+    </a>
+    <a class="pillar" href="#vision">
+      <img src="assets/img-youth.jpg" alt="Young people together" loading="lazy">
+      <span class="pillar__tag">Youth</span>
+      <h3>Empowering Youth</h3>
+      <p>A dynamic youth hub: tailored programs, culturally sensitive mental-health services and quality
+         sporting facilities for the next generation of leaders.</p>
+    </a>
+    <a class="pillar" href="#vision">
+      <img src="assets/img-women.jpg" alt="Women's facilities" loading="lazy">
+      <span class="pillar__tag">Women</span>
+      <h3>Women &amp; Al Nawawi Centre</h3>
+      <p>Purpose-built prayer spaces, women-exclusive classes and seminars, and women&rsquo;s leadership at
+         the heart of community planning.</p>
+    </a>
+  </div>
+</section>
+
+<section class="programs" id="programs">
+  <div class="section-head">
+    <p class="eyebrow">2026 Programs</p>
+    <h2>Weekly programs for every age</h2>
+    <p class="section-lead">Lessons in English and Arabic, Qur&rsquo;an college for all levels, and halaqat
+       for kids and teens — everyone is welcome.</p>
+  </div>
+  <div class="program-grid">
+    <article class="program">
+      <img src="assets/img-wudu.jpg" alt="Adult lessons" loading="lazy">
+      <div class="program__body">
+        <h3>Adult Lessons</h3>
+        <ul>
+          <li><b>Afterlife Series</b> — open to all; Saturdays after Maghrib</li>
+          <li><b>Mercy to the Worlds</b> — life of the Prophet ﷺ; Saturdays after Isha</li>
+          <li><b>Path of Light</b> — sisters&rsquo; Arabic lesson; Saturdays 2–4pm</li>
+          <li><b>Deen Unlocked</b> — your easy path to Islamic studies; Sundays 10:30am</li>
+          <li><b>Sisters Halaqa</b> — tafsir, spirituality &amp; social issues; fortnightly Saturdays</li>
+        </ul>
+      </div>
+    </article>
+    <article class="program">
+      <img src="assets/hero-rugs.jpg" alt="Qur'an college" loading="lazy">
+      <div class="program__body">
+        <h3>Qur&rsquo;an College</h3>
+        <ul>
+          <li><b>Kids — all levels</b> — segregated classes; focus on fluency, memorisation &amp; tajweed</li>
+          <li><b>Adults — all levels</b> — start reading with understanding and clarity</li>
+          <li>Improve recitation &amp; tajweed for those who can already read</li>
+          <li>Available for both male &amp; female students</li>
+        </ul>
+      </div>
+    </article>
+    <article class="program">
+      <img src="assets/img-youth.jpg" alt="Junior program" loading="lazy">
+      <div class="program__body">
+        <h3>Junior Program</h3>
+        <ul>
+          <li><b>Girls Halaqa for Teens</b> — talks, sports &amp; activities, fortnightly</li>
+          <li><b>Boys Halaqa for Teens</b> — fortnightly WhatsApp halaqa group</li>
+          <li><b>Circle of Light</b> — Allah&rsquo;s Names &amp; Attributes + fitness; fortnightly Saturdays</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="vision" id="vision">
+  <div class="section-head">
+    <p class="eyebrow">The Path</p>
+    <h2>Towards a grand vision</h2>
+    <p class="section-lead">How we achieve this lofty goal — four stages from funding to a finished home
+       for our community.</p>
+  </div>
+  <div class="stage-grid">
+    <div class="stage"><span>1</span><h3>Project funding &amp; land</h3><p>Initial project funding and settlement of the land at Gurney Rd.</p></div>
+    <div class="stage"><span>2</span><h3>Interim facilities</h3><p>Preliminary construction of interim facilities so programs can begin on site.</p></div>
+    <div class="stage"><span>3</span><h3>Approvals &amp; architecture</h3><p>Development approvals, architecture and planning for the full centre.</p></div>
+    <div class="stage"><span>4</span><h3>Construction</h3><p>Construction of the new Masjid Imam Nawawi building — a home for generations.</p></div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="team__grid">
+    <div class="team__media"><img src="assets/team-mufti.png" alt="Dr Ibrahim Abu Muhammad"></div>
+    <div class="team__text">
+      <p class="eyebrow">Our Team</p>
+      <h2>Led by the Grand Mufti of Australia</h2>
+      <p>Al Nawawi Centre is led by <b>Dr Ibrahim Abu Muhammad</b>, the Grand Mufti of Australia and the
+         genesis of this vision — supported by an active committee of community leaders.</p>
+      <p>Dr Ibrahim studied at Al Azhar University, is the author of over 25 Islamic books, and has led
+         community projects including Qur&rsquo;an al-Kareem radio and a respite centre for people with
+         special needs.</p>
+      <div class="team__names">
+        <span>Talal Elcheikh · Senior Strategic Advisor</span>
+        <span>Mohsen Abdelraheem · Director</span>
+        <span>Samir Bennegadi · Media Advisor</span>
+        <span>Mahmoud Nahya · Project Support</span>
+        <span>Ahmed Bashir Hijazi · Public Relations</span>
+        <span>Mona Abdelraheem · Women&rsquo;s &amp; Youth Affairs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <p>&ldquo;Whoever builds a masjid in which the Name of Allah is mentioned, Allah will build a house
+     for him in Paradise.&rdquo;</p>
+  <span>— Sunan Ibn Majah</span>
+</section>
+
+<section class="donate" id="donate">
+  <div class="donate__inner">
+    <div>
+      <p class="eyebrow">Support the vision</p>
+      <h2>Your support is needed urgently</h2>
+      <p>Help give support to Islam in Australia through our centre. All donations go directly to
+         establishing Al Nawawi Centre.</p>
+    </div>
+    <div class="donate__bank">
+      <h3>Direct bank transfer</h3>
+      <p><b>Name:</b> Salsabeel Care Limited</p>
+      <p><b>BSB:</b> 082-356 &nbsp; <b>Acc:</b> 337 889 781</p>
+      <p><b>Reference:</b> Al Nawawi Centre</p>
+      <a class="btn" href="mailto:info@alnawawicentre.org.au">Email us about donating</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" id="contact">
+  <div class="footer__cols">
+    <div>
+      <img class="footer__logo" src="assets/logo-white.png" alt="Al Nawawi Centre logo">
+      <p>An unprecedented vision to support the growth of Islam in Australia —
+         Masjid Imam Nawawi, a state-of-the-art mosque and community hub.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="#pillars">Our Centre</a>
+      <a href="#programs">Programs</a>
+      <a href="#vision">The Vision</a>
+      <a href="#team">Our Team</a>
+      <a href="#donate">Donate</a>
+    </div>
+    <div>
+      <h4>Visit &amp; contact</h4>
+      <p>10 Gurney Rd, Chester Hill<br>NSW 2162, Australia</p>
+      <p><a href="mailto:info@alnawawicentre.org.au">info@alnawawicentre.org.au</a></p>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© Al Nawawi Centre. All rights reserved.</span>
+    <span>Faith · Knowledge · Community</span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.nav a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(){document.querySelector('.nav__links').classList.remove('open');});
+});
+</script>
+
+</body>
+</html>
