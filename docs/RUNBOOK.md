@@ -284,6 +284,7 @@ Also remember:
 | nginx config test fails after template edit | Run `nginx -t` for the exact error, fix template, re-render. Remember Debian's `snippets/fastcgi-php.conf` already contains `try_files` — do not add a duplicate. |
 | WordPress asks to update plugins/core | Core minor updates are auto-enabled; major updates should be tested on the testbed: backup first (`sudo alnawawi-backup`), update via WP-CLI (`wp core update`), check the site, then note the change. |
 | Disk filling up | Check `/var/backups/alnawawicentre` retention and `du -sh /var/log/nginx/*`; rotate logs if needed; old backups can be copied off-server and removed. |
+| fail2ban will not start ("section 'sshd' already exists") | A pre-existing `/etc/fail2ban/jail.local` on the server contains a duplicate `[sshd]` section. Back up that file, comment out the duplicate block (or remove the stray section), then run `sudo fail2ban-client -t && sudo systemctl restart fail2ban`. Confirm with `sudo fail2ban-client status`. |
 | WP-CLI `--format` error | WP-CLI 3.x uses `--format=<value>` only where supported; omit `--format=table` (default table output works) or use `--format=csv`. |
 
 Useful diagnostics:
