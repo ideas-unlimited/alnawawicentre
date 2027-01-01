@@ -38,8 +38,12 @@ chown -R www-data:www-data "${THEME_DST}" "${PLUGIN_DST}"
 find "${THEME_DST}" "${PLUGIN_DST}" -type d -exec chmod 0755 {} +
 find "${THEME_DST}" "${PLUGIN_DST}" -type f -exec chmod 0644 {} +
 
-wp_cli theme activate alnawawi >/dev/null
-wp_cli plugin activate alnawawi-core >/dev/null 2>&1 || true
+if [[ "$(wp_cli theme list --status=active --field=name 2>/dev/null | head -n1)" != "alnawawi" ]]; then
+  wp_cli theme activate alnawawi >/dev/null
+fi
+if ! wp_cli plugin is-active alnawawi-core >/dev/null 2>&1; then
+  wp_cli plugin activate alnawawi-core >/dev/null 2>&1 || true
+fi
 wp_cli rewrite flush --hard >/dev/null 2>&1 || true
 wp_cli cache flush >/dev/null 2>&1 || true
 

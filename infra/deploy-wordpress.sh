@@ -174,7 +174,7 @@ fi
 # -----------------------------------------------------------------------------
 # 7. Domain, nginx and HTTPS
 # -----------------------------------------------------------------------------
-"${INFRA_DIR}/change-domain.sh" "${DOMAIN}" || warn "HTTPS setup incomplete - see messages above. The site is available over HTTP."
+"${INFRA_DIR}/change-domain.sh" "${DOMAIN}"
 
 # Final permissions pass
 chown -R www-data:www-data "${SITE_ROOT}"

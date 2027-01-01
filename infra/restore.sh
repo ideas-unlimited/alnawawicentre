@@ -209,7 +209,7 @@ fi
 # 8. Domain rewrite + HTTPS
 # -----------------------------------------------------------------------------
 log "Rewriting URLs to ${DOMAIN} and configuring HTTPS ..."
-"${INFRA_DIR}/change-domain.sh" "${DOMAIN}" "${ADMIN_EMAIL}" || warn "HTTPS setup incomplete; see messages above."
+"${INFRA_DIR}/change-domain.sh" "${DOMAIN}" "${ADMIN_EMAIL}"
 
 wp_cli rewrite flush --hard >/dev/null 2>&1 || true
 wp_cli cache flush >/dev/null 2>&1 || true
