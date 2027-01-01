@@ -50,9 +50,9 @@ DOMAIN="${DOMAIN:-64.44.30.69.sslip.io}"
 DEMOS=(
   "demo1-emerald-heritage"
   "demo2-grand-green"
-  "demo3-emerald-modern"
+  "demo3-nur-beacon"
   "demo4-ornamental"
-  "demo5-sandstone-editorial"
+  "demo5-andalus"
 )
 
 DEMOS_ROOT="/var/www/anc-demos"
