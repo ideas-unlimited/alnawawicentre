@@ -268,10 +268,10 @@ MIA_CONNECT = """
       </div>
     </div>
     <div class="mia-connect__cards">
-      <a class="mia-connect__card" href="https://wa.me/" target="_blank" rel="noopener"><b>WhatsApp</b><span>Daily updates, reminders &amp; the community group</span></a>
-      <a class="mia-connect__card" href="#"><b>Facebook</b><span>News, live streams &amp; event pages</span></a>
-      <a class="mia-connect__card" href="#"><b>Instagram</b><span>Photos &amp; stories from the Centre</span></a>
-      <a class="mia-connect__card" href="#"><b>YouTube</b><span>Lectures &amp; khutbah archive</span></a>
+      <a class="mia-connect__card" href="https://wa.me/" target="_blank" rel="noopener"><b class="ic-wa"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.5-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1-1.4-1-2.6 0-1.2.6-1.8.9-2 .2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6c-.2.2-.4.4-.2.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.2.4-.2.6-.1l2 1c.3.1.5.2.5.4.1.1.1.7-.1 1.2Z"/></svg>WhatsApp</b><span>Daily updates, reminders &amp; the community group</span></a>
+      <a class="mia-connect__card" href="#"><b class="ic-fb"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5H17V4.6c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.4H8v3.1h2.8V22h2.7Z"/></svg>Facebook</b><span>News, live streams &amp; event pages</span></a>
+      <a class="mia-connect__card" href="#"><b class="ic-ig"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.8s0 3.5-.1 4.8c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.8s0-3.5.1-4.8c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1Zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.5.2-1.9.3-.5.2-.8.4-1.1.7-.3.3-.5.6-.7 1.1-.1.4-.3.8-.3 1.9-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.5.3 1.9.2.5.4.8.7 1.1.3.3.6.5 1.1.7.4.1.8.3 1.9.3 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.5-.2 1.9-.3.5-.2.8-.4 1.1-.7.3-.3.5-.6.7-1.1.1-.4.3-.8.3-1.9.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.5-.3-1.9-.2-.5-.4-.8-.7-1.1-.3-.3-.6-.5-1.1-.7-.4-.1-.8-.3-1.9-.3-1.2-.1-1.6-.1-4.7-.1Zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8Zm0 1.8a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2Zm5.2-2.9a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>Instagram</b><span>Photos &amp; stories from the Centre</span></a>
+      <a class="mia-connect__card" href="#"><b class="ic-yt"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23 7.5s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.3-1C16.6 4 12 4 12 4s-4.6 0-7.8.2c-.4.1-1.4.1-2.3 1-.7.7-.9 2.3-.9 2.3S1 9.4 1 11.3v1.4c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.8.2 7.4.2 7.4.2s4.6 0 7.8-.2c.4-.1 1.4-.1 2.3-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8v-1.4c0-1.9-.2-3.8-.2-3.8ZM9.8 14.9V8.6l6.2 3.2-6.2 3.1Z"/></svg>YouTube</b><span>Lectures &amp; khutbah archive</span></a>
     </div>
   </div>
 </section>
@@ -534,7 +534,7 @@ FOOTER = """
 <footer class="footer" id="contact">
   <div class="footer__cols">
     <div>
-      <img class="footer__logo" src="assets/logo-white.png" alt="Al Nawawi Centre logo">
+      <img class="footer__logo" src="assets/logo-colour-footer.png" alt="Al Nawawi Centre logo">
       <p>An unprecedented vision to support the growth of Islam in Australia —
          Al Nawawi Centre, a state-of-the-art learning and community hub.</p>
     </div>
@@ -1115,6 +1115,20 @@ CSS_MIA_TABS = CSS_MIA + r"""
 /* --- original-site block highlight on menu hover --- */
 .nav__links a{padding:.5rem .85rem;border-radius:10px}
 .nav__links a:hover{background:#E2F6F9;color:var(--n1d)}
+
+/* --- brand icons in the connect cards --- */
+.mia-connect__card b{display:flex;align-items:center;gap:.5rem}
+.mia-connect__card b svg{width:20px;height:20px;flex:none}
+.mia-connect__card .ic-wa svg{color:#3DDC6E}
+.mia-connect__card .ic-fb svg{color:#8AB6FF}
+.mia-connect__card .ic-ig svg{color:#FF9ED1}
+.mia-connect__card .ic-yt svg{color:#FF8A8A}
+
+/* --- WhatsApp-green button + colour footer logo --- */
+.mia-btn--wa{background:#25D366;color:#fff}
+.mia-btn--wa:hover{background:#1FB857;transform:translateY(-2px)}
+.mia-btn--wa svg{width:20px;height:20px}
+.footer__logo{height:76px;margin-bottom:1.2rem}
 .footer nav a,.footer__links a{transition:color .2s ease,background .2s ease;border-radius:6px}
 .mia-classes{background:#E7F5F8}
 .mia-week{background:#F2F8E8}
@@ -1229,6 +1243,11 @@ body{background:var(--mia-bg);color:var(--mia-ink)}
 .mia-connect__text .mia-eyebrow{color:#91C846}
 .mia-connect__card{background:rgba(5,59,68,.55)}
 .mia-class--cta{border-left-color:#0B82B8;background:#EAF3F8}
+.mia-btn--wa{background:#25D366!important;color:#fff!important}
+.mia-btn--wa:hover{background:#1FB857!important}
+.mia-btn--wa svg{width:20px;height:20px}
+.mia-prayer__row .mp.active b{color:#9FE512!important;font-weight:700}
+.mia-prayer__row .mp.active span{color:#9FE512}
 
 """
 
