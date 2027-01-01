@@ -195,7 +195,13 @@ install_wp_cli() {
   tmp="$(mktemp -d)"
   curl -fsSL --retry 3 -o "${tmp}/wp-cli.phar" https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
   curl -fsSL --retry 3 -o "${tmp}/wp-cli.phar.sha512" https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar.sha512
-  (cd "${tmp}" && sha512sum -c wp-cli.phar.sha512 >/dev/null) || { rm -rf "${tmp}"; die "WP-CLI checksum verification failed."; }
+  local expected actual
+  expected="$(tr -d '[:space:]' < "${tmp}/wp-cli.phar.sha512")"
+  actual="$(sha512sum "${tmp}/wp-cli.phar" | awk '{print $1}')"
+  if [[ -z "${expected}" || "${expected}" != "${actual}" ]]; then
+    rm -rf "${tmp}"
+    die "WP-CLI checksum verification failed."
+  fi
   install -m 0755 "${tmp}/wp-cli.phar" /usr/local/bin/wp
   rm -rf "${tmp}"
   ok "WP-CLI installed ($(wp --allow-root --version))."
