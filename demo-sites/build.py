@@ -129,24 +129,27 @@ HERO_ORNAMENT = """
 </header>
 """
 
-HERO_GRID = """
-<header class="bento-hero" id="top">
-  <div class="bento-hero__grid">
-    <div class="tile tile--main">
-      <span class="tile__eyebrow">Masjid Imam Nawawi · Chester Hill, Sydney</span>
-      <h1>A new home for Islam in Australia</h1>
-      <p>Reviving leadership through tradition — a state-of-the-art mosque, Shari&rsquo;ah college,
-         research institute and community hub, headed by the Grand Mufti of Australia,
-         Professor Dr Ibrahim Abu Muhammad.</p>
-      <div class="tile__btns">
-        <a class="btn btn--gold" href="#donate">Support the vision</a>
-        <a class="btn btn--ghost" href="#programs">Weekly programs</a>
-      </div>
-    </div>
-    <div class="tile tile--photo"><img src="assets/img-masjid-render.jpg" alt="Masjid Imam Nawawi concept"></div>
-    <div class="tile tile--stat"><b>2026</b><span>Weekly programs live today — lessons, Qur&rsquo;an college, junior halaqat</span></div>
-    <div class="tile tile--place"><b>10 Gurney Rd</b><span>Chester Hill NSW 2162</span><em>Five daily prayers &amp; Jumu&rsquo;ah</em></div>
+HERO_ANDALUS = """
+<header class="hero hero--andalus" id="top">
+  <div class="arcade" aria-hidden="false">
+    <div class="arch"><img src="assets/img-college.jpg" alt=""></div>
+    <div class="arch"><img src="assets/img-women.jpg" alt=""></div>
+    <div class="arch arch--center"><img src="assets/img-masjid-render.jpg" alt="Masjid Imam Nawawi concept"></div>
+    <div class="arch"><img src="assets/img-youth.jpg" alt=""></div>
+    <div class="arch"><img src="assets/img-library.jpg" alt=""></div>
   </div>
+  <div class="andalus-copy">
+    <p class="eyebrow">Masjid Imam Nawawi · Chester Hill, Sydney</p>
+    <h1>Walk into a <em>legacy</em></h1>
+    <p class="lead">A state-of-the-art mosque, a Shari&rsquo;ah college, an institute for Islamic thought and a
+       home for youth and women — every doorway opens onto the same vision: reviving leadership
+       through tradition, headed by the Grand Mufti of Australia.</p>
+    <div class="btns">
+      <a class="btn btn--ink" href="#donate">Support the vision</a>
+      <a class="btn btn--ghost-ink" href="#programs">Step inside ↓</a>
+    </div>
+  </div>
+  <div class="ornament-rule" aria-hidden="true"><span></span><svg viewBox="0 0 40 40" width="26" height="26"><g fill="none" stroke="#c9a227" stroke-width="2"><rect x="10" y="10" width="20" height="20"/><rect x="10" y="10" width="20" height="20" transform="rotate(45 20 20)"/></g></svg><span></span></div>
 </header>
 """
 
@@ -583,57 +586,80 @@ body{background:#fff}
 @media(max-width:960px){.hero__grid{grid-template-columns:1fr}.hero__media{height:260px}.prayer-strip{grid-template-columns:repeat(3,1fr)}}
 """
 
-CSS_GRID = CSS_EMERALD + """
-/* --- Gilded Grid: ivory bento mosaic, rounded tiles, gold numerals --- */
-body{background:#f9f5ed}
-.bento-hero{max-width:1160px;margin:0 auto;padding:2.2rem 1.5rem 1rem}
-.bento-hero__grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:148px;gap:14px}
-.tile{background:#fff;border:1px solid rgba(11,61,46,.12);border-radius:24px;padding:1.5rem;position:relative;overflow:hidden;transition:transform .18s ease, box-shadow .18s ease}
-.tile:hover{transform:translateY(-3px);box-shadow:0 22px 44px -22px rgba(11,61,46,.3)}
-.tile--main{grid-column:1/3;grid-row:1/3;background-color:var(--green);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.18' stroke-width='1.2'%3E%3Crect x='16' y='16' width='32' height='32'/%3E%3Crect x='16' y='16' width='32' height='32' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3C/g%3E%3C/svg%3E");color:#fff;display:flex;flex-direction:column;justify-content:center;padding:2.2rem;border:1px solid rgba(201,162,39,.45)}
-.tile--main h1{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.12;margin:.7rem 0 .8rem;max-width:480px;font-weight:600}
-.tile--main p{color:rgba(255,255,255,.82);font-size:.95rem;max-width:520px;margin-bottom:1.4rem}
-.tile__eyebrow{color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;font-weight:700}
-.tile__btns{display:flex;gap:.8rem;flex-wrap:wrap}
-.tile--main .btn--gold{background:var(--gold);color:var(--green);font-weight:800}
-.tile--main .btn--ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff}
-.tile--photo{padding:0;border:1px solid rgba(201,162,39,.45)}
-.tile--photo img{width:100%;height:100%;object-fit:cover}
-.tile--stat{background:var(--goldsoft);border-color:rgba(201,162,39,.5);display:flex;flex-direction:column;justify-content:center}
-.tile--stat b{font-family:Georgia,serif;font-size:2.6rem;color:var(--green);line-height:1}
-.tile--stat span{color:#5c5335;font-size:.8rem;margin-top:.4rem}
-.tile--place{background:var(--sand);grid-column:1/-1;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
-.tile--place b{color:var(--green);font-size:1.1rem}
-.tile--place span{color:var(--muted);font-size:.82rem}
-.tile--place em{font-style:normal;color:var(--green2);font-size:.76rem;margin-top:.5rem;font-weight:600}
-.eyebrow{background:var(--green);color:var(--goldsoft);display:inline-block;padding:.35rem .9rem;border-radius:999px;letter-spacing:.12em;font-size:.7rem}
-.section-head h2,.programs h2,.vision h2,.team h2{font-family:Georgia,serif;color:var(--green)}
-.pillars{padding-top:2.5rem}
-.pillar{border-radius:24px;overflow:hidden;border:1px solid rgba(11,61,46,.12)}
-.pillar img{height:150px}
-.pillar__tag{color:#9a7b1c}
-.program{border-radius:24px;overflow:hidden;border:1px solid rgba(11,61,46,.12)}
-.program img{height:150px}
-.vision{background:none;padding:3.5rem 1.5rem}
-.stage{border-radius:20px;border:1px solid rgba(11,61,46,.12)}
-.stage span{width:auto;height:auto;background:none;border-radius:0;color:var(--gold);font-family:Georgia,serif;font-size:2.2rem;margin-bottom:.2rem}
-.team__media img{border-radius:24px;border:1px solid rgba(11,61,46,.12);width:260px}
-.team__names span{border-radius:999px;background:#fff}
-.quote{background:none;padding:1rem 1.5rem 2.5rem}
-.quote p{background:var(--green);color:var(--goldsoft);max-width:900px;margin:0 auto;padding:2rem;border-radius:24px;font-size:1.15rem}
-.quote span{display:block;text-align:center;color:var(--muted);margin-top:.7rem}
-.donate{background:none;padding:1.5rem 1.5rem 3rem}
-.donate__inner{max-width:1100px;background-color:var(--green);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.18' stroke-width='1.2'%3E%3Crect x='16' y='16' width='32' height='32'/%3E%3Crect x='16' y='16' width='32' height='32' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");border-radius:28px;padding:2.6rem;border:1px solid rgba(201,162,39,.45);grid-template-columns:1.1fr .9fr}
-.donate__bank{background:rgba(255,255,255,.08);border-radius:20px}
+CSS_ANDALUS = CSS_EMERALD + """
+/* --- Andalus: arcade of arches, duotone photography, gold-led donate band --- */
+body{background:#f4efe3}
+.nav{background:rgba(244,239,227,.95);border-bottom:1px solid rgba(11,61,46,.14)}
+.hero--andalus{background:none;padding:3.2rem 1.5rem 2rem;text-align:center}
+.arcade{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;align-items:end;max-width:1080px;margin:0 auto}
+.arch{border-radius:999px 999px 10px 10px;overflow:hidden;aspect-ratio:2/2.7;position:relative;background:linear-gradient(165deg,#0b3d2e 0%,#1c5c44 55%,#c9a227 130%);box-shadow:0 24px 50px -28px rgba(11,61,46,.5)}
+.arch::after{content:"";position:absolute;inset:0;border:1.5px solid rgba(201,162,39,.55);border-radius:inherit;pointer-events:none}
+.arch img{width:100%;height:100%;object-fit:cover;mix-blend-mode:luminosity;opacity:.9;animation:andalusDrift 14s ease-in-out infinite alternate}
+@keyframes andalusDrift{from{transform:scale(1)}to{transform:scale(1.08)}}
+.arch--center{aspect-ratio:2/3.4;box-shadow:0 30px 60px -26px rgba(11,61,46,.6)}
+.arch--center img{animation-duration:18s}
+.andalus-copy{max-width:760px;margin:2.6rem auto 0}
+.hero--andalus .eyebrow{color:var(--green2)}
+.hero--andalus h1{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:clamp(2.6rem,5.4vw,4.1rem);line-height:1.06;color:var(--green);font-weight:600;margin:.6rem 0 1rem;letter-spacing:-.01em}
+.hero--andalus h1 em{font-style:italic;color:#a5801a}
+.hero--andalus .lead{color:#5c665f;margin:0 auto 1.8rem;max-width:600px}
+.hero--andalus .btns{justify-content:center}
+.btn--ink{background:var(--green);color:#fff}
+.btn--ghost-ink{border:1.5px solid var(--ink);color:var(--ink)}
+.ornament-rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:3.2rem auto 0;max-width:420px}
+.ornament-rule span{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,39,.7));}
+.ornament-rule span:last-child{background:linear-gradient(90deg,rgba(201,162,39,.55),transparent)}
+.eyebrow{color:var(--green2)}
+.section-head h2,.programs h2,.vision h2,.team h2{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;color:var(--green)}
+.section-head h2{font-size:clamp(1.8rem,3.2vw,2.5rem)}
+.pillars{padding:3rem 1.5rem 1rem;max-width:1120px;margin:0 auto}
+.pillar{background:none;box-shadow:none;border:0;border-radius:0;text-align:center}
+.pillar img{border-radius:999px 999px 8px 8px;aspect-ratio:2/2.4;height:auto;background:linear-gradient(165deg,#0b3d2e,#1c5c44 60%,#c9a227)}
+.pillar img{mix-blend-mode:luminosity;opacity:.92;width:100%;object-fit:cover}
+.pillar:hover{transform:translateY(-4px)}
+.pillar:hover img{mix-blend-mode:normal;opacity:1}
+.pillar img{transition:mix-blend-mode .4s ease, opacity .4s ease}
+.pillar__tag{color:#a5801a}
+.pillar h3{font-family:Georgia,serif;font-size:1.15rem;margin-top:.6rem}
+.pillar p{font-size:.86rem}
+.programs{background:var(--green);color:#fff;padding:4rem 1.5rem}
+.programs .section-lead{color:rgba(255,255,255,.78)}
+.programs .eyebrow{color:var(--gold)}
+.program{background:rgba(255,255,255,.05);border:1px solid rgba(201,162,39,.35);border-radius:18px}
+.program h3{color:var(--goldsoft);font-family:Georgia,serif}
+.program li{color:rgba(255,255,255,.78);border-bottom:1px dashed rgba(201,162,39,.3)}
+.program li b{color:#fff}
+.program img{height:140px;mix-blend-mode:luminosity;opacity:.9}
+.vision{background:#f4efe3}
+.stage{background:#fff;border:1px solid rgba(11,61,46,.12);border-radius:16px}
+.stage span{background:var(--green);color:var(--gold)}
+.team{max-width:1000px}
+.team__media img{border-color:rgba(201,162,39,.6)}
+.quote{background:none;padding:2rem 1.5rem 3rem;position:relative}
+.quote p{position:relative;z-index:1;color:var(--green);font-size:1.3rem}
+.quote span{color:var(--muted)}
+.quote::before{content:"\FD3D\FE8D";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:9rem;color:rgba(201,162,39,.12);font-family:serif;pointer-events:none}
+.donate{background:linear-gradient(135deg,#c9a227 0%,#e3c463 55%,#d9b53f 100%);color:#123527}
+.donate .eyebrow{background:none;color:#7c6210;padding:0}
+.donate h2{color:#123527;font-family:Georgia,serif}
+.donate p{color:rgba(18,53,39,.8)}
+.donate__bank{background:rgba(255,255,255,.55);border:1px solid rgba(18,53,39,.25);border-radius:18px}
+.donate__bank h3{color:#123527}
+.donate__bank p{color:#123527}
+.donate__bank .btn{background:var(--green);color:var(--goldsoft);font-weight:700}
 .footer{background:#0a2f24}
 .footer__logo{filter:none}
 @media(max-width:960px){
-  .bento-hero__grid{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
-  .tile--main{grid-column:1/-1;grid-row:auto}
-  .pillar-grid{grid-template-columns:repeat(2,1fr)}
-  .donate__inner{grid-template-columns:1fr}
+  .arcade{gap:10px}
+  .arch{aspect-ratio:2/2.4}
+  .arch--center{aspect-ratio:2/2.9}
 }
-@media(max-width:620px){.bento-hero__grid{grid-template-columns:1fr}.tile--place{flex-direction:column;align-items:flex-start;justify-content:center}.pillar-grid{grid-template-columns:1fr}.stage-grid{grid-template-columns:1fr}}
+@media(max-width:680px){
+  .arcade{grid-template-columns:repeat(3,1fr)}
+  .arch:nth-child(4),.arch:nth-child(5){display:none}
+  .pillar-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){.pillar-grid{grid-template-columns:1fr}.arcade{grid-template-columns:repeat(3,1fr)}}
 """
 
 # ---------------------------------------------------------------------------
@@ -649,8 +675,8 @@ THEMES = [
      "Dark emerald night sky: animated glow, dome silhouette, typewriter headline and a live next-prayer countdown."),
     ("demo4-ornamental", "Ornamental Classic", "ornament", HERO_ORNAMENT, CSS_ORNAMENT, None, None, None,
      "Green header with prayer-times strip, arched imagery, ornamental gold accents."),
-    ("demo5-gilded-grid", "Gilded Grid", "grid", HERO_GRID, CSS_GRID, None, None, None,
-     "Ivory bento mosaic: rounded tiles, big green hero tile with gold pattern, photo/stat/place tiles, gold numerals."),
+    ("demo5-andalus", "Andalus", "andalus", HERO_ANDALUS, CSS_ANDALUS, None, None, None,
+     "Golden-hour arcade: five arch windows with emerald-gold duotone photos, huge serif headline, green programs band, gold donate band."),
 ]
 
 
