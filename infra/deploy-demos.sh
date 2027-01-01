@@ -5,9 +5,9 @@
 # Serves the static demo sites built by demo-sites/build.py on five subdomains:
 #   demo1.<DOMAIN>  Emerald Heritage
 #   demo2.<DOMAIN>  Grand Green
-#   demo3.<DOMAIN>  Emerald Modern
+#   demo3.<DOMAIN>  Nur - Beacon of Light
 #   demo4.<DOMAIN>  Ornamental Classic
-#   demo5.<DOMAIN>  Sandstone Editorial
+#   demo5.<DOMAIN>  Andalus
 #
 # Run on the VPS as root (or via ssh from the workstation):
 #   sudo infra/deploy-demos.sh [--with-https]
