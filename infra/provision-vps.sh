@@ -286,6 +286,6 @@ echo "  Backups      : ${BACKUP_DIR}"
 echo
 echo "  Next steps:"
 echo "    - Log in to wp-admin and change the admin password."
-echo "    - Fill in Centre Settings (prayer times, address, phone, email)."
+echo "    - Fill in Centre Settings (address, phone, email, optional prayer times)."
 echo "    - Run 'alnawawi-backup' after making changes; see docs/CUSTOMER-HANDOVER.md."
 echo
