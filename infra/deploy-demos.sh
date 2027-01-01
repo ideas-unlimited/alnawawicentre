@@ -36,7 +36,7 @@ done
 # ---------------------------------------------------------------------------
 DEMO_SRC=""
 for candidate in /tmp/anc-demos "${REPO_DIR}/demo-sites/out"; do
-  if [[ -d "${candidate}" && -d "${candidate}/demo1-emerald-heritage" ]]; then
+  if [[ -d "${candidate}" && -d "${candidate}/demo-mia" ]]; then
     DEMO_SRC="${candidate}"
     break
   fi
