@@ -48,19 +48,236 @@ HERO_EMERALD = """
 </header>
 """
 
-HERO_GRAND = """
-<header class="hero hero--grand" id="top">
-  <p class="eyebrow">Masjid Imam Nawawi · An Unprecedented Vision</p>
-  <h1>Reviving leadership through <em>tradition</em> — a new home for Islam in Australia</h1>
-  <div class="arch"><img src="assets/img-masjid-render.jpg" alt="Masjid Imam Nawawi concept"></div>
-  <p class="lead">Headed by the Grand Mufti of Australia, Professor Dr Ibrahim Abu Muhammad, the Centre will
-     offer rays of hope, renewal and unity for the Muslims of Sydney and Australia.</p>
-  <div class="btns">
-    <a class="btn btn--gold" href="#donate">Support the vision</a>
-    <a class="btn btn--ghost" href="#programs">Explore the project</a>
+HERO_MIA = """
+<header class="hero hero--mia" id="top">
+  <div class="mia-hero__media"><img src="assets/hero-mosque.jpg" alt=""></div>
+  <div class="mia-hero__overlay"></div>
+  <div class="mia-hero__content">
+    <p class="mia-eyebrow">Masjid Imam Nawawi · Chester Hill, Sydney</p>
+    <h1>The journey <span>begins here.</span></h1>
+    <p class="mia-lead">From the alphabet of Arabic to the stations of the heart — a centre of
+       learning, prayer and community in Chester Hill, built as an unprecedented vision
+       for the Muslims of Australia.</p>
+    <div class="mia-btns">
+      <a class="mia-btn mia-btn--sage" href="#programs">Begin the journey &rarr;</a>
+      <a class="mia-btn mia-btn--dark" href="#donate">&#9825; Donate</a>
+    </div>
   </div>
+  <a class="mia-prayer" href="#programs">
+    <p class="mia-prayer__status"><span class="mia-live"></span>Athan called &mdash; <b id="mia2-next-name">&mdash;</b> &middot; Iqamah in <b id="mia2-next-in">&mdash;</b></p>
+    <div class="mia-prayer__row" id="mia2-row"></div>
+    <p class="mia-prayer__note">Jumu&rsquo;ah 1:15 PM &amp; 2:30 PM &middot; 10 Gurney Rd, Chester Hill</p>
+  </a>
 </header>
 """
+
+HERO_MIA2 = """
+<header class="hero hero--mia hero--mia2" id="top">
+  <div class="mia-hero__media"><img src="assets/img-masjid-render.jpg" alt=""></div>
+  <div class="mia-hero__overlay"></div>
+  <div class="mia-hero__content">
+    <p class="mia-eyebrow">Al Nawawi Centre · Chester Hill, Sydney</p>
+    <h1>Here, the vision <span>takes shape.</span></h1>
+    <p class="mia-lead">A state-of-the-art mosque, a Shari&rsquo;ah college, an institute for Islamic
+       thought and a home for youth and women — serving Sydney&rsquo;s west for generations to come.</p>
+    <div class="mia-btns">
+      <a class="mia-btn mia-btn--sage" href="#programs">See what&rsquo;s on &rarr;</a>
+      <a class="mia-btn mia-btn--dark" href="#donate">&#9825; Donate</a>
+    </div>
+  </div>
+  <a class="mia-prayer" href="#programs">
+    <p class="mia-prayer__status"><span class="mia-live"></span>Athan called &mdash; <b id="mia5-next-name">&mdash;</b> &middot; Iqamah in <b id="mia5-next-in">&mdash;</b></p>
+    <div class="mia-prayer__row" id="mia5-row"></div>
+    <p class="mia-prayer__note">Jumu&rsquo;ah 1:15 PM &amp; 2:30 PM &middot; 10 Gurney Rd, Chester Hill</p>
+  </a>
+</header>
+"""
+
+MIA_PATHS = """
+<section class="mia-paths" id="paths">
+  <div class="mia-paths__head">
+    <p class="mia-eyebrow">Find your place</p>
+    <h2>What are you looking for?</h2>
+    <p class="mia-sub">Whoever you are, there is a place for you here. Choose a path to see what&rsquo;s on.</p>
+  </div>
+  <div class="mia-paths__grid">
+    <a class="mia-path" href="#programs"><span class="mia-path__icon">&#9678;</span><h3>Adults</h3><p>Weekly lessons and halaqat in English and Arabic.</p><span class="mia-path__more">Explore &rarr;</span></a>
+    <a class="mia-path" href="#programs"><span class="mia-path__icon">&#9790;</span><h3>Sisters</h3><p>Classes, seminars and programs for women, by women.</p><span class="mia-path__more">Explore &rarr;</span></a>
+    <a class="mia-path" href="#programs"><span class="mia-path__icon">&#10022;</span><h3>Youth</h3><p>Halaqat, sports and mentoring for teens.</p><span class="mia-path__more">Explore &rarr;</span></a>
+    <a class="mia-path" href="#programs"><span class="mia-path__icon">&#9728;</span><h3>Children</h3><p>Qur&rsquo;an college for kids — all levels welcome.</p><span class="mia-path__more">Explore &rarr;</span></a>
+  </div>
+</section>
+"""
+
+MIA_CLASSES = """
+<section class="mia-classes" id="paths">
+  <div class="mia-classes__head">
+    <p class="mia-eyebrow">Find your place</p>
+    <h2>What are you looking for?</h2>
+    <p class="mia-sub">Pick a path &mdash; each one has its own weekly classes. Everyone is welcome.</p>
+  </div>
+  <div class="mia-tabs" role="tablist">
+    <button class="mia-tab active" data-panel="brothers" type="button">Brothers</button>
+    <button class="mia-tab" data-panel="sisters" type="button">Sisters</button>
+    <button class="mia-tab" data-panel="youth" type="button">Youth</button>
+    <button class="mia-tab" data-panel="children" type="button">Children</button>
+  </div>
+
+  <div class="mia-panel active" id="panel-brothers">
+    <article class="mia-class">
+      <h3>Afterlife Series</h3>
+      <p>A journey through the hereafter &mdash; open to all: men, women and children.</p>
+      <span class="mia-class__meta">Saturdays &middot; after Maghrib &middot; English</span>
+    </article>
+    <article class="mia-class">
+      <h3>Mercy to the Worlds</h3>
+      <p>Step into the life of the Prophet &#65018; whose mercy transformed enemies into companions.</p>
+      <span class="mia-class__meta">Saturdays &middot; after Isha &middot; English</span>
+    </article>
+    <article class="mia-class">
+      <h3>Grand Questions of Existence</h3>
+      <p>As-asa&rsquo;il al-wujud al-kubra &mdash; the great questions of existence, in Arabic.</p>
+      <span class="mia-class__meta">Sundays &middot; after Maghrib &middot; Arabic</span>
+    </article>
+  </div>
+
+  <div class="mia-panel" id="panel-sisters">
+    <article class="mia-class">
+      <h3>Path of Light</h3>
+      <p>Weekly tafsir lesson in Arabic &mdash; a sisterhood of study and reflection.</p>
+      <span class="mia-class__meta">Saturdays &middot; 2&ndash;4pm &middot; Arabic &middot; 18+</span>
+    </article>
+    <article class="mia-class">
+      <h3>Deen Unlocked</h3>
+      <p>Your easy path to Islamic studies &mdash; foundations of faith made accessible.</p>
+      <span class="mia-class__meta">Sundays &middot; 10:30am&ndash;12pm &middot; English</span>
+    </article>
+    <article class="mia-class">
+      <h3>Sisters Halaqa</h3>
+      <p>Tafsir, spirituality and contemporary social issues &mdash; taught for women, by women.</p>
+      <span class="mia-class__meta">Fortnightly Saturdays &middot; 10:30am&ndash;12pm</span>
+    </article>
+  </div>
+
+  <div class="mia-panel" id="panel-youth">
+    <article class="mia-class">
+      <h3>Girls Halaqa for Teens</h3>
+      <p>Talks, sports and activities &mdash; a space for teenage girls to grow together.</p>
+      <span class="mia-class__meta">Fortnightly &middot; weekends</span>
+    </article>
+    <article class="mia-class">
+      <h3>Boys Halaqa for Teens</h3>
+      <p>A fortnightly halaqa group connecting teenage boys with mentors and mates.</p>
+      <span class="mia-class__meta">Fortnightly &middot; WhatsApp group</span>
+    </article>
+    <article class="mia-class">
+      <h3>Circle of Light</h3>
+      <p>Allah&rsquo;s Names, Attributes and Iman &mdash; paired with self-development through fitness.</p>
+      <span class="mia-class__meta">Fortnightly Saturdays</span>
+    </article>
+  </div>
+
+  <div class="mia-panel" id="panel-children">
+    <article class="mia-class">
+      <h3>Qur&rsquo;an College &mdash; Kids</h3>
+      <p>Segregated classes for all levels &mdash; focus on fluency, memorisation and tajweed.</p>
+      <span class="mia-class__meta">Weekly &middot; all levels &middot; boys &amp; girls</span>
+    </article>
+    <article class="mia-class">
+      <h3>Junior Halaqa</h3>
+      <p>Weekend halaqat and activities for primary-age children in a safe, fun setting.</p>
+      <span class="mia-class__meta">Fortnightly Saturdays</span>
+    </article>
+    <a class="mia-class mia-class--cta" href="#contact">
+      <h3>New to the Centre?</h3>
+      <p>Reach out and we&rsquo;ll help you find the right class for your child.</p>
+      <span class="mia-class__meta">Contact us &rarr;</span>
+    </a>
+  </div>
+</section>
+"""
+
+MIA_WEEK = """
+<section class="mia-week" id="week">
+  <div class="mia-week__head">
+    <p class="mia-eyebrow">This week at the Centre</p>
+    <h2>Your week, planned</h2>
+    <p class="mia-sub">A snapshot of what&rsquo;s on over the next seven days. Times may vary &mdash; contact us for the latest.</p>
+  </div>
+  <div class="mia-week__grid">
+    <div class="mia-day" data-day="1"><span class="mia-day__name">Mon</span><p class="mia-day__quiet">&mdash;</p></div>
+    <div class="mia-day" data-day="2"><span class="mia-day__name">Tue</span><p class="mia-day__quiet">&mdash;</p></div>
+    <div class="mia-day" data-day="3"><span class="mia-day__name">Wed</span><p class="mia-day__quiet">&mdash;</p></div>
+    <div class="mia-day" data-day="4"><span class="mia-day__name">Thu</span><p class="mia-day__quiet">&mdash;</p></div>
+    <div class="mia-day" data-day="5">
+      <span class="mia-day__name">Fri</span>
+      <div class="mia-day__ev"><b>Jumu&rsquo;ah</b><em>1:15pm &amp; 2:30pm</em></div>
+    </div>
+    <div class="mia-day" data-day="6">
+      <span class="mia-day__name">Sat</span>
+      <div class="mia-day__ev"><b>Path of Light</b><em>2&ndash;4pm &middot; Arabic</em></div>
+      <div class="mia-day__ev"><b>Afterlife Series</b><em>after Maghrib</em></div>
+      <div class="mia-day__ev"><b>Mercy to the Worlds</b><em>after Isha</em></div>
+    </div>
+    <div class="mia-day" data-day="0">
+      <span class="mia-day__name">Sun</span>
+      <div class="mia-day__ev"><b>Qur&rsquo;an College</b><em>all levels &middot; kids &amp; adults</em></div>
+      <div class="mia-day__ev"><b>Deen Unlocked</b><em>10:30am&ndash;12pm</em></div>
+    </div>
+  </div>
+  <p class="mia-week__note">Fortnightly: Sisters Halaqa &middot; Circle of Light &middot; Girls &amp; Boys Halaqa for Teens</p>
+</section>
+"""
+
+MIA_SUPPORTERS = """
+<section class="mia-supporters" id="supporters">
+  <div class="mia-supporters__head">
+    <p class="mia-eyebrow">Community partners</p>
+    <h2>Our supporters</h2>
+    <p class="mia-sub">Al Nawawi Centre is built by the community, for the community &mdash; with the help
+       of local businesses and families who believe in this vision.</p>
+  </div>
+  <div class="mia-supporters__grid">
+    <div class="mia-supporter"><span>Your logo here</span></div>
+    <div class="mia-supporter"><span>Your logo here</span></div>
+    <div class="mia-supporter"><span>Your logo here</span></div>
+    <div class="mia-supporter"><span>Your logo here</span></div>
+    <div class="mia-supporter"><span>Your logo here</span></div>
+    <div class="mia-supporter"><span>Your logo here</span></div>
+  </div>
+  <div class="mia-supporters__cta">
+    <a class="mia-btn mia-btn--dark" href="#contact">Become a supporter</a>
+  </div>
+</section>
+"""
+
+MIA_CONNECT = """
+<section class="mia-connect" id="connect">
+  <div class="mia-connect__inner">
+    <div class="mia-connect__text">
+      <p class="mia-eyebrow">Never miss a moment</p>
+      <h2>Stay connected</h2>
+      <p class="mia-sub">Programs, events and announcements &mdash; straight to your phone.
+         Join the community channels and never miss what&rsquo;s on.</p>
+      <div class="mia-connect__btns">
+        <a class="mia-btn mia-btn--wa" href="https://wa.me/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.5-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1-1.4-1-2.6 0-1.2.6-1.8.9-2 .2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6c-.2.2-.4.4-.2.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.2.4-.2.6-.1l2 1c.3.1.5.2.5.4.1.1.1.7-.1 1.2Z"/></svg>
+          Join on WhatsApp
+        </a>
+        <a class="mia-btn mia-btn--dark" href="#contact">Contact the Centre</a>
+      </div>
+    </div>
+    <div class="mia-connect__cards">
+      <a class="mia-connect__card" href="https://wa.me/" target="_blank" rel="noopener"><b>WhatsApp</b><span>Daily updates, reminders &amp; the community group</span></a>
+      <a class="mia-connect__card" href="#"><b>Facebook</b><span>News, live streams &amp; event pages</span></a>
+      <a class="mia-connect__card" href="#"><b>Instagram</b><span>Photos &amp; stories from the Centre</span></a>
+      <a class="mia-connect__card" href="#"><b>YouTube</b><span>Lectures &amp; khutbah archive</span></a>
+    </div>
+  </div>
+</section>
+"""
+
+
 
 HERO_NUR = """
 <header class="hero hero--nur" id="top">
@@ -170,7 +387,7 @@ PILLARS = """
          adults — taught by qualified teachers shaped in the Australian context.</p>
     </a>
     <a class="pillar" href="#vision">
-      <img src="assets/img-library.jpg" alt="Research library" loading="lazy">
+      <img src="assets/img-wudu.jpg" alt="Research library" loading="lazy">
       <span class="pillar__tag">Research</span>
       <h3>Nawawi Institute for Islamic Thought</h3>
       <p>A think tank of scholars and researchers pioneering thought leadership and renewal (tajdeed),
@@ -204,7 +421,7 @@ PROGRAMS = """
   </div>
   <div class="program-grid">
     <article class="program">
-      <img src="assets/img-wudu.jpg" alt="Adult lessons" loading="lazy">
+      <img src="assets/hero-mosque.jpg" alt="Adult lessons" loading="lazy">
       <div class="program__body">
         <h3>Adult Lessons</h3>
         <ul>
@@ -217,7 +434,7 @@ PROGRAMS = """
       </div>
     </article>
     <article class="program">
-      <img src="assets/hero-rugs.jpg" alt="Qur'an college" loading="lazy">
+      <img src="assets/img-college.jpg" alt="Qur'an college" loading="lazy">
       <div class="program__body">
         <h3>Qur&rsquo;an College</h3>
         <ul>
@@ -430,37 +647,115 @@ a{color:inherit;text-decoration:none}
 @media(max-width:680px){.nav__toggle{display:block}.nav__links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;padding:1rem 1.5rem;border-bottom:1px solid rgba(11,61,46,.12);gap:.8rem}.nav__links.open{display:flex}.pillar-grid,.stage-grid{grid-template-columns:1fr}}
 """
 
-CSS_GRAND = CSS_EMERALD.replace(
-    ':root{--green:#0b3d2e;--green2:#115e47;--gold:#c9a227;--goldsoft:#f0e2b6;--cream:#faf6ee;--sand:#efe7d6;--ink:#1c2b27;--muted:#56645f;--star:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'64\' height=\'64\' viewBox=\'0 0 64 64\'%3E%3Cg fill=\'none\' stroke=\'%23c9a227\' stroke-opacity=\'0.16\' stroke-width=\'1.2\'%3E%3Crect x=\'16\' y=\'16\' width=\'32\' height=\'32\'/%3E%3Crect x=\'16\' y=\'16\' width=\'32\' height=\'32\' transform=\'rotate(45 32 32)\'/%3E%3Ccircle cx=\'32\' cy=\'32\' r=\'5\'/%3E%3C/g%3E%3C/svg%3E")}',
-    ':root{--green:#07271d;--green2:#0f4a37;--gold:#c9a227;--goldsoft:#f0e2b6;--cream:#07271d;--sand:#0a3327;--ink:#eef2ef;--muted:#a7b8b0;--star:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'96\' height=\'96\' viewBox=\'0 0 96 96\'%3E%3Cg fill=\'none\' stroke=\'%23c9a227\' stroke-opacity=\'0.10\' stroke-width=\'1\'%3E%3Cpath d=\'M48 6 L58 38 L90 48 L58 58 L48 90 L38 58 L6 48 L38 38 Z\'/%3E%3C/g%3E%3C/svg%3E")}'
-) + """
-/* --- Grand Green overrides --- */
-body{background:var(--green);color:var(--ink)}
-.nav{background:rgba(7,39,29,.9);border-bottom:1px solid rgba(201,162,39,.3)}
-.nav__links a:hover{color:var(--gold)}
-.nav__cta{background:var(--gold);color:#07271d!important;font-weight:800}
-.hero{padding-bottom:3.5rem}
-.hero h1{font-weight:500}
-.hero h1 em{color:var(--gold);font-style:italic}
-.arch{width:230px;height:300px;margin:1.5rem auto 1.6rem;border-radius:120px 120px 14px 14px;border:1.5px solid rgba(201,162,39,.55);overflow:hidden}
-.arch img{width:100%;height:100%;object-fit:cover}
-.hero .lead{color:rgba(255,255,255,.78)}
-.btn--ghost{border-color:rgba(201,162,39,.6);color:var(--goldsoft)}
-.pillar,.program,.stage{background:rgba(255,255,255,.05);border:1px solid rgba(201,162,39,.28);box-shadow:none}
-.pillar h3,.program h3,.stage h3,.section-head h2,.programs h2,.vision h2,.team h2,.donate h2{color:var(--goldsoft)}
-.pillar p,.program li,.stage p,.team p,.section-lead{color:var(--muted)}
-.program li b{color:var(--goldsoft)}
-.program li{border-bottom:1px dashed rgba(201,162,39,.25)}
-.pillar__tag{color:var(--gold)}
-.team__names span{background:rgba(255,255,255,.06);border-color:rgba(201,162,39,.3);color:var(--goldsoft)}
-.team__media img{border-color:rgba(201,162,39,.5)}
-.quote{background:var(--gold);color:#07271d}
-.quote p{color:#07271d}
-.quote span{color:rgba(7,39,29,.7)}
-.donate{background:#052016;border-top:1px solid rgba(201,162,39,.25)}
-.donate__bank .btn{background:var(--gold);color:#07271d}
-.footer{background:#041a12}
+CSS_MIA = CSS_EMERALD + r"""
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Reem+Kufi:wght@400;500;600&display=swap');
+/* --- MIA Immersive: deep-green photographic hero, sage CTAs, live prayer strip --- */
+:root{--mia-bg:#0D2E27;--mia-ink:#EAF1EC;--mia-sage:#4E7D63;--mia-sage-2:#6E9B80;--mia-line:rgba(255,255,255,.12)}
+body{background:var(--mia-bg);color:var(--mia-ink);font-family:Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;letter-spacing:-.015em}
+.nav{background:rgba(13,46,39,.9);border-bottom:1px solid var(--mia-line);backdrop-filter:blur(10px)}
+.nav .brand{color:#fff;font-family:Outfit,sans-serif;font-weight:600}
+.nav__links a{color:rgba(255,255,255,.85);font-size:.82rem;letter-spacing:.02em}
+.nav__links a:hover{color:var(--mia-sage-2)}
+.nav__cta{background:var(--mia-sage);color:#fff!important;border-radius:999px;font-weight:600}
+.hero--mia{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--mia-bg);padding:0 0 150px}
+.mia-hero__media{position:absolute;inset:0}
+.mia-hero__media img{width:100%;height:100%;object-fit:cover}
+.mia-hero__overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,46,39,.86) 0%,rgba(13,46,39,.62) 45%,rgba(13,46,39,.92) 100%)}
+.mia-hero__content{position:relative;text-align:center;max-width:780px;padding:2rem 1.5rem 0}
+.mia-eyebrow{color:var(--mia-sage-2);text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:600;margin-bottom:1.1rem}
+.hero--mia h1{color:#fff;font-weight:700;font-size:clamp(2.5rem,5.6vw,4.2rem);line-height:1.04;margin:0 0 1rem}
+.hero--mia h1 span{display:block;color:var(--mia-sage-2);font-weight:600}
+.mia-lead{color:rgba(255,255,255,.82);font-size:1.02rem;line-height:1.65;max-width:560px;margin:0 auto 1.9rem;font-weight:300}
+.mia-btns{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+.mia-btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 2rem;border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:transform .15s ease, background .15s ease}
+.mia-btn:hover{transform:translateY(-2px)}
+.mia-btn--sage{background:var(--mia-sage);color:#fff}
+.mia-btn--sage:hover{background:var(--mia-sage-2)}
+.mia-btn--dark{background:rgba(6,26,21,.7);color:#fff;border:1px solid rgba(255,255,255,.18)}
+.mia-prayer{position:absolute;left:0;right:0;bottom:0;display:block;background:rgba(6,26,21,.88);backdrop-filter:blur(8px);border-top:1px solid var(--mia-line);padding:1rem 1.5rem 1.1rem;text-align:left}
+.mia-prayer__status{color:var(--mia-sage-2);text-transform:uppercase;letter-spacing:.18em;font-size:.66rem;margin-bottom:.55rem}
+.mia-prayer__status b{color:#fff;font-weight:600;letter-spacing:.02em;text-transform:none;font-size:.9rem}
+.mia-live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#59c98b;margin-right:.5rem;animation:miaPulse 2s infinite}
+@keyframes miaPulse{0%,100%{opacity:.4}50%{opacity:1}}
+.mia-prayer__row{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;max-width:640px;margin:0 auto}
+.mia-prayer__row .mp{text-align:center}
+.mia-prayer__row .mp span{display:block;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.mia-prayer__row .mp b{color:rgba(255,255,255,.75);font-weight:500;font-size:.95rem;font-variant-numeric:tabular-nums}
+.mia-prayer__row .mp.active b{color:var(--mia-sage-2);font-weight:700}
+.mia-prayer__note{text-align:center;color:rgba(255,255,255,.55);font-size:.72rem;margin-top:.6rem;letter-spacing:.06em}
+.mia-paths{padding:4.5rem 1.5rem 4rem;max-width:1080px;margin:0 auto}
+.mia-paths__head{max-width:560px;margin:0 auto 2.2rem;text-align:center}
+.mia-paths__head h2{color:#fff;font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:.6rem}
+.mia-sub{color:rgba(255,255,255,.65);font-size:.92rem}
+.mia-paths__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mia-path{background:rgba(255,255,255,.045);border:1px solid var(--mia-line);border-radius:18px;padding:1.6rem 1.2rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.5rem;transition:transform .18s ease, border-color .18s ease}
+.mia-path:hover{transform:translateY(-4px);border-color:var(--mia-sage)}
+.mia-path__icon{font-size:1.4rem;color:var(--mia-sage-2)}
+.mia-path h3{color:#fff;font-size:1.05rem}
+.mia-path p{color:rgba(255,255,255,.6);font-size:.8rem;flex:1}
+.mia-path__more{color:var(--mia-sage-2);font-size:.78rem;font-weight:600;letter-spacing:.06em}
+.eyebrow{color:var(--mia-sage-2);letter-spacing:.2em}
+.section-head h2,.programs h2,.vision h2,.team h2,.donate h2{color:#fff;font-family:Outfit,sans-serif}
+.section-head h2{font-size:clamp(1.7rem,3vw,2.3rem)}
+.section-lead,.pillar p,.program li,.stage p,.team p{color:rgba(255,255,255,.65)}
+.pillar{background:rgba(255,255,255,.045);border:1px solid var(--mia-line);border-radius:18px;overflow:hidden}
+.pillar img{height:160px;filter:saturate(.85)}
+.pillar__tag{color:var(--mia-sage-2)}
+.pillar h3{color:#fff;font-size:1.02rem}
+.program{background:rgba(255,255,255,.045);border:1px solid var(--mia-line);border-radius:18px}
+.program img{height:150px;filter:saturate(.85)}
+.program h3{color:#fff}
+.program li{border-bottom:1px dashed rgba(255,255,255,.14)}
+.program li b{color:var(--mia-sage-2)}
+.vision{background:#08211B;border-top:1px solid var(--mia-line);border-bottom:1px solid var(--mia-line)}
+.stage{background:rgba(255,255,255,.045);border:1px solid var(--mia-line);border-radius:18px}
+.stage span{background:var(--mia-sage);color:#fff}
+.stage h3{color:#fff}
+.donate h2{color:#fff}
+.team__media img{border-color:var(--mia-sage)}
+.team__names span{background:rgba(255,255,255,.05);border-color:var(--mia-line);color:rgba(255,255,255,.75)}
+.quote{background:#08211B;border-top:1px solid var(--mia-line)}
+.quote p{color:#fff;font-family:Outfit,sans-serif;font-weight:400;font-size:1.3rem}
+.quote span{color:rgba(255,255,255,.5)}
+.donate{background:#08211B;border-top:1px solid var(--mia-line)}
+.donate__bank{background:rgba(255,255,255,.05);border:1px solid var(--mia-line);border-radius:18px}
+.donate__bank .btn{background:var(--mia-sage);color:#fff;font-weight:700;border-radius:999px}
+.donate__bank .btn:hover{background:var(--mia-sage-2)}
+.footer{background:#05140F}
+.footer__logo{filter:none}
+@media(max-width:900px){.mia-paths__grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.mia-paths__grid{grid-template-columns:1fr}.mia-prayer__row{gap:.3rem}}
 """
+
+
+JS_MIA = """
+(function(){
+  var prayers=[['Fajr',5,10],['Jumuah',13,15],['Asr',15,30],['Maghrib',17,45],['Isha',19,15]];
+  function tick(prefix){
+    var now=new Date();
+    var upcoming=prayers.filter(function(pp){return new Date(now.getFullYear(),now.getMonth(),now.getDate(),pp[1],pp[2])>now;});
+    var name,next;
+    if(!upcoming.length){name='Fajr';next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,5,10);}
+    else{name=upcoming[0][0];next=new Date(now.getFullYear(),now.getMonth(),now.getDate(),upcoming[0][1],upcoming[0][2]);}
+    var diff=Math.max(0,next-now);
+    var h=Math.floor(diff/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);
+    var nn=document.getElementById(prefix+'-next-name');var ni=document.getElementById(prefix+'-next-in');
+    if(nn)nn.textContent=name;if(ni)ni.textContent=(h>0?h+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    var row=document.getElementById(prefix+'-row');
+    if(row&&!row.dataset.done){
+      row.dataset.done='1';
+      prayers.forEach(function(pp){var d=document.createElement('div');d.className='mp';
+        d.innerHTML='<span>'+pp[0]+'</span><b>'+String(pp[1]).padStart(2,'0')+':'+String(pp[2]).padStart(2,'0')+'</b>';
+        if(pp[0]===name)d.classList.add('active');row.appendChild(d);});
+    } else if(row){row.querySelectorAll('.mp').forEach(function(el){el.classList.toggle('active',el.querySelector('span').textContent===name);});}
+    setTimeout(function(){tick(prefix);},1000);
+  }
+  if(document.getElementById('mia2-row'))tick('mia2');
+  if(document.getElementById('mia5-row'))tick('mia5');
+})();
+"""
+
 
 CSS_NUR = CSS_EMERALD + """
 /* --- Nur — Beacon of Light: dark, animated glow, live prayer countdown --- */
@@ -586,81 +881,217 @@ body{background:#fff}
 @media(max-width:960px){.hero__grid{grid-template-columns:1fr}.hero__media{height:260px}.prayer-strip{grid-template-columns:repeat(3,1fr)}}
 """
 
-CSS_ANDALUS = CSS_EMERALD + """
-/* --- Andalus: arcade of arches, duotone photography, gold-led donate band --- */
-body{background:#f4efe3}
-.nav{background:rgba(244,239,227,.95);border-bottom:1px solid rgba(11,61,46,.14)}
-.hero--andalus{background:none;padding:3.2rem 1.5rem 2rem;text-align:center}
-.arcade{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;align-items:end;max-width:1080px;margin:0 auto}
-.arch{border-radius:999px 999px 10px 10px;overflow:hidden;aspect-ratio:2/2.7;position:relative;background:linear-gradient(165deg,#0b3d2e 0%,#1c5c44 55%,#c9a227 130%);box-shadow:0 24px 50px -28px rgba(11,61,46,.5)}
-.arch::after{content:"";position:absolute;inset:0;border:1.5px solid rgba(201,162,39,.55);border-radius:inherit;pointer-events:none}
-.arch img{width:100%;height:100%;object-fit:cover;mix-blend-mode:luminosity;opacity:.9;animation:andalusDrift 14s ease-in-out infinite alternate}
-@keyframes andalusDrift{from{transform:scale(1)}to{transform:scale(1.08)}}
-.arch--center{aspect-ratio:2/3.4;box-shadow:0 30px 60px -26px rgba(11,61,46,.6)}
-.arch--center img{animation-duration:18s}
-.andalus-copy{max-width:760px;margin:2.6rem auto 0}
-.hero--andalus .eyebrow{color:var(--green2)}
-.hero--andalus h1{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:clamp(2.6rem,5.4vw,4.1rem);line-height:1.06;color:var(--green);font-weight:600;margin:.6rem 0 1rem;letter-spacing:-.01em}
-.hero--andalus h1 em{font-style:italic;color:#a5801a}
-.hero--andalus .lead{color:#5c665f;margin:0 auto 1.8rem;max-width:600px}
-.hero--andalus .btns{justify-content:center}
-.btn--ink{background:var(--green);color:#fff}
-.btn--ghost-ink{border:1.5px solid var(--ink);color:var(--ink)}
-.ornament-rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:3.2rem auto 0;max-width:420px}
-.ornament-rule span{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,39,.7));}
-.ornament-rule span:last-child{background:linear-gradient(90deg,rgba(201,162,39,.55),transparent)}
-.eyebrow{color:var(--green2)}
-.section-head h2,.programs h2,.vision h2,.team h2{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;color:var(--green)}
-.section-head h2{font-size:clamp(1.8rem,3.2vw,2.5rem)}
-.pillars{padding:3rem 1.5rem 1rem;max-width:1120px;margin:0 auto}
-.pillar{background:none;box-shadow:none;border:0;border-radius:0;text-align:center}
-.pillar img{border-radius:999px 999px 8px 8px;aspect-ratio:2/2.4;height:auto;background:linear-gradient(165deg,#0b3d2e,#1c5c44 60%,#c9a227)}
-.pillar img{mix-blend-mode:luminosity;opacity:.92;width:100%;object-fit:cover}
-.pillar:hover{transform:translateY(-4px)}
-.pillar:hover img{mix-blend-mode:normal;opacity:1}
-.pillar img{transition:mix-blend-mode .4s ease, opacity .4s ease}
-.pillar__tag{color:#a5801a}
-.pillar h3{font-family:Georgia,serif;font-size:1.15rem;margin-top:.6rem}
-.pillar p{font-size:.86rem}
-.programs{background:var(--green);color:#fff;padding:4rem 1.5rem}
-.programs .section-lead{color:rgba(255,255,255,.78)}
-.programs .eyebrow{color:var(--gold)}
-.program{background:rgba(255,255,255,.05);border:1px solid rgba(201,162,39,.35);border-radius:18px}
-.program h3{color:var(--goldsoft);font-family:Georgia,serif}
-.program li{color:rgba(255,255,255,.78);border-bottom:1px dashed rgba(201,162,39,.3)}
-.program li b{color:#fff}
-.program img{height:140px;mix-blend-mode:luminosity;opacity:.9}
-.vision{background:#f4efe3}
-.stage{background:#fff;border:1px solid rgba(11,61,46,.12);border-radius:16px}
-.stage span{background:var(--green);color:var(--gold)}
-.team{max-width:1000px}
-.team__media img{border-color:rgba(201,162,39,.6)}
-.quote{background:none;padding:2rem 1.5rem 3rem;position:relative}
-.quote p{position:relative;z-index:1;color:var(--green);font-size:1.3rem}
-.quote span{color:var(--muted)}
-.quote::before{content:"\FD3D\FE8D";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:9rem;color:rgba(201,162,39,.12);font-family:serif;pointer-events:none}
-.donate{background:linear-gradient(135deg,#c9a227 0%,#e3c463 55%,#d9b53f 100%);color:#123527}
-.donate .eyebrow{background:none;color:#7c6210;padding:0}
-.donate h2{color:#123527;font-family:Georgia,serif}
-.donate p{color:rgba(18,53,39,.8)}
-.donate__bank{background:rgba(255,255,255,.55);border:1px solid rgba(18,53,39,.25);border-radius:18px}
-.donate__bank h3{color:#123527}
-.donate__bank p{color:#123527}
-.donate__bank .btn{background:var(--green);color:var(--goldsoft);font-weight:700}
-.footer{background:#0a2f24}
-.footer__logo{filter:none}
-@media(max-width:960px){
-  .arcade{gap:10px}
-  .arch{aspect-ratio:2/2.4}
-  .arch--center{aspect-ratio:2/2.9}
-}
-@media(max-width:680px){
-  .arcade{grid-template-columns:repeat(3,1fr)}
-  .arch:nth-child(4),.arch:nth-child(5){display:none}
-  .pillar-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:520px){.pillar-grid{grid-template-columns:1fr}.arcade{grid-template-columns:repeat(3,1fr)}}
+CSS_MIA2 = CSS_MIA + r"""
+/* --- MIA Soft: dark photographic hero, then alternating ivory content bands --- */
+.mia-paths{background:var(--mia-bg)}
+.pillars{background:#F4F1E8;color:#1c2b27}
+.pillars .section-head h2{color:#0D2E27}
+.pillars .section-lead,.pillar p{color:#56645f}
+.pillar{background:#fff;border-color:rgba(13,46,39,.12)}
+.pillar h3{color:#0D2E27}
+.pillar__tag{color:#4e7d63}
+.programs{background:var(--mia-bg)}
+.vision{background:#F4F1E8;border-color:rgba(13,46,39,.12)}
+.vision .section-head h2{color:#0D2E27}
+.vision .section-lead,.stage p{color:#56645f}
+.stage{background:#fff;border-color:rgba(13,46,39,.12)}
+.team{background:#08211B;border-top:1px solid var(--mia-line);border-bottom:1px solid var(--mia-line)}
+.team .eyebrow{color:var(--mia-sage-2)}
+.quote{background:#F4F1E8;border-top:1px solid rgba(13,46,39,.12)}
+.quote p{color:#0D2E27}
+.quote span{color:#56645f}
+.donate{background:linear-gradient(135deg,#4E7D63 0%,#3A6650 100%)}
+.donate p{color:rgba(255,255,255,.85)}
+.donate__bank{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
+.donate__bank .btn{background:#0D2E27;color:#fff}
 """
+
+
+CSS_MIA_TABS = CSS_MIA + r"""
+
+/* --- tabbed class browser + this-week strip + supporters + stay connected --- */
+.mia-classes{padding:4.5rem 1.5rem 2.5rem;max-width:1080px;margin:0 auto}
+.mia-classes__head{max-width:560px;margin:0 auto 2rem;text-align:center}
+.mia-classes__head h2{color:#fff;font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:.6rem;font-family:Outfit,sans-serif}
+.mia-classes .mia-sub{color:rgba(255,255,255,.65);font-size:.92rem}
+.mia-tabs{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.8rem}
+.mia-tab{background:rgba(255,255,255,.05);border:1px solid var(--mia-line);color:rgba(255,255,255,.75);padding:.7rem 1.6rem;border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .18s ease;font-family:Inter,sans-serif}
+.mia-tab:hover{border-color:var(--mia-sage);color:#fff}
+.mia-tab.active{background:var(--mia-sage);border-color:var(--mia-sage);color:#fff}
+.mia-panel{display:none;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1000px;margin:0 auto}
+.mia-panel.active{display:grid}
+.mia-class{background:rgba(255,255,255,.045);border:1px solid var(--mia-line);border-left:3px solid var(--mia-sage);border-radius:14px;padding:1.5rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;transition:transform .18s ease, border-color .18s ease}
+.mia-class:hover{transform:translateY(-3px);border-color:var(--mia-sage)}
+.mia-class h3{color:#fff;font-size:1.05rem;margin:0}
+.mia-class p{color:rgba(255,255,255,.62);font-size:.84rem;margin:0;flex:1}
+.mia-class__meta{color:var(--mia-sage-2);font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.mia-class--cta{border-left-color:var(--mia-sage-2);background:rgba(78,125,99,.12)}
+.mia-week{padding:2.5rem 1.5rem 4.5rem;max-width:1080px;margin:0 auto}
+.mia-week__head{max-width:560px;margin:0 auto 2rem;text-align:center}
+.mia-week__head h2{color:#fff;font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:.6rem;font-family:Outfit,sans-serif}
+.mia-week__grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.mia-day{background:rgba(255,255,255,.04);border:1px solid var(--mia-line);border-radius:14px;padding:1rem .8rem;display:flex;flex-direction:column;gap:.55rem;min-height:130px}
+.mia-day.today{border-color:var(--mia-sage);background:rgba(78,125,99,.14)}
+.mia-day__name{color:var(--mia-sage-2);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.mia-day.today .mia-day__name::after{content:" \00b7 today";color:#59c98b;letter-spacing:.04em;text-transform:none}
+.mia-day__ev{border-top:1px dashed rgba(255,255,255,.14);padding-top:.4rem}
+.mia-day__ev b{display:block;color:#fff;font-size:.8rem;font-weight:600}
+.mia-day__ev em{font-style:normal;color:rgba(255,255,255,.55);font-size:.72rem}
+.mia-day__quiet{color:rgba(255,255,255,.25);margin:auto;font-size:.9rem}
+.mia-week__note{text-align:center;color:rgba(255,255,255,.5);font-size:.8rem;margin-top:1.4rem;letter-spacing:.04em}
+.mia-supporters{padding:4.5rem 1.5rem;border-top:1px solid var(--mia-line);background:#08211B}
+.mia-supporters__head{max-width:560px;margin:0 auto 2.2rem;text-align:center}
+.mia-supporters__head h2{color:#fff;font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:.6rem;font-family:Outfit,sans-serif}
+.mia-supporters .mia-sub{color:rgba(255,255,255,.65)}
+.mia-supporters__grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;max-width:1000px;margin:0 auto 2.2rem}
+.mia-supporter{background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.2);border-radius:14px;height:92px;display:grid;place-items:center;transition:border-color .18s ease, background .18s ease}
+.mia-supporter:hover{border-color:var(--mia-sage);background:rgba(255,255,255,.07)}
+.mia-supporter span{color:rgba(255,255,255,.4);font-size:.78rem;letter-spacing:.06em}
+.mia-supporters__cta{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+.mia-connect{padding:4.5rem 1.5rem;background:linear-gradient(135deg,#4E7D63 0%,#2E5744 60%,#0D2E27 100%)}
+.mia-connect__inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.mia-connect__text h2{color:#fff;font-size:clamp(1.9rem,3.6vw,2.7rem);margin:.4rem 0 .7rem;font-family:Outfit,sans-serif}
+.mia-connect__text .mia-eyebrow{color:var(--goldsoft,#f0e2b6)}
+.mia-connect__text .mia-sub{color:rgba(255,255,255,.8)}
+.mia-connect__btns{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.4rem}
+.mia-btn--wa{background:#1f9d55;color:#fff}
+.mia-btn--wa:hover{background:#25b25f}
+.mia-connect__cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mia-connect__card{background:rgba(6,26,21,.55);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:1.3rem 1.2rem;display:flex;flex-direction:column;gap:.3rem;transition:transform .18s ease, background .18s ease}
+.mia-connect__card:hover{transform:translateY(-3px);background:rgba(6,26,21,.75)}
+.mia-connect__card b{color:#fff;font-size:.98rem;font-family:Outfit,sans-serif}
+.mia-connect__card span{color:rgba(255,255,255,.65);font-size:.8rem}
+/* --- mobile polish --- */
+@media(max-width:900px){
+  .mia-panel{grid-template-columns:1fr 1fr}
+  .mia-week__grid{grid-template-columns:repeat(4,1fr)}
+  .mia-supporters__grid{grid-template-columns:repeat(3,1fr)}
+  .mia-connect__inner{grid-template-columns:1fr;gap:2.2rem}
+  .hero--mia{min-height:88vh;padding-bottom:170px}
+}
+@media(max-width:620px){
+  .mia-panel{grid-template-columns:1fr}
+  .mia-week__grid{grid-template-columns:repeat(2,1fr)}
+  .mia-supporters__grid{grid-template-columns:repeat(2,1fr)}
+  .mia-connect__cards{grid-template-columns:1fr}
+  .mia-connect{padding:3.5rem 1.25rem}
+  .mia-tab{padding:.65rem 1.2rem;font-size:.72rem}
+  .hero--mia{min-height:100svh;padding-bottom:190px}
+  .hero--mia h1{font-size:clamp(2.1rem,9vw,2.8rem)}
+  .mia-lead{font-size:.95rem}
+  .mia-btn{padding:.9rem 1.5rem;font-size:.74rem}
+  .mia-prayer{padding:.85rem 1rem 1rem}
+  .mia-prayer__row{gap:.4rem}
+  .mia-prayer__row .mp b{font-size:.85rem}
+  .mia-prayer__row .mp span{font-size:.6rem}
+  .mia-prayer__note{font-size:.68rem}
+}
+"""
+
+CSS_MIA5 = CSS_MIA2 + r"""
+/* --- demo5 (MIA Soft): same extras, on the alternating-band layout --- */
+.mia-classes{background:var(--mia-bg)}
+
+/* --- tabbed class browser + this-week strip + supporters + stay connected --- */
+.mia-classes{padding:4.5rem 1.5rem 2.5rem;max-width:1080px;margin:0 auto}
+.mia-classes__head{max-width:560px;margin:0 auto 2rem;text-align:center}
+.mia-classes__head h2{color:#fff;font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:.6rem;font-family:Outfit,sans-serif}
+.mia-classes .mia-sub{color:rgba(255,255,255,.65);font-size:.92rem}
+.mia-tabs{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.8rem}
+.mia-tab{background:rgba(255,255,255,.05);border:1px solid var(--mia-line);color:rgba(255,255,255,.75);padding:.7rem 1.6rem;border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .18s ease;font-family:Inter,sans-serif}
+.mia-tab:hover{border-color:var(--mia-sage);color:#fff}
+.mia-tab.active{background:var(--mia-sage);border-color:var(--mia-sage);color:#fff}
+.mia-panel{display:none;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1000px;margin:0 auto}
+.mia-panel.active{display:grid}
+.mia-class{background:rgba(255,255,255,.045);border:1px solid var(--mia-line);border-left:3px solid var(--mia-sage);border-radius:14px;padding:1.5rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;transition:transform .18s ease, border-color .18s ease}
+.mia-class:hover{transform:translateY(-3px);border-color:var(--mia-sage)}
+.mia-class h3{color:#fff;font-size:1.05rem;margin:0}
+.mia-class p{color:rgba(255,255,255,.62);font-size:.84rem;margin:0;flex:1}
+.mia-class__meta{color:var(--mia-sage-2);font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.mia-class--cta{border-left-color:var(--mia-sage-2);background:rgba(78,125,99,.12)}
+.mia-week{padding:2.5rem 1.5rem 4.5rem;max-width:1080px;margin:0 auto}
+.mia-week__head{max-width:560px;margin:0 auto 2rem;text-align:center}
+.mia-week__head h2{color:#fff;font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:.6rem;font-family:Outfit,sans-serif}
+.mia-week__grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.mia-day{background:rgba(255,255,255,.04);border:1px solid var(--mia-line);border-radius:14px;padding:1rem .8rem;display:flex;flex-direction:column;gap:.55rem;min-height:130px}
+.mia-day.today{border-color:var(--mia-sage);background:rgba(78,125,99,.14)}
+.mia-day__name{color:var(--mia-sage-2);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.mia-day.today .mia-day__name::after{content:" \00b7 today";color:#59c98b;letter-spacing:.04em;text-transform:none}
+.mia-day__ev{border-top:1px dashed rgba(255,255,255,.14);padding-top:.4rem}
+.mia-day__ev b{display:block;color:#fff;font-size:.8rem;font-weight:600}
+.mia-day__ev em{font-style:normal;color:rgba(255,255,255,.55);font-size:.72rem}
+.mia-day__quiet{color:rgba(255,255,255,.25);margin:auto;font-size:.9rem}
+.mia-week__note{text-align:center;color:rgba(255,255,255,.5);font-size:.8rem;margin-top:1.4rem;letter-spacing:.04em}
+.mia-supporters{padding:4.5rem 1.5rem;border-top:1px solid var(--mia-line);background:#08211B}
+.mia-supporters__head{max-width:560px;margin:0 auto 2.2rem;text-align:center}
+.mia-supporters__head h2{color:#fff;font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:.6rem;font-family:Outfit,sans-serif}
+.mia-supporters .mia-sub{color:rgba(255,255,255,.65)}
+.mia-supporters__grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;max-width:1000px;margin:0 auto 2.2rem}
+.mia-supporter{background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.2);border-radius:14px;height:92px;display:grid;place-items:center;transition:border-color .18s ease, background .18s ease}
+.mia-supporter:hover{border-color:var(--mia-sage);background:rgba(255,255,255,.07)}
+.mia-supporter span{color:rgba(255,255,255,.4);font-size:.78rem;letter-spacing:.06em}
+.mia-supporters__cta{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+.mia-connect{padding:4.5rem 1.5rem;background:linear-gradient(135deg,#4E7D63 0%,#2E5744 60%,#0D2E27 100%)}
+.mia-connect__inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.mia-connect__text h2{color:#fff;font-size:clamp(1.9rem,3.6vw,2.7rem);margin:.4rem 0 .7rem;font-family:Outfit,sans-serif}
+.mia-connect__text .mia-eyebrow{color:var(--goldsoft,#f0e2b6)}
+.mia-connect__text .mia-sub{color:rgba(255,255,255,.8)}
+.mia-connect__btns{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.4rem}
+.mia-btn--wa{background:#1f9d55;color:#fff}
+.mia-btn--wa:hover{background:#25b25f}
+.mia-connect__cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mia-connect__card{background:rgba(6,26,21,.55);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:1.3rem 1.2rem;display:flex;flex-direction:column;gap:.3rem;transition:transform .18s ease, background .18s ease}
+.mia-connect__card:hover{transform:translateY(-3px);background:rgba(6,26,21,.75)}
+.mia-connect__card b{color:#fff;font-size:.98rem;font-family:Outfit,sans-serif}
+.mia-connect__card span{color:rgba(255,255,255,.65);font-size:.8rem}
+/* --- mobile polish --- */
+@media(max-width:900px){
+  .mia-panel{grid-template-columns:1fr 1fr}
+  .mia-week__grid{grid-template-columns:repeat(4,1fr)}
+  .mia-supporters__grid{grid-template-columns:repeat(3,1fr)}
+  .mia-connect__inner{grid-template-columns:1fr;gap:2.2rem}
+  .hero--mia{min-height:88vh;padding-bottom:170px}
+}
+@media(max-width:620px){
+  .mia-panel{grid-template-columns:1fr}
+  .mia-week__grid{grid-template-columns:repeat(2,1fr)}
+  .mia-supporters__grid{grid-template-columns:repeat(2,1fr)}
+  .mia-connect__cards{grid-template-columns:1fr}
+  .mia-connect{padding:3.5rem 1.25rem}
+  .mia-tab{padding:.65rem 1.2rem;font-size:.72rem}
+  .hero--mia{min-height:100svh;padding-bottom:190px}
+  .hero--mia h1{font-size:clamp(2.1rem,9vw,2.8rem)}
+  .mia-lead{font-size:.95rem}
+  .mia-btn{padding:.9rem 1.5rem;font-size:.74rem}
+  .mia-prayer{padding:.85rem 1rem 1rem}
+  .mia-prayer__row{gap:.4rem}
+  .mia-prayer__row .mp b{font-size:.85rem}
+  .mia-prayer__row .mp span{font-size:.6rem}
+  .mia-prayer__note{font-size:.68rem}
+}
+"""
+
+
+JS_TABS = """
+(function(){
+  var tabs=document.querySelectorAll('.mia-tab');
+  if(tabs.length){
+    tabs.forEach(function(tab){
+      tab.addEventListener('click',function(){
+        tabs.forEach(function(t){t.classList.remove('active');});
+        tab.classList.add('active');
+        document.querySelectorAll('.mia-panel').forEach(function(pn){pn.classList.remove('active');});
+        var panel=document.getElementById('panel-'+tab.dataset.panel);
+        if(panel)panel.classList.add('active');
+      });
+    });
+  }
+  var day=new Date().getDay();
+  var card=document.querySelector('.mia-day[data-day=\"'+day+'\"]');
+  if(card)card.classList.add('today');
+})();
+"""
+
 
 # ---------------------------------------------------------------------------
 # Assembly
@@ -669,14 +1100,14 @@ body{background:#f4efe3}
 THEMES = [
     ("demo1-emerald-heritage", "Emerald Heritage", "emerald", HERO_EMERALD, CSS_EMERALD, None, None, None,
      "Calm and timeless: warm cream, serif headings, deep-green hero with a gold star pattern."),
-    ("demo2-grand-green", "Grand Green", "grand", HERO_GRAND, CSS_GRAND, None, None, None,
-     "Bold flagship look: full deep-green site, gold serif typography, arched photography."),
+    ("demo2-mia-immersive", "MIA Immersive", "mia", HERO_MIA, CSS_MIA_TABS, JS_MIA + JS_TABS, MIA_CLASSES + MIA_WEEK, MIA_SUPPORTERS + MIA_CONNECT,
+     "MIA-Liverpool style: deep-green photographic hero, sage CTAs, live prayer strip, audience-path chooser, all-dark sections."),
     ("demo3-nur-beacon", "Nur — Beacon of Light", "nur", HERO_NUR, CSS_NUR, JS_NUR, None, None,
      "Dark emerald night sky: animated glow, dome silhouette, typewriter headline and a live next-prayer countdown."),
     ("demo4-ornamental", "Ornamental Classic", "ornament", HERO_ORNAMENT, CSS_ORNAMENT, None, None, None,
      "Green header with prayer-times strip, arched imagery, ornamental gold accents."),
-    ("demo5-andalus", "Andalus", "andalus", HERO_ANDALUS, CSS_ANDALUS, None, None, None,
-     "Golden-hour arcade: five arch windows with emerald-gold duotone photos, huge serif headline, green programs band, gold donate band."),
+    ("demo5-mia-soft", "MIA Soft", "mia2", HERO_MIA2, CSS_MIA5, JS_MIA + JS_TABS, MIA_CLASSES + MIA_WEEK, MIA_SUPPORTERS + MIA_CONNECT,
+     "MIA style with breathing room: dark photographic hero + prayer strip, then alternating ivory and deep-green bands."),
 ]
 
 
@@ -704,9 +1135,9 @@ document.querySelectorAll('.nav a[href^="#"]').forEach(function(a){{
 """
 
 
-def compose(slug_key, hero, sections):
-    """Default composition: hero, then sections in order."""
-    return hero + sections
+def compose(slug_key, hero, extra, sections):
+    """Default composition: hero, optional theme extras, then sections in order."""
+    return hero + (extra or "") + sections
 
 
 def build():
@@ -718,10 +1149,11 @@ def build():
         sections = (
             f"{PILLARS}{PROGRAMS}{VISION}{TEAM}{QUOTE}{DONATE}"
         )
-        if wrap:
-            body = wrap(hero, sections) + FOOTER
+        wrap_extra = wrap if (wrap and not callable(wrap)) else ""
+        if wrap and callable(wrap):
+            body = wrap(hero, sections) + wrap_extra + FOOTER
         else:
-            body = compose(key, hero, sections) + FOOTER
+            body = compose(key, hero, extra, sections) + wrap_extra + FOOTER
         html = SHELL.format(
             title=escape(title), css=css, nav=NAV, body=body,
             js=f"<script>{js}</script>" if js else "",
