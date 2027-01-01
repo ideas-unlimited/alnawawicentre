@@ -65,13 +65,17 @@ function anw_seed_page( $slug, $title, $file, $order, $force ) {
 	$page    = get_page_by_path( $slug, OBJECT, 'page' );
 
 	if ( $page ) {
-		if ( $force ) {
+		$already_seeded = (bool) get_post_meta( $page->ID, '_anw_seeded', true );
+		if ( $force || ! $already_seeded ) {
+			// Page exists but was not created by this seeder (for example the
+			// draft Privacy Policy page that WordPress creates automatically).
 			wp_update_post(
 				wp_slash(
 					array(
 						'ID'           => $page->ID,
 						'post_title'   => $title,
 						'post_content' => $content,
+						'post_status'  => 'publish',
 					)
 				)
 			);
@@ -121,6 +125,24 @@ $anw_pages = array(
 $anw_page_ids = array();
 foreach ( $anw_pages as $anw_page ) {
 	$anw_page_ids[ $anw_page[0] ] = anw_seed_page( $anw_page[0], $anw_page[1], $anw_page[2], $anw_page[3], $anw_force );
+}
+
+// Remove the WordPress defaults ("Sample Page" and "Hello world!") so the
+// site starts clean. Only pages/posts that were not created by this seeder
+// are removed.
+$anw_sample_page = get_page_by_path( 'sample-page', OBJECT, 'page' );
+if ( $anw_sample_page && ! get_post_meta( $anw_sample_page->ID, '_anw_seeded', true ) ) {
+	wp_delete_post( $anw_sample_page->ID, true );
+	WP_CLI::log( '  removed WordPress default page: Sample Page' );
+}
+$anw_hello_post = get_page_by_path( 'hello-world', OBJECT, 'post' );
+if ( $anw_hello_post && ! get_post_meta( $anw_hello_post->ID, '_anw_seeded', true ) ) {
+	$anw_hello_comments = get_comments( array( 'post_id' => $anw_hello_post->ID, 'fields' => 'ids' ) );
+	foreach ( $anw_hello_comments as $anw_comment_id ) {
+		wp_delete_comment( (int) $anw_comment_id, true );
+	}
+	wp_delete_post( $anw_hello_post->ID, true );
+	WP_CLI::log( '  removed WordPress default post: Hello world!' );
 }
 
 // ---------------------------------------------------------------------------
