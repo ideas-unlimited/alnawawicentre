@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Emerald Modern — Al Nawawi Centre (theme demo)</title>
+<title>Nur — Beacon of Light — Al Nawawi Centre (theme demo)</title>
 <meta name="robots" content="noindex,nofollow">
 <style>
 :root{--green:#0b3d2e;--green2:#115e47;--gold:#c9a227;--goldsoft:#f0e2b6;--cream:#faf6ee;--sand:#efe7d6;--ink:#1c2b27;--muted:#56645f;--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.16' stroke-width='1.2'%3E%3Crect x='16' y='16' width='32' height='32'/%3E%3Crect x='16' y='16' width='32' height='32' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3C/g%3E%3C/svg%3E")}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65}
-h1,h2,h3{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:-.02em}
+h1,h2,h3{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.5rem;background:rgba(250,246,238,.95);border-bottom:1px solid rgba(11,61,46,.12);backdrop-filter:blur(8px)}
@@ -88,40 +88,65 @@ a{color:inherit;text-decoration:none}
 @media(max-width:960px){.pillar-grid{grid-template-columns:repeat(2,1fr)}.program-grid{grid-template-columns:1fr}.stage-grid{grid-template-columns:repeat(2,1fr)}.donate__inner{grid-template-columns:1fr}.team__grid{grid-template-columns:1fr;text-align:center}.footer__cols{grid-template-columns:1fr 1fr}}
 @media(max-width:680px){.nav__toggle{display:block}.nav__links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;padding:1rem 1.5rem;border-bottom:1px solid rgba(11,61,46,.12);gap:.8rem}.nav__links.open{display:flex}.pillar-grid,.stage-grid{grid-template-columns:1fr}}
 
-/* --- Emerald Modern overrides (photo-led, UMA-like structure, green/gold) --- */
-body{background:#fff}
-.nav{background:rgba(255,255,255,.96);box-shadow:0 2px 16px rgba(0,0,0,.08)}
-.nav__cta{background:var(--green);color:#fff!important;border-radius:9px}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;text-align:left;max-width:1160px;margin:0 auto;padding:4.5rem 1.5rem 3.5rem;background:#fff;color:var(--ink);background-image:none}
-.hero h1{color:#14201c;text-align:left;margin:0 0 1rem}
-.hero h1 em{color:var(--green2);font-style:normal}
-.hero .lead{color:#5a6660;text-align:left;margin:0 0 1.6rem}
-.hero .btns{justify-content:flex-start}
-.eyebrow{color:var(--green2)}
-.btn--solid{background:var(--green);color:#fff;border-radius:9px}
-.btn--line{border:2px solid var(--green);color:var(--green);border-radius:9px}
-.hero__text .eyebrow{margin-bottom:.8rem}
-.hero__media{position:relative}
-.hero__media img{border-radius:22px;width:100%;height:380px;object-fit:cover}
-.chip{position:absolute;bottom:16px;left:16px;background:rgba(255,255,255,.94);color:var(--green);padding:.6rem 1rem;border-radius:12px;font-size:.78rem;font-weight:700}
-.pillars{padding-top:2rem}
-.pillar img{height:170px}
-.pillar{border:1px solid rgba(11,61,46,.1);box-shadow:none;background:var(--sand)}
-.pillar__tag{color:var(--green2)}
-.pillar:hover{transform:translateY(-4px)}
-.program{border:0;background:var(--sand)}
-.program li b{color:var(--green)}
-.vision{background:#fff;border-top:1px solid rgba(11,61,46,.08);border-bottom:1px solid rgba(11,61,46,.08)}
-.stage{background:var(--sand)}
-.team__media img{border:0;border-radius:24px;width:100%;max-width:300px}
-.team__names span{background:var(--sand);border-color:transparent}
-.quote{display:none}
-.donate{background:linear-gradient(135deg,var(--green) 0%,var(--green2) 100%)}
-.donate__bank{background:rgba(255,255,255,.1);border-color:rgba(240,226,182,.5)}
-.donate__bank .btn{border-radius:9px}
-.footer{background:#0a2f24}
-.footer__logo{filter:none}
-@media(max-width:960px){.hero{grid-template-columns:1fr;text-align:left}}
+/* --- Nur — Beacon of Light: dark, animated glow, live prayer countdown --- */
+body{background:#04150f;color:#e8efe9}
+.nav{background:rgba(4,21,15,.92);border-bottom:1px solid rgba(201,162,39,.25)}
+.nav .brand{color:#fff}
+.nav__links a{color:rgba(255,255,255,.85)}
+.nav__links a:hover{color:var(--gold)}
+.nav__cta{background:var(--gold);color:#04150f!important;font-weight:800;box-shadow:0 0 18px rgba(201,162,39,.45)}
+.nav__toggle{color:#fff}
+.hero--nur{position:relative;overflow:hidden;background:#04150f;padding:6.5rem 1.5rem 7rem;min-height:92vh;display:flex;align-items:center;justify-content:center}
+.nur-sky{position:absolute;inset:0;pointer-events:none}
+.nur-glow{position:absolute;left:50%;bottom:-18%;transform:translateX(-50%);width:900px;height:520px;border-radius:50%;
+  background:radial-gradient(closest-side, rgba(201,162,39,.4), rgba(201,162,39,.12) 55%, transparent 75%);
+  animation:nurPulse 7s ease-in-out infinite}
+@keyframes nurPulse{0%,100%{opacity:.75;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.06)}}
+.nur-dome{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(1100px,100%);height:auto;opacity:.8}
+.nur-star{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--goldsoft);opacity:.6;animation:nurTwinkle 4s ease-in-out infinite}
+.nur-star.s1{top:12%;left:18%}.nur-star.s2{top:24%;left:70%;animation-delay:1.2s}
+.nur-star.s3{top:8%;left:52%;animation-delay:2s;width:2px;height:2px}
+.nur-star.s4{top:30%;left:34%;animation-delay:.6s;width:2px;height:2px}
+.nur-star.s5{top:16%;left:84%;animation-delay:1.8s}
+.nur-star.s6{top:36%;left:8%;animation-delay:2.6s;width:2px;height:2px}
+@keyframes nurTwinkle{0%,100%{opacity:.25}50%{opacity:.9}}
+.nur-star{animation-name:nurTwinkle}
+.nur-inner{position:relative;text-align:center;max-width:820px}
+.hero--nur .eyebrow{font-size:1.5rem;letter-spacing:.06em;margin-bottom:1.6rem;font-family:Georgia,serif}
+.nur-type{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-weight:600;font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.18;min-height:2.4em;color:#fff}
+.caret{color:var(--gold);animation:nurBlink 1s steps(1) infinite;font-weight:400}
+@keyframes nurBlink{50%{opacity:0}}
+.hero--nur .lead{color:rgba(255,255,255,.8);max-width:640px;margin:0 auto 1.8rem}
+.btn--gold{box-shadow:0 0 24px rgba(201,162,39,.4)}
+.btn--ghost{border-color:rgba(201,162,39,.6);color:var(--goldsoft)}
+.nur-prayer{margin:2.6rem auto 0;max-width:560px;background:rgba(255,255,255,.04);border:1px solid rgba(201,162,39,.35);border-radius:18px;backdrop-filter:blur(10px);padding:1.2rem 1.4rem;display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center;text-align:left}
+.nur-prayer__next span{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.nur-prayer__next b{display:block;color:#fff;font-size:1.25rem;font-family:Georgia,serif}
+.nur-prayer__next em{font-style:normal;color:var(--goldsoft);font-variant-numeric:tabular-nums;font-size:.95rem}
+.nur-prayer__list{list-style:none;display:flex;gap:.7rem;justify-content:flex-end;flex-wrap:wrap}
+.nur-prayer__list li{font-size:.72rem;color:rgba(255,255,255,.65);padding:.32rem .6rem;border-radius:8px;border:1px solid transparent}
+.nur-prayer__list li.done{opacity:.4}
+.nur-prayer__list li.active{border-color:var(--gold);color:var(--goldsoft)}
+.eyebrow{color:var(--gold)}
+.pillar,.program,.stage{background:rgba(255,255,255,.045);border:1px solid rgba(201,162,39,.3);box-shadow:none;backdrop-filter:blur(8px)}
+.pillar h3,.program h3,.stage h3,.section-head h2,.programs h2,.vision h2,.team h2,.donate h2{color:var(--goldsoft)}
+.pillar p,.program li,.stage p,.team p,.section-lead{color:var(--muted)}
+.program li b{color:var(--goldsoft)}
+.program li{border-bottom:1px dashed rgba(201,162,39,.25)}
+.pillar__tag{color:var(--gold)}
+.team__names span{background:rgba(255,255,255,.06);border-color:rgba(201,162,39,.3);color:var(--goldsoft)}
+.team__media img{border-color:rgba(201,162,39,.5)}
+.vision{background:#061d15;border-top:1px solid rgba(201,162,39,.25);border-bottom:1px solid rgba(201,162,39,.25)}
+.vision .section-lead{color:rgba(255,255,255,.72)}
+.stage p{color:rgba(255,255,255,.7)}
+.quote{background:transparent;border-top:1px solid rgba(201,162,39,.3);border-bottom:1px solid rgba(201,162,39,.3)}
+.quote p{color:var(--goldsoft);font-size:1.35rem}
+.quote span{color:var(--muted)}
+.donate{background:#061d15;border-top:1px solid rgba(201,162,39,.3)}
+.donate__bank{box-shadow:0 0 40px rgba(201,162,39,.15)}
+.donate__bank .btn{background:var(--gold);color:#04150f;font-weight:800;box-shadow:0 0 22px rgba(201,162,39,.4)}
+.footer{background:#020d08}
+@media(prefers-reduced-motion:reduce){.nur-glow,.nur-star,.caret{animation:none}}
 </style>
 </head>
 <body>
@@ -140,23 +165,42 @@ body{background:#fff}
 </nav>
 
 
-<header class="hero hero--modern" id="top">
-  <div class="hero__text">
-    <p class="eyebrow">An unprecedented vision · Sydney, Australia</p>
-    <h1>A new home for Islam in Australia — <em>reviving leadership through tradition</em></h1>
-    <p class="lead">Masjid Imam Nawawi will be a state-of-the-art mosque and community mega-centre:
-       worship, learning, youth, women&rsquo;s facilities and mental-health services under one roof.</p>
+<header class="hero hero--nur" id="top">
+  <div class="nur-sky" aria-hidden="true">
+    <span class="nur-star s1"></span><span class="nur-star s2"></span><span class="nur-star s3"></span>
+    <span class="nur-star s4"></span><span class="nur-star s5"></span><span class="nur-star s6"></span>
+    <div class="nur-glow"></div>
+    <svg class="nur-dome" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g fill="none" stroke="#c9a227" stroke-width="2">
+        <path d="M180 220 V150 Q180 96 240 96 Q300 96 300 150 V220" />
+        <path d="M240 96 V64" /><circle cx="240" cy="56" r="7" />
+        <path d="M900 220 V150 Q900 96 960 96 Q1020 96 1020 150 V220" />
+        <path d="M960 96 V64" /><circle cx="960" cy="56" r="7" />
+        <path d="M480 220 V110 Q480 30 600 30 Q720 30 720 110 V220" />
+        <path d="M600 30 V-10" /><circle cx="600" cy="-16" r="9" />
+      </g>
+    </svg>
+  </div>
+  <div class="nur-inner">
+    <p class="eyebrow">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <h1 class="nur-type"><span id="typed"></span><span class="caret">|</span></h1>
+    <p class="lead">Masjid Imam Nawawi — a state-of-the-art mosque, Shari&rsquo;ah college, research
+       institute and community hub for Sydney&rsquo;s west. Headed by the Grand Mufti of Australia,
+       Professor Dr Ibrahim Abu Muhammad.</p>
     <div class="btns">
-      <a class="btn btn--solid" href="#donate">Donate now</a>
-      <a class="btn btn--line" href="#programs">Our programs</a>
+      <a class="btn btn--gold" href="#donate">Support the vision</a>
+      <a class="btn btn--ghost" href="#programs">Weekly programs</a>
+    </div>
+    <div class="nur-prayer" id="nur-prayer">
+      <div class="nur-prayer__next">
+        <span>Next prayer</span>
+        <b id="nur-next-name">—</b>
+        <em id="nur-next-in">—</em>
+      </div>
+      <ul class="nur-prayer__list" id="nur-list"></ul>
     </div>
   </div>
-  <div class="hero__media">
-    <img src="assets/img-masjid-render.jpg" alt="Masjid Imam Nawawi concept">
-    <span class="chip">Masjid Imam Nawawi — 10 Gurney Rd, Chester Hill</span>
-  </div>
 </header>
-
 
 <section class="pillars" id="pillars">
   <div class="section-head">
@@ -196,7 +240,6 @@ body{background:#fff}
     </a>
   </div>
 </section>
-
 
 <section class="programs" id="programs">
   <div class="section-head">
@@ -245,7 +288,6 @@ body{background:#fff}
   </div>
 </section>
 
-
 <section class="vision" id="vision">
   <div class="section-head">
     <p class="eyebrow">The Path</p>
@@ -260,7 +302,6 @@ body{background:#fff}
     <div class="stage"><span>4</span><h3>Construction</h3><p>Construction of the new Masjid Imam Nawawi building — a home for generations.</p></div>
   </div>
 </section>
-
 
 <section class="team" id="team">
   <div class="team__grid">
@@ -285,13 +326,11 @@ body{background:#fff}
   </div>
 </section>
 
-
 <section class="quote">
   <p>&ldquo;Whoever builds a masjid in which the Name of Allah is mentioned, Allah will build a house
      for him in Paradise.&rdquo;</p>
   <span>— Sunan Ibn Majah</span>
 </section>
-
 
 <section class="donate" id="donate">
   <div class="donate__inner">
@@ -310,7 +349,6 @@ body{background:#fff}
     </div>
   </div>
 </section>
-
 
 <footer class="footer" id="contact">
   <div class="footer__cols">
@@ -343,6 +381,33 @@ body{background:#fff}
 document.querySelectorAll('.nav a[href^="#"]').forEach(function(a){
   a.addEventListener('click',function(){document.querySelector('.nav__links').classList.remove('open');});
 });
+</script>
+<script>
+(function(){
+  var phrase='A new home for Islam in Australia.';
+  var t=document.getElementById('typed');
+  if(t){var i=0;(function type(){if(i<=phrase.length){t.textContent=phrase.slice(0,i);i++;setTimeout(type,55);}})();}
+  // Live next-prayer countdown (Sydney-typical static timetable for the demo)
+  var prayers=[['Fajr',5,10],['Dhuhr',13,0],['Asr',15,30],['Maghrib',17,45],['Isha',19,15],['Jumuah',13,30,5]];
+  var list=document.getElementById('nur-list');
+  function render(){
+    var now=new Date();
+    var upcoming=prayers.filter(function(p){return p[3]==null||p[3]===now.getDay();})
+                        .filter(function(p){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate(),p[1],p[2]);return d>now;});
+    if(!upcoming.length){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,5,10);upcoming=[[prayers[0][0],5,10]];var target=d;}
+    else{var p0=upcoming[0];var target=new Date(now.getFullYear(),now.getMonth(),now.getDate(),p0[1],p0[2]);}
+    var name=upcoming[0][0];
+    var diff=target-now;
+    var h=Math.floor(diff/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);
+    var nn=document.getElementById('nur-next-name');var ni=document.getElementById('nur-next-in');
+    if(nn)nn.textContent=name;if(ni)ni.textContent='in '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    if(list){list.innerHTML='';prayers.forEach(function(p){var li=document.createElement('li');
+      li.textContent=p[0]+' '+String(p[1]).padStart(2,'0')+':'+String(p[2]).padStart(2,'0');
+      if(p[0]===name)li.className='active';list.appendChild(li);});}
+    setTimeout(render,1000);
+  }
+  if(list)render();
+})();
 </script>
 </body>
 </html>

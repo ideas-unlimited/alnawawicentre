@@ -8,9 +8,9 @@ customer can choose a look in context rather than from mockups alone.
 |------|-----|------|
 | demo1-emerald-heritage | http://demo1.64.44.30.69.sslip.io/ | Calm cream + serif, deep-green hero with gold star pattern |
 | demo2-grand-green | http://demo2.64.44.30.69.sslip.io/ | Full deep-green premium look, gold typography, arched photo |
-| demo3-emerald-modern | http://demo3.64.44.30.69.sslip.io/ | Light photo-led hero, bold sans-serif, UMA-style structure |
+| demo3-nur-beacon | http://demo3.64.44.30.69.sslip.io/ | Dark emerald night sky: animated glow, dome silhouette, typewriter headline, live next-prayer countdown |
 | demo4-ornamental | http://demo4.64.44.30.69.sslip.io/ | Green header, prayer-times strip, arched imagery, ornamental gold |
-| demo5-sandstone-editorial | http://demo5.64.44.30.69.sslip.io/ | Sandstone background, magazine-style serif headlines |
+| demo5-the-minaret | http://demo5.64.44.30.69.sslip.io/ | Split-screen scrollytelling: sticky photo panel, giant gold numerals, Arabic marquee |
 
 All demos share the same sections (Our Centre pillars, 2026 programs, the four
 project stages, Our Team, donation details) and differ only in styling/hero, so

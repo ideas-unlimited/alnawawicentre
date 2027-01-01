@@ -62,21 +62,41 @@ HERO_GRAND = """
 </header>
 """
 
-HERO_MODERN = """
-<header class="hero hero--modern" id="top">
-  <div class="hero__text">
-    <p class="eyebrow">An unprecedented vision · Sydney, Australia</p>
-    <h1>A new home for Islam in Australia — <em>reviving leadership through tradition</em></h1>
-    <p class="lead">Masjid Imam Nawawi will be a state-of-the-art mosque and community mega-centre:
-       worship, learning, youth, women&rsquo;s facilities and mental-health services under one roof.</p>
-    <div class="btns">
-      <a class="btn btn--solid" href="#donate">Donate now</a>
-      <a class="btn btn--line" href="#programs">Our programs</a>
-    </div>
+HERO_NUR = """
+<header class="hero hero--nur" id="top">
+  <div class="nur-sky" aria-hidden="true">
+    <span class="nur-star s1"></span><span class="nur-star s2"></span><span class="nur-star s3"></span>
+    <span class="nur-star s4"></span><span class="nur-star s5"></span><span class="nur-star s6"></span>
+    <div class="nur-glow"></div>
+    <svg class="nur-dome" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g fill="none" stroke="#c9a227" stroke-width="2">
+        <path d="M180 220 V150 Q180 96 240 96 Q300 96 300 150 V220" />
+        <path d="M240 96 V64" /><circle cx="240" cy="56" r="7" />
+        <path d="M900 220 V150 Q900 96 960 96 Q1020 96 1020 150 V220" />
+        <path d="M960 96 V64" /><circle cx="960" cy="56" r="7" />
+        <path d="M480 220 V110 Q480 30 600 30 Q720 30 720 110 V220" />
+        <path d="M600 30 V-10" /><circle cx="600" cy="-16" r="9" />
+      </g>
+    </svg>
   </div>
-  <div class="hero__media">
-    <img src="assets/img-masjid-render.jpg" alt="Masjid Imam Nawawi concept">
-    <span class="chip">Masjid Imam Nawawi — 10 Gurney Rd, Chester Hill</span>
+  <div class="nur-inner">
+    <p class="eyebrow">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <h1 class="nur-type"><span id="typed"></span><span class="caret">|</span></h1>
+    <p class="lead">Masjid Imam Nawawi — a state-of-the-art mosque, Shari&rsquo;ah college, research
+       institute and community hub for Sydney&rsquo;s west. Headed by the Grand Mufti of Australia,
+       Professor Dr Ibrahim Abu Muhammad.</p>
+    <div class="btns">
+      <a class="btn btn--gold" href="#donate">Support the vision</a>
+      <a class="btn btn--ghost" href="#programs">Weekly programs</a>
+    </div>
+    <div class="nur-prayer" id="nur-prayer">
+      <div class="nur-prayer__next">
+        <span>Next prayer</span>
+        <b id="nur-next-name">—</b>
+        <em id="nur-next-in">—</em>
+      </div>
+      <ul class="nur-prayer__list" id="nur-list"></ul>
+    </div>
   </div>
 </header>
 """
@@ -109,18 +129,22 @@ HERO_ORNAMENT = """
 </header>
 """
 
-HERO_EDITORIAL = """
-<header class="hero hero--editorial" id="top">
-  <p class="eyebrow">Al Nawawi Centre — Chester Hill, NSW</p>
-  <h1>Faith, knowledge &amp; community —<br>a legacy for generations</h1>
-  <figure class="hero__figure"><img src="assets/img-community.jpg" alt="The community at prayer"></figure>
-  <p class="lead">Al Nawawi Centre is building Masjid Imam Nawawi — a state-of-the-art mosque and community
-     hub in Chester Hill — while running weekly programs today: lessons, Qur&rsquo;an college and junior halaqat.</p>
+HERO_MINARET = """
+<section class="chapter chapter--welcome" id="top">
+  <p class="eyebrow">Al Nawawi Centre · Chester Hill, Sydney</p>
+  <h1 class="minaret-h1">Faith, knowledge<br>&amp; community</h1>
+  <p class="lead">We are building Masjid Imam Nawawi — a state-of-the-art mosque and community hub —
+     and running weekly programs today: lessons, Qur&rsquo;an college and junior halaqat. Scroll to
+     explore the vision.</p>
   <div class="btns">
     <a class="btn btn--ink" href="#donate">Support the vision</a>
-    <a class="btn btn--ghost-ink" href="#programs">See weekly programs</a>
+    <a class="btn btn--ghost-ink" href="#pillars">Begin the journey ↓</a>
   </div>
-</header>
+  <div class="minaret-marquee" aria-hidden="true">
+    <span>إِنَّ مَعَ الْعُسْرِ يُسْرًا &nbsp;·&nbsp; Faith &nbsp;·&nbsp; عِلْم &nbsp;·&nbsp; Knowledge &nbsp;·&nbsp; أُمَّة &nbsp;·&nbsp; Community &nbsp;·&nbsp; تَجْدِيد &nbsp;·&nbsp; Renewal &nbsp;·&nbsp; وَحْدَة &nbsp;·&nbsp; Unity &nbsp;·&nbsp;</span>
+    <span>إِنَّ مَعَ الْعُسْرِ يُسْرًا &nbsp;·&nbsp; Faith &nbsp;·&nbsp; عِلْم &nbsp;·&nbsp; Knowledge &nbsp;·&nbsp; أُمَّة &nbsp;·&nbsp; Community &nbsp;·&nbsp; تَجْدِيد &nbsp;·&nbsp; Renewal &nbsp;·&nbsp; وَحْدَة &nbsp;·&nbsp; Unity &nbsp;·&nbsp;</span>
+  </div>
+</section>
 """
 
 PILLARS = """
@@ -432,44 +456,94 @@ body{background:var(--green);color:var(--ink)}
 .footer{background:#041a12}
 """
 
-CSS_MODERN = CSS_EMERALD.replace(
-    "h1,h2,h3{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}",
-    "h1,h2,h3{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:-.02em}"
-) + """
-/* --- Emerald Modern overrides (photo-led, UMA-like structure, green/gold) --- */
-body{background:#fff}
-.nav{background:rgba(255,255,255,.96);box-shadow:0 2px 16px rgba(0,0,0,.08)}
-.nav__cta{background:var(--green);color:#fff!important;border-radius:9px}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;text-align:left;max-width:1160px;margin:0 auto;padding:4.5rem 1.5rem 3.5rem;background:#fff;color:var(--ink);background-image:none}
-.hero h1{color:#14201c;text-align:left;margin:0 0 1rem}
-.hero h1 em{color:var(--green2);font-style:normal}
-.hero .lead{color:#5a6660;text-align:left;margin:0 0 1.6rem}
-.hero .btns{justify-content:flex-start}
-.eyebrow{color:var(--green2)}
-.btn--solid{background:var(--green);color:#fff;border-radius:9px}
-.btn--line{border:2px solid var(--green);color:var(--green);border-radius:9px}
-.hero__text .eyebrow{margin-bottom:.8rem}
-.hero__media{position:relative}
-.hero__media img{border-radius:22px;width:100%;height:380px;object-fit:cover}
-.chip{position:absolute;bottom:16px;left:16px;background:rgba(255,255,255,.94);color:var(--green);padding:.6rem 1rem;border-radius:12px;font-size:.78rem;font-weight:700}
-.pillars{padding-top:2rem}
-.pillar img{height:170px}
-.pillar{border:1px solid rgba(11,61,46,.1);box-shadow:none;background:var(--sand)}
-.pillar__tag{color:var(--green2)}
-.pillar:hover{transform:translateY(-4px)}
-.program{border:0;background:var(--sand)}
-.program li b{color:var(--green)}
-.vision{background:#fff;border-top:1px solid rgba(11,61,46,.08);border-bottom:1px solid rgba(11,61,46,.08)}
-.stage{background:var(--sand)}
-.team__media img{border:0;border-radius:24px;width:100%;max-width:300px}
-.team__names span{background:var(--sand);border-color:transparent}
-.quote{display:none}
-.donate{background:linear-gradient(135deg,var(--green) 0%,var(--green2) 100%)}
-.donate__bank{background:rgba(255,255,255,.1);border-color:rgba(240,226,182,.5)}
-.donate__bank .btn{border-radius:9px}
-.footer{background:#0a2f24}
-.footer__logo{filter:none}
-@media(max-width:960px){.hero{grid-template-columns:1fr;text-align:left}}
+CSS_NUR = CSS_EMERALD + """
+/* --- Nur — Beacon of Light: dark, animated glow, live prayer countdown --- */
+body{background:#04150f;color:#e8efe9}
+.nav{background:rgba(4,21,15,.92);border-bottom:1px solid rgba(201,162,39,.25)}
+.nav .brand{color:#fff}
+.nav__links a{color:rgba(255,255,255,.85)}
+.nav__links a:hover{color:var(--gold)}
+.nav__cta{background:var(--gold);color:#04150f!important;font-weight:800;box-shadow:0 0 18px rgba(201,162,39,.45)}
+.nav__toggle{color:#fff}
+.hero--nur{position:relative;overflow:hidden;background:#04150f;padding:6.5rem 1.5rem 7rem;min-height:92vh;display:flex;align-items:center;justify-content:center}
+.nur-sky{position:absolute;inset:0;pointer-events:none}
+.nur-glow{position:absolute;left:50%;bottom:-18%;transform:translateX(-50%);width:900px;height:520px;border-radius:50%;
+  background:radial-gradient(closest-side, rgba(201,162,39,.4), rgba(201,162,39,.12) 55%, transparent 75%);
+  animation:nurPulse 7s ease-in-out infinite}
+@keyframes nurPulse{0%,100%{opacity:.75;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.06)}}
+.nur-dome{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(1100px,100%);height:auto;opacity:.8}
+.nur-star{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--goldsoft);opacity:.6;animation:nurTwinkle 4s ease-in-out infinite}
+.nur-star.s1{top:12%;left:18%}.nur-star.s2{top:24%;left:70%;animation-delay:1.2s}
+.nur-star.s3{top:8%;left:52%;animation-delay:2s;width:2px;height:2px}
+.nur-star.s4{top:30%;left:34%;animation-delay:.6s;width:2px;height:2px}
+.nur-star.s5{top:16%;left:84%;animation-delay:1.8s}
+.nur-star.s6{top:36%;left:8%;animation-delay:2.6s;width:2px;height:2px}
+@keyframes nurTwinkle{0%,100%{opacity:.25}50%{opacity:.9}}
+.nur-star{animation-name:nurTwinkle}
+.nur-inner{position:relative;text-align:center;max-width:820px}
+.hero--nur .eyebrow{font-size:1.5rem;letter-spacing:.06em;margin-bottom:1.6rem;font-family:Georgia,serif}
+.nur-type{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-weight:600;font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.18;min-height:2.4em;color:#fff}
+.caret{color:var(--gold);animation:nurBlink 1s steps(1) infinite;font-weight:400}
+@keyframes nurBlink{50%{opacity:0}}
+.hero--nur .lead{color:rgba(255,255,255,.8);max-width:640px;margin:0 auto 1.8rem}
+.btn--gold{box-shadow:0 0 24px rgba(201,162,39,.4)}
+.btn--ghost{border-color:rgba(201,162,39,.6);color:var(--goldsoft)}
+.nur-prayer{margin:2.6rem auto 0;max-width:560px;background:rgba(255,255,255,.04);border:1px solid rgba(201,162,39,.35);border-radius:18px;backdrop-filter:blur(10px);padding:1.2rem 1.4rem;display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center;text-align:left}
+.nur-prayer__next span{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.nur-prayer__next b{display:block;color:#fff;font-size:1.25rem;font-family:Georgia,serif}
+.nur-prayer__next em{font-style:normal;color:var(--goldsoft);font-variant-numeric:tabular-nums;font-size:.95rem}
+.nur-prayer__list{list-style:none;display:flex;gap:.7rem;justify-content:flex-end;flex-wrap:wrap}
+.nur-prayer__list li{font-size:.72rem;color:rgba(255,255,255,.65);padding:.32rem .6rem;border-radius:8px;border:1px solid transparent}
+.nur-prayer__list li.done{opacity:.4}
+.nur-prayer__list li.active{border-color:var(--gold);color:var(--goldsoft)}
+.eyebrow{color:var(--gold)}
+.pillar,.program,.stage{background:rgba(255,255,255,.045);border:1px solid rgba(201,162,39,.3);box-shadow:none;backdrop-filter:blur(8px)}
+.pillar h3,.program h3,.stage h3,.section-head h2,.programs h2,.vision h2,.team h2,.donate h2{color:var(--goldsoft)}
+.pillar p,.program li,.stage p,.team p,.section-lead{color:var(--muted)}
+.program li b{color:var(--goldsoft)}
+.program li{border-bottom:1px dashed rgba(201,162,39,.25)}
+.pillar__tag{color:var(--gold)}
+.team__names span{background:rgba(255,255,255,.06);border-color:rgba(201,162,39,.3);color:var(--goldsoft)}
+.team__media img{border-color:rgba(201,162,39,.5)}
+.vision{background:#061d15;border-top:1px solid rgba(201,162,39,.25);border-bottom:1px solid rgba(201,162,39,.25)}
+.vision .section-lead{color:rgba(255,255,255,.72)}
+.stage p{color:rgba(255,255,255,.7)}
+.quote{background:transparent;border-top:1px solid rgba(201,162,39,.3);border-bottom:1px solid rgba(201,162,39,.3)}
+.quote p{color:var(--goldsoft);font-size:1.35rem}
+.quote span{color:var(--muted)}
+.donate{background:#061d15;border-top:1px solid rgba(201,162,39,.3)}
+.donate__bank{box-shadow:0 0 40px rgba(201,162,39,.15)}
+.donate__bank .btn{background:var(--gold);color:#04150f;font-weight:800;box-shadow:0 0 22px rgba(201,162,39,.4)}
+.footer{background:#020d08}
+@media(prefers-reduced-motion:reduce){.nur-glow,.nur-star,.caret{animation:none}}
+"""
+
+JS_NUR = """
+(function(){
+  var phrase='A new home for Islam in Australia.';
+  var t=document.getElementById('typed');
+  if(t){var i=0;(function type(){if(i<=phrase.length){t.textContent=phrase.slice(0,i);i++;setTimeout(type,55);}})();}
+  // Live next-prayer countdown (Sydney-typical static timetable for the demo)
+  var prayers=[['Fajr',5,10],['Dhuhr',13,0],['Asr',15,30],['Maghrib',17,45],['Isha',19,15],['Jumuah',13,30,5]];
+  var list=document.getElementById('nur-list');
+  function render(){
+    var now=new Date();
+    var upcoming=prayers.filter(function(p){return p[3]==null||p[3]===now.getDay();})
+                        .filter(function(p){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate(),p[1],p[2]);return d>now;});
+    if(!upcoming.length){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,5,10);upcoming=[[prayers[0][0],5,10]];var target=d;}
+    else{var p0=upcoming[0];var target=new Date(now.getFullYear(),now.getMonth(),now.getDate(),p0[1],p0[2]);}
+    var name=upcoming[0][0];
+    var diff=target-now;
+    var h=Math.floor(diff/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);
+    var nn=document.getElementById('nur-next-name');var ni=document.getElementById('nur-next-in');
+    if(nn)nn.textContent=name;if(ni)ni.textContent='in '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    if(list){list.innerHTML='';prayers.forEach(function(p){var li=document.createElement('li');
+      li.textContent=p[0]+' '+String(p[1]).padStart(2,'0')+':'+String(p[2]).padStart(2,'0');
+      if(p[0]===name)li.className='active';list.appendChild(li);});}
+    setTimeout(render,1000);
+  }
+  if(list)render();
+})();
 """
 
 CSS_ORNAMENT = CSS_EMERALD + """
@@ -506,53 +580,145 @@ body{background:#fff}
 @media(max-width:960px){.hero__grid{grid-template-columns:1fr}.hero__media{height:260px}.prayer-strip{grid-template-columns:repeat(3,1fr)}}
 """
 
-CSS_EDITORIAL = CSS_EMERALD.replace(
+CSS_MINARET = CSS_EMERALD.replace(
     "h1,h2,h3{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}",
     "h1,h2,h3{font-family:Georgia,'Times New Roman',serif}"
 ) + """
-/* --- Sandstone Editorial: light, magazine-style, generous whitespace --- */
-body{background:#f6f1e7}
-.nav{background:rgba(246,241,231,.96);border-bottom:1px solid rgba(28,43,39,.12)}
-.hero{text-align:left;background:none;color:var(--ink);max-width:1080px;margin:0 auto;padding:4rem 1.5rem 2rem}
-.hero .eyebrow{color:var(--green2)}
-.hero h1{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.15;color:var(--green);margin-bottom:1.2rem}
-.hero__figure{margin:1.8rem 0;border-radius:18px;overflow:hidden}
-.hero__figure img{width:100%;height:400px;object-fit:cover}
-.hero .lead{color:#4a5550;max-width:680px;margin:0 auto 1.8rem;font-size:1.05rem;text-align:center}
-.hero .btns{justify-content:center}
-.btn--ink{background:var(--green);color:#fff}
-.pillars{padding-top:2rem}
-.pillar{background:#fffdf8;border:1px solid rgba(28,43,39,.1);box-shadow:none;border-radius:14px}
-.pillar img{height:160px}
-.pillar__tag{color:#9a7b1c}
-.programs{background:#fffdf8;border-radius:24px;max-width:1120px;padding:3.5rem 1.5rem;border:1px solid rgba(28,43,39,.08)}
-.program{background:#f6f1e7;border:0}
-.vision{background:none;padding:3.5rem 1.5rem}
-.stage{background:#fffdf8;border:1px solid rgba(28,43,39,.1)}
-.team__media img{border:6px solid #fff;box-shadow:0 18px 40px -20px rgba(28,43,39,.4)}
-.quote{background:#0b3d2e}
-.quote p{color:#f0e2b6}
-.quote span{color:#9db3a9}
-.donate{background:var(--green)}
-.footer{background:#0a2f24}
+/* --- The Minaret: split-screen scrollytelling, giant numerals, marquee --- */
+body{background:#fbf8f1;color:var(--ink)}
+.nav{background:rgba(251,248,241,.97);border-bottom:1px solid rgba(11,61,46,.12)}
+.split{display:grid;grid-template-columns:40% 60%}
+.panel{position:sticky;top:0;height:100vh;overflow:hidden;background:#07271d}
+.panel__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.panel__img.active{opacity:1}
+.panel__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,39,29,.15) 40%,rgba(7,39,29,.85) 100%)}
+.panel__label{position:absolute;left:2rem;bottom:2rem;color:#fff;font-family:Georgia,serif;font-size:1.05rem}
+.panel__label small{display:block;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-family:system-ui,sans-serif;font-size:.7rem;margin-bottom:.3rem}
+.chapters{padding:0 3rem}
+.chapters > section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:4rem 0;border-bottom:1px solid rgba(11,61,46,.1);position:relative}
+.chapters .chapter--welcome{min-height:auto;padding:5rem 0 3rem;border-bottom:0}
+.minaret-h1{font-size:clamp(2.6rem,5.2vw,4.4rem);line-height:1.08;color:var(--green);font-weight:600;letter-spacing:-.02em}
+.chapter--welcome .lead{max-width:520px;color:#4a5550;text-align:left;margin:1.2rem 0 1.6rem;font-size:1.05rem}
+.chapter--welcome .eyebrow{color:var(--green2)}
+.chapter--welcome .btns{justify-content:flex-start}
+.chapters .section-head{margin:0 0 2rem;text-align:left;max-width:600px}
+.chapters .section-head h2,.chapters .programs h2,.chapters .vision h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.chapters .pillar-grid,.chapters .program-grid{grid-template-columns:1fr;gap:1.2rem}
+.chapters .pillar,.chapters .program{flex-direction:row;background:none;box-shadow:none;border:0;border-top:1px solid rgba(11,61,46,.14);border-radius:0;padding:1.2rem 0 0}
+.chapters .pillar img,.chapters .program img{width:180px;height:120px;flex:none;border-radius:10px}
+.chapters .pillar{align-items:center}
+.chapters .pillar__tag{flex:0 0 92px}
+.chapters .pillar h3{flex:1 1 230px;font-size:1.2rem}
+.chapters .pillar p{flex:1.4 1 280px;font-size:.88rem}
+.chapters .pillar p,.chapters .program p{font-size:.88rem}
+.chapters .pillar{position:relative;padding-left:3.4rem}
+.chapters .pillar::before{counter-increment:minaret;content:counter(minaret,decimal-leading-zero);position:absolute;left:0;top:.2rem;font-family:Georgia,serif;font-size:1.5rem;color:var(--gold)}
+.chapters .pillar-grid{counter-reset:minaret}
+.chapters .program{padding-left:0}
+.chapters .program img{display:none}
+.chapters .program__body{padding:0}
+.chapters .program h3{font-size:1.2rem;color:var(--green)}
+.chapters .program li{font-size:.9rem}
+.chapters .stage-grid{grid-template-columns:repeat(2,1fr);gap:1rem;text-align:left}
+.chapters .stage{background:none;border:0;border-top:1px solid rgba(11,61,46,.14);border-radius:0;padding:1rem 0 0}
+.chapters .stage span{width:2rem;height:2rem;font-size:.9rem}
+.chapters .vision{background:none;padding:0}
+.chapters .team__grid{grid-template-columns:1fr;gap:1rem}
+.chapters .team__media{display:none}
+.chapters .team{padding:0}
+.chapters .team h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.chapters .team p{color:#4a5550}
+.chapters .donate{background:var(--green);border-radius:18px;padding:2.5rem 2rem;color:#fff}
+.chapters .donate__inner{grid-template-columns:1fr;gap:1.5rem}
+.chapters .donate__bank{background:rgba(255,255,255,.08);border-color:rgba(201,162,39,.5)}
+.chapters .donate__bank .btn{background:var(--gold);color:var(--green)}
+.chapters .quote{display:none}
+.chapters .eyebrow{color:var(--green2)}
+.chapters .section-head h2,.chapters .team h2{color:var(--green)}
+.chapters .section-lead{color:#4a5550}
+.minaret-marquee{overflow:hidden;white-space:nowrap;border-top:1px solid rgba(11,61,46,.14);border-bottom:1px solid rgba(11,61,46,.14);margin-top:2.2rem;padding:.7rem 0;font-size:.85rem;color:var(--green)}
+.minaret-marquee span{display:inline-block;animation:marq 30s linear infinite}
+.minaret-marquee span:nth-child(2){visibility:hidden}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.footer{grid-column:1/-1;background:#07271d}
+.footer .footer__cols,.footer .footer__bottom{max-width:none;margin:0 3rem}
+@media(max-width:900px){
+  .split{grid-template-columns:1fr}
+  .panel{display:none}
+  .chapters{padding:0 1.25rem}
+  .chapter{min-height:auto;padding:3rem 0}
+  .footer .footer__cols,.footer .footer__bottom{margin:0 1.25rem}
+}
+"""
+
+JS_MINARET = """
+(function(){
+  var map={
+    'pillars':['assets/img-community.jpg','Our Centre','01'],
+    'programs':['assets/hero-rugs.jpg','Weekly Programs','02'],
+    'vision':['assets/img-masjid-render.jpg','The Journey','03'],
+    'team':['assets/team-mufti.png','Our Team','04'],
+    'donate':['assets/img-library.jpg','Build the Legacy','05'],
+    'top':['assets/img-youth.jpg','Welcome','00']
+  };
+  var panel=document.querySelector('.panel');
+  if(!panel)return;
+  Object.keys(map).forEach(function(id){
+    var el=document.getElementById(id);if(!el)return;
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var m=map[id];
+        panel.querySelectorAll('.panel__img').forEach(function(img){img.classList.remove('active');});
+        var img=panel.querySelector('.panel__img[data-for="'+id+'"]');
+        if(img)img.classList.add('active');
+        var label=panel.querySelector('.panel__label');
+        if(label)label.innerHTML='<small>Chapter '+m[2]+' / 05</small>'+m[1];
+      });
+    },{rootMargin:'-40% 0px -40% 0px'}).observe(el);
+  });
+})();
 """
 
 # ---------------------------------------------------------------------------
 # Assembly
 # ---------------------------------------------------------------------------
 
+def minaret_wrap(hero, sections):
+    """Wrap the Minaret demo's sections in a sticky-panel + chapters split."""
+    imgs = ["img-youth.jpg", "img-community.jpg", "hero-rugs.jpg", "img-masjid-render.jpg", "team-mufti.png", "img-library.jpg"]
+    ids = ["top", "pillars", "programs", "vision", "team", "donate"]
+    stack = "\n".join(
+        f'<img class="panel__img{" active" if i == 0 else ""}" data-for="{ids[i]}" src="assets/{imgs[i]}" alt="">'
+        for i in range(len(imgs))
+    )
+    panel = (
+        '<aside class="panel" aria-hidden="true">'
+        + stack
+        + '<div class="panel__shade"></div>'
+        + '<div class="panel__label"><small>Chapter 00 / 05</small>Welcome</div>'
+        + "</aside>"
+    )
+    chapters = "<div class=\"chapters\">" + hero + sections + "</div>"
+    return '<div class="split">' + panel + chapters + "</div>"
+
+
+MINARET_WRAP = minaret_wrap
+
 THEMES = [
-    ("demo1-emerald-heritage", "Emerald Heritage", "emerald", HERO_EMERALD, CSS_EMERALD,
+    ("demo1-emerald-heritage", "Emerald Heritage", "emerald", HERO_EMERALD, CSS_EMERALD, None, None, None,
      "Calm and timeless: warm cream, serif headings, deep-green hero with a gold star pattern."),
-    ("demo2-grand-green", "Grand Green", "grand", HERO_GRAND, CSS_GRAND,
+    ("demo2-grand-green", "Grand Green", "grand", HERO_GRAND, CSS_GRAND, None, None, None,
      "Bold flagship look: full deep-green site, gold serif typography, arched photography."),
-    ("demo3-emerald-modern", "Emerald Modern", "modern", HERO_MODERN, CSS_MODERN,
-     "Contemporary community-organisation feel: light, photo-led hero, bold sans-serif, green & gold."),
-    ("demo4-ornamental", "Ornamental Classic", "ornament", HERO_ORNAMENT, CSS_ORNAMENT,
+    ("demo3-nur-beacon", "Nur — Beacon of Light", "nur", HERO_NUR, CSS_NUR, JS_NUR, None, None,
+     "Dark emerald night sky: animated glow, dome silhouette, typewriter headline and a live next-prayer countdown."),
+    ("demo4-ornamental", "Ornamental Classic", "ornament", HERO_ORNAMENT, CSS_ORNAMENT, None, None, None,
      "Green header with prayer-times strip, arched imagery, ornamental gold accents."),
-    ("demo5-sandstone-editorial", "Sandstone Editorial", "editorial", HERO_EDITORIAL, CSS_EDITORIAL,
-     "Light magazine style: sandstone background, serif headlines, large photography."),
+    ("demo5-the-minaret", "The Minaret", "minaret", HERO_MINARET, CSS_MINARET, JS_MINARET, None, MINARET_WRAP,
+     "Split-screen scrollytelling: sticky photo panel swaps as you scroll chapters with giant gold numerals and an Arabic marquee."),
 ]
+
+
 
 SHELL = """<!DOCTYPE html>
 <html lang="en">
@@ -565,34 +731,39 @@ SHELL = """<!DOCTYPE html>
 </head>
 <body>
 {nav}
-{hero}
-{pillars}
-{programs}
-{vision}
-{team}
-{quote}
-{donate}
-{footer}
+{body}
 <script>
 document.querySelectorAll('.nav a[href^="#"]').forEach(function(a){{
   a.addEventListener('click',function(){{document.querySelector('.nav__links').classList.remove('open');}});
 }});
 </script>
+{js}
 </body>
 </html>
 """
 
 
+def compose(slug_key, hero, sections):
+    """Default composition: hero, then sections in order."""
+    return hero + sections
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
-    for slug, title, key, hero, css, desc in THEMES:
+    for slug, title, key, hero, css, js, extra, wrap, desc in THEMES:
         d = OUT / slug
         (d / "assets").mkdir(parents=True)
+        sections = (
+            f"{PILLARS}{PROGRAMS}{VISION}{TEAM}{QUOTE}{DONATE}"
+        )
+        if wrap:
+            body = wrap(hero, sections) + FOOTER
+        else:
+            body = compose(key, hero, sections) + FOOTER
         html = SHELL.format(
-            title=escape(title), css=css, nav=NAV, hero=hero,
-            pillars=PILLARS, programs=PROGRAMS, vision=VISION, team=TEAM,
-            quote=QUOTE, donate=DONATE, footer=FOOTER,
+            title=escape(title), css=css, nav=NAV, body=body,
+            js=f"<script>{js}</script>" if js else "",
         )
         (d / "index.html").write_text(html, encoding="utf-8")
         # copy only the assets referenced by this theme
@@ -600,7 +771,7 @@ def build():
             src = ASSETS / img
             if src.exists():
                 shutil.copy2(src, d / "assets" / img)
-        print(f"built {slug}")
+        print(f"built {slug} — {desc}")
 
 
 if __name__ == "__main__":
