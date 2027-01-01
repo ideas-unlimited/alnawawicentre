@@ -58,14 +58,12 @@ server {
     # Brute-force protection on the WordPress login form.
     location = /wp-login.php {
         limit_req zone=alnawawi_login burst=10 nodelay;
-        try_files $uri =404;
         include snippets/fastcgi-php.conf;
         fastcgi_pass unix:__PHP_SOCK__;
         fastcgi_read_timeout 300s;
     }
 
     location ~ \.php$ {
-        try_files $uri =404;
         include snippets/fastcgi-php.conf;
         fastcgi_pass unix:__PHP_SOCK__;
         fastcgi_read_timeout 300s;
