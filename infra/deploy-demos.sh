@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Al Nawawi Centre - deploy the five customer demo sites (theme selection)
+# Al Nawawi Centre - deploy the customer demo site
 #
-# Serves the static demo sites built by demo-sites/build.py on five subdomains:
-#   demo1.<DOMAIN>  Emerald Heritage
-#   demo2.<DOMAIN>  Grand Green
-#   demo3.<DOMAIN>  Nur - Beacon of Light
-#   demo4.<DOMAIN>  Ornamental Classic
-#   demo5.<DOMAIN>  Andalus
+# Serves the static demo site built by demo-sites/build.py on one subdomain:
+#   demo.<DOMAIN>   MIA-Liverpool style (customer-selected)
+#
+# Any other *.${DOMAIN} subdomain is rejected (catch-all 404 / TLS reject),
+# so retired demo1..demo5 subdomains stay unreachable.
 #
 # Run on the VPS as root (or via ssh from the workstation):
 #   sudo infra/deploy-demos.sh [--with-https]
@@ -73,6 +72,20 @@ CONF="/etc/nginx/sites-available/anc-demos.conf"
     cat <<EOF
 
 server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+    return 404;
+}
+
+server {
+    listen 443 ssl default_server;
+    listen [::]:443 ssl default_server;
+    server_name _;
+    ssl_reject_handshake on;
+}
+
+server {
     listen 80;
     listen [::]:80;
     server_name ${sub}.${DOMAIN};
@@ -100,10 +113,10 @@ EOF
 ln -sf "${CONF}" /etc/nginx/sites-enabled/anc-demos.conf
 nginx -t
 systemctl reload nginx
-ok "Demos published on http://demo1.${DOMAIN} ... http://demo5.${DOMAIN}"
+ok "Demo published on http://${sub}.${DOMAIN} (other subdomains rejected)"
 
 # ---------------------------------------------------------------------------
-# Optional HTTPS: one certificate covering all five demo subdomains.
+# Optional HTTPS: certificate for the demo subdomain.
 # Best effort - demo previews work fine over HTTP if issuance fails.
 # ---------------------------------------------------------------------------
 if [[ "${RUN_HTTPS}" -eq 1 ]]; then
