@@ -1,0 +1,33 @@
+# Local deployment configuration (contains secrets)
+.env
+*.env.local
+
+# Backups, database dumps and migration archives (never commit)
+backups/*
+!backups/.gitkeep
+*.sql
+*.sql.gz
+*.tar.gz
+*.tar
+*.zip
+*.wpress
+*.sha256
+
+# WordPress runtime files that must never live in the repo
+wordpress/wp-config.php
+wordpress/wp-content/uploads/
+wordpress/wp-content/cache/
+wordpress/wp-content/upgrade/
+wordpress/wp-content/upgrade-temp-backup/
+wordpress/wp-content/ai1wm-backups/
+wordpress/wp-content/themes/twentytwenty*/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+.idea/
+.vscode/
+node_modules/
+vendor/

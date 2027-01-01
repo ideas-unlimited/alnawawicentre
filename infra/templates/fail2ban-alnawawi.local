@@ -1,0 +1,18 @@
+# Al Nawawi Centre - extra fail2ban jails (installed as /etc/fail2ban/jail.d/alnawawi.local)
+[sshd]
+enabled = true
+backend = systemd
+maxretry = 5
+bantime = 1h
+
+[nginx-http-auth]
+enabled = true
+port = http,https
+logpath = /var/log/nginx/alnawawi.error.log
+
+[nginx-botsearch]
+enabled = true
+port = http,https
+logpath = /var/log/nginx/alnawawi.access.log
+maxretry = 5
+bantime = 1h

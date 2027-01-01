@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the Al Nawawi Centre WordPress backup daily
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 UTC
+Persistent=true
+RandomizedDelaySec=15m
+Unit=alnawawi-backup.service
+
+[Install]
+WantedBy=timers.target
